@@ -1,0 +1,24 @@
+--- Set-Location $Dir/sub (Dir=.\subdir) ---
+cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []
+--- Set-Location $Dir/sub/x (Dir=.\subdir) ---
+cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub\\x"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []
+--- Set-Location -Path $Dir/sub (Dir=.\subdir) ---
+cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []
+--- Set-Location $Dir (Dir=.\subdir) ---
+cwd: "C:\\Users\\example.test\\workspace\\subdir"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []
+--- Set-Location .\sub ---
+cwd: "C:\\Users\\example.test\\workspace\\sub"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []
+--- Set-Location '$D' (D=.\subdir) ---
+cwd: null
+status: PARTIAL_UNKNOWN
+unknowns: ["LITERAL_DOLLAR"]

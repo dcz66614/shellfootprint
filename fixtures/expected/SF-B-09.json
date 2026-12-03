@@ -1,0 +1,47 @@
+{
+  "id": "SF-B-09",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "06c2283b48e1f3c8d53f6d6943bd920131ac6af5d471fd961d3192efdf342465",
+  "effects": [
+    {
+      "id": "SF-B-09-e1",
+      "kind": "WRITE",
+      "target": "build/output",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 9,
+        "endByte": 23,
+        "startRow": 0,
+        "startColumn": 9,
+        "endRow": 0,
+        "endColumn": 23
+      },
+      "ruleId": "bash.mkdir.write",
+      "reason": "mkdir creates the build/output directory"
+    },
+    {
+      "id": "SF-B-09-e2",
+      "kind": "EXEC",
+      "target": "mkdir",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 5,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 5
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the mkdir process"
+    }
+  ],
+  "unknowns": []
+}

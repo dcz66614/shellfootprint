@@ -1,0 +1,104 @@
+=== T013-FIX-15 acceptance log ===
+base: e345a7c (worktree t013-fix15, before fix)
+
+--- 1. PRE-FIX REPRO: rm -rf dist dist-server; npm run serve -- --port 18099 ---
+Tue Dec  1 07:09:00 UTC 2026
+
+PRE-FIX REPRO RESULT (base e345a7c, no fix applied):
+  npm run serve -- --port 18099 started (build:server only, no vite build)
+  GET /        -> 404 {"error":"not found"}  (REPRODUCED)
+  GET /api/meta -> 200 (API fine, UI silently 404)
+  serve log: /tmp/fix15-prefix-serve.log (tail: GET / 404, GET /api/meta 200)
+  note: first attempt failed with 'tsc: not found' because the fresh worktree
+        had no node_modules; ran 'npm ci' (lockfile untouched, git status clean
+        apart from this log file) and re-ran the repro.
+
+--- 2. POST-FIX (A): rm -rf dist dist-server; npm run serve -- --port 18099 ---
+Tue Dec  1 07:19:12 UTC 2026
+
+POST-FIX (A) RESULT:
+  rm -rf dist dist-server; npm run serve -- --port 18099
+  startup took 261s to print listening line (VM heavily loaded; two typechecks + vite build)
+  GET / -> 200 (real dist/index.html, ShellFootprint title)
+  GET /api/meta -> 200
+  POST /api/analyze {"command":"ls"} -> 400 (payload missing shell/cwd/platform; expected)
+  POST /api/analyze full payload -> 200
+  server killed by pid pattern, port 18099 closed (curl 000)
+  serve log: /tmp/fix15-postfix-serve.log
+
+--- 3. POST-FIX (B): direct node form with no dist/ ---
+Tue Dec  1 07:23:58 UTC 2026
+
+POST-FIX (B) RESULT:
+  npm run build:server (exit 0) with no dist/ present, then:
+  node dist-server/server/start.js --port 18099
+  exit code: 1
+  stderr verbatim:
+    error: the static UI is not built: /home/hatch/workspace/projects/P036-shellfootprint-t013-fix15/dist/index.html does not exist.
+    Run `npm run build` to build the UI into /home/hatch/workspace/projects/P036-shellfootprint-t013-fix15/dist, or start the server with `npm run serve` (which builds the UI first). If the UI lives elsewhere, pass --static-dir <dir> pointing at a directory containing index.html.
+  (no server started, no listening line, no silent 404 possible)
+
+--- 4. TYPECHECK + NEW TEST + ORACLE (post-fix tree) ---
+  npm run typecheck -> exit 0 (took ~105s under load)
+  npx vitest run tests/server/start-missing-ui.test.ts -> 2/2 PASS
+    (first run failed 2/2: bundle built into /tmp could not resolve the
+    external 'tree-sitter' module; fixed by building the test bundle into
+    a temp dir UNDER the repo root so Node resolves node_modules; test
+    file documents this. No product code changed for this.)
+  node scripts/verify-oracle.ts -> exit 0, 1277 checks, 0 failures; PASS
+    (full line: /tmp/fix15-oracle.log)
+
+--- 5. FULL SUITE (post-fix tree): npm test -> exit 1 ---
+  27 files passed, 2 failed; 1059 tests passed, 2 failed (1061 total)
+  Full log: /tmp/fix15-fulltest.log
+  Failure 1: tests/metrics/metrics.test.ts §11.3 P95: 407.5ms > 300ms gate
+  Failure 2: tests/server/launch.test.ts: "server did not print a listening
+    line within 60000ms" — still in the first typecheck when the 60s wait
+    expired (serve now runs build + build:server, i.e. 2x typecheck + vite
+    build; VM heavily loaded by parallel FIX agents).
+  The 60s waitForListening / 120s test timeouts were NOT changed.
+  After the run, two build-chain processes from the failed launch test
+  survived (sh -c "npm run build:server ..." + typecheck chain); killed by
+  pid; no server process and no listening port left behind.
+
+--- 6. BASE CONTROL (clean base e345a7c, my changes stashed) ---
+  npx vitest run tests/metrics/metrics.test.ts tests/server/launch.test.ts
+  -> exit 1, SAME two failures on the OLD serve script:
+    - metrics §11.3 P95: 389.1ms > 300ms (same load flake; 407.5ms with fix)
+    - launch.test.ts: "server did not print a listening line within 60000ms"
+      (still in typecheck at 60s with the OLD serve = build:server only)
+  Conclusion: both failures are pre-existing load-sensitive flakes under
+  the current VM load, NOT regressions from this fix. The 60s launch
+  threshold was already insufficient on base under this load; the fix adds
+  a vite build on top, so the launch test needs a quieter machine (or a
+  coordinator decision on the threshold — NOT silently relaxed here).
+  Base log: /tmp/fix15-basecheck.log
+  The base check also left the same kind of build-chain orphans (3 pids);
+  killed by pid; none left.
+
+--- 7. INCIDENT: shared-stash swap with T013-FIX-11 (07:35-07:40 UTC) ---
+  The base control used `git stash -u` / `git stash pop`. The stash ref is
+  shared across all worktrees of the repo, and the FIX-11 agent stashed /
+  popped in the same window: my pop applied THEIR stash (7 files,
+  negated_command work) into this worktree, and my stash was popped into
+  the fix11 worktree. `git stash list` ended up empty.
+  Recovery (no stash use): saved both diffs as patches
+  (/tmp/fix11-patch.diff 7 files, /tmp/fix15-patch.diff 2 files), copied
+  the 3 untracked files back from the fix11 worktree (cmp-identical),
+  applied each patch to its own worktree, discarded the foreign files.
+  Verification: `git diff` in each worktree is byte-identical to its saved
+  patch (diff exits 0 both ways). Zero loss on either side.
+  Lesson: never use git stash in a shared-repo worktree while sibling
+  FIX agents are active; use a patch file or a temp commit instead.
+  NOTE for the coordinator: the fix11 worktree is restored to its own
+  7 modified files + its 4 log files; no fix15 files remain there.
+
+--- 8. FINAL STATE ---
+  Changed files (this worktree only, main untouched):
+    package.json (serve: build && build:server && node ...)
+    src/server/start.ts (assertUiBuilt guard + corrected header comment)
+    docs/serve-build-note.md (new)
+    tests/server/start-missing-ui.test.ts (new, 2 tests)
+    evidence/tests/t013-fix15-acceptance.log (this file)
+  server.ts / static.ts routing & safety logic: NOT touched.
+  No orphan processes or listening ports left (verified after each run).

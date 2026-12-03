@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-10",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "98923dfefdb8ebb275decbf74b03301f464c3fa3ee7713d7161d94f0741df700",
+  "effects": [
+    {
+      "id": "SF-P-10-e1",
+      "kind": "WRITE",
+      "target": "build\\output",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 35,
+        "endByte": 49,
+        "startRow": 0,
+        "startColumn": 35,
+        "endRow": 0,
+        "endColumn": 49
+      },
+      "ruleId": "pwsh.new-item.write",
+      "reason": "New-Item creates the build/output directory"
+    }
+  ],
+  "unknowns": []
+}

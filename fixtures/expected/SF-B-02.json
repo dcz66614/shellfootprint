@@ -1,0 +1,28 @@
+{
+  "id": "SF-B-02",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "21f18cfab85244491be378fd86500584b944bf5c9c43339507fbc7507c986cad",
+  "effects": [
+    {
+      "id": "SF-B-02-e1",
+      "kind": "WRITE",
+      "target": "out.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 21,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 21
+      },
+      "ruleId": "bash.redirect.write",
+      "reason": "output redirection creates or truncates out.txt"
+    }
+  ],
+  "unknowns": []
+}

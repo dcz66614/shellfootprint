@@ -1,0 +1,71 @@
+# P036 T013-FIX-01 — post-merge acceptance log (main ea51eb1)
+
+Merge: ea51eb1 (merge --no-ff t013-fix01 into main 2c6d002).
+Branch commits: d2dc76b (initial build, rebased onto 2c6d002) +
+ffca828 (FIX1: review P1-1, P1-2, pwsh P2-3).
+Review: independent review FIX VERIFIED WITH FINDINGS (2xP1) ->
+FIX1 -> independent re-review FIX VERIFIED WITH FINDINGS, mergeable,
+no blockers (3xP2 deferrable).
+
+## Personally re-run on merged main (2026-12-01 ~07:0x UTC)
+- npm run typecheck: exit 0
+- npm run verify:oracle: exit 0 — 1277 checks, 0 failures; 60 fixtures
+  (Bash 20, PowerShell 20, unsupported 20); statuses
+  COMPLETE_WITHIN_SUBSET 37 / PARTIAL_UNKNOWN 21 / PARSE_ERROR 2
+- npm test (full): exit 0 — 28 files, 1059/1059 passed
+- CLI acceptance probes (cwd /tmp/ws, --format json): 26/26
+  - P0-01: cat '$DIR/x' (DIR=sub) -> PARTIAL_UNKNOWN + LITERAL_DOLLAR,
+    no READ sub/x; cd '$D'; cat ./x -> cwd null, LITERAL_DOLLAR +
+    UNKNOWN_CWD
+  - P2-01: cat "*.txt" / cat "$V" (V='*.txt') -> READ *.txt file/exact
+  - P2-02: cat foo\ bar.txt -> READ foo bar.txt; cat \*.txt -> READ *.txt
+  - P2-03: cat "~/x" -> READ ~/x
+  - concat: cat '$D'/x -> LITERAL_DOLLAR; cat "$V"/x -> READ sub/x;
+    control cat $V/x -> READ sub/x
+  - cd "$D" / cd 'sub' -> cwd /tmp/ws/sub, READ sub/x; cd \$D -> cwd
+    /tmp/ws/$D, READ $D/x
+  - pwsh Get-Content '$DIR/x' -> LITERAL_DOLLAR (aligned with bash);
+    pwsh Set-Location '$D' -> LITERAL_DOLLAR + UNKNOWN_CWD, cwd null
+  - P1-1 (FIX1): cat "$D"x / $D"x" / "$D"2 / "$D"_x -> READ subx /
+    subx / sub2 / sub_x; cd "$D"x -> cwd /tmp/ws/subx
+  - P1-2 (FIX1): cat "\$D" / "\$D/x" -> READ $D / $D/x; cd "\$D" ->
+    cwd /tmp/ws/$D; cat "a\$b" -> READ a$b
+  - P2-3 (FIX1): pwsh Set-Location '$D' -> LITERAL_DOLLAR (see above)
+
+## Recorded decisions / disclosures
+- File-set extension (same as T006 F-01 precedent): the brief lists
+  only parsers/bash.ts + paths/*.ts, but the verbatim flag cannot reach
+  resolvePath/applyCd without threading through src/rules/bash.ts
+  (arg -> resolveRaw/resolveOperand/handleCd) and src/core/analyze.ts
+  (final-cwd derivation); those changes are pass-through only.
+  src/paths/variables.ts needed no change in the initial build; FIX1
+  added the shared fixVariableBoundaries helper there (inside the
+  brief's file set). FIX1 also touched src/rules/powershell.ts
+  (handleSetLocation LITERAL_DOLLAR interception, closing FIX-06
+  F-02/F-03) — small, reviewed, re-verified.
+- ADV-B18 pin update (intended): tests/adversarial/adversarial.test.ts
+  now expects LITERAL_DOLLAR instead of the T005-era DYNAMIC_EXPRESSION
+  approximation for './price$5.txt' (same PARTIAL_UNKNOWN,
+  never-guessed outcome; aligned with pwsh).
+- pwsh -LiteralPath remains unmodelled (P2-01 remainder, out of this
+  task's file set).
+
+## Deferred P2 (fail-closed, not blocking)
+- P2-1: mixed-concatenation quoted-expansion glob still pattern
+  (cat "$V"/x with V='*.txt' -> READ *.txt/x pattern/possible);
+  needs part-level provenance tracking.
+- P2-2: a literal PUA code point (U+E001..E00A) in unquoted input is
+  decoded as the corresponding literal by the escape sentinels;
+  documented in src/paths/resolve.ts; negligible real-world trigger.
+- P2-3 (new, re-review): parser word-splitting limitation — cat "$D"\x
+  is split into two READs (READ sub + READ x, COMPLETE) while the real
+  shell reads one word subx. Pre-existing on base 2c6d002 (there: READ
+  sub + READ \x); FIX-01 only fixed the second target's backslash,
+  no regression. Out of FIX-01 scope; needs a separate task or a
+  deferral record.
+
+## Known flakes (not regressions)
+- metrics §11.3 P95 and server launch timeout failed twice on the
+  pre-FIX1 worktree runs and were reproduced on base 6d2a267 (also
+  verified by the main chat during FIX-05); the merge-time full run
+  passed 1059/1059.

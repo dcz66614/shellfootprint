@@ -1,0 +1,25 @@
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+[39m
+[36m [2m❯[22m Timeout.<anonymous> tests/server/launch.test.ts:[2m27:14[22m[39m
+    [90m 25|[39m     [35mlet[39m output [33m=[39m [32m""[39m[33m;[39m
+    [90m 26|[39m     [35mconst[39m timer [33m=[39m [34msetTimeout[39m(() [33m=>[39m {
+    [90m 27|[39m       reject(new Error(`server did not print a listening line within $…
+    [90m   |[39m              [31m^[39m
+    [90m 28|[39m     }[33m,[39m timeoutMs)[33m;[39m
+    [90m 29|[39m     child[33m.[39mstdout[33m.[39m[34mon[39m([32m"data"[39m[33m,[39m (chunk[33m:[39m [33mBuffer[39m) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m27 passed[39m[22m[90m (29)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1226 passed[39m[22m[90m (1228)[39m
+[2m   Start at [22m 08:57:09
+[2m   Duration [22m 82.72s[2m (tests 89%, transform 6%, import 5%, worker 1%)[22m
+
+[2m    Isolate [22m [33m29 workers spawned[39m[2m · ~1.42s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~12.29s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

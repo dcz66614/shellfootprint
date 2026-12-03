@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-18",
+  "shell": "pwsh",
+  "command": "Get-Location",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

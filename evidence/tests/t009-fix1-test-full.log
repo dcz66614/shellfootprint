@@ -1,0 +1,44 @@
+
+> shellfootprint@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t009[39m
+
+ [32m✓[39m tests/report/analyze.test.ts [2m([22m[2m134 tests[22m[2m)[22m[33m 620[2mms[22m[39m
+ [32m✓[39m tests/report/oracle.test.ts [2m([22m[2m63 tests[22m[2m)[22m[33m 889[2mms[22m[39m
+ [32m✓[39m tests/fixtures/fixtures-schema.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 264[2mms[22m[39m
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m113 tests[22m[2m)[22m[33m 390[2mms[22m[39m
+ [32m✓[39m tests/cli/run.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+ [32m✓[39m tests/semantics/powershell.test.ts [2m([22m[2m90 tests[22m[2m)[22m[33m 382[2mms[22m[39m
+ [32m✓[39m tests/fixtures/bash.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 271[2mms[22m[39m
+ [32m✓[39m tests/parser/powershell.test.ts [2m([22m[2m72 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32m✓[39m tests/paths/resolve.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m tests/fixtures/pwsh-rules.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 204[2mms[22m[39m
+ [32m✓[39m tests/paths/variables.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m tests/parser/bash.test.ts [2m([22m[2m68 tests[22m[2m)[22m[32m 223[2mms[22m[39m
+ [32m✓[39m tests/paths/cwd.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 178[2mms[22m[39m
+ [32m✓[39m tests/privacy/paths-privacy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m tests/cli/format.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/powershell.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/bash.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m tests/cli/args.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m tests/cli/e2e.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 10942[2mms[22m[39m
+   [32m✓[39m e2e — acceptance-shaped runs [2m(4)[22m
+     [33m[2m✓[22m[39m acceptance command: exit 0, stdout is exactly one valid JSON report[33m 1982[2mms[22m[39m
+     [33m[2m✓[22m[39m literal `npm run cli` acceptance command: exit 0, JSON parses after npm's banner[33m 2324[2mms[22m[39m
+     [33m[2m✓[22m[39m text run: exit 0, human-readable summary, no raw command[33m 1858[2mms[22m[39m
+     [33m[2m✓[22m[39m pwsh run with a Windows cwd: exit 0, READ effect[33m 1849[2mms[22m[39m
+   [32m✓[39m e2e — errors and privacy [2m(3)[22m
+     [33m[2m✓[22m[39m usage error exits 2 with the message on stderr[33m 1511[2mms[22m[39m
+     [33m[2m✓[22m[39m does not persist the raw command anywhere in the working directory[33m 607[2mms[22m[39m
+     [33m[2m✓[22m[39m never leaks a --var value to stdout or stderr[33m 799[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m784 passed[39m[22m[90m (784)[39m
+[2m   Start at [22m 04:17:31
+[2m   Duration [22m 11.70s[2m (tests 82%, import 13%, transform 4%, worker 2%)[22m
+
+[2m    Isolate [22m [33m19 workers spawned[39m[2m · ~637ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~3.40s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

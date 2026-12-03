@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-05",
+  "shell": "pwsh",
+  "command": "Set-Content -Path .\\notes.txt -Value \"hello\"",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

@@ -1,0 +1,26 @@
+
+> shellfootprint@0.1.0 test:cli
+> vitest run tests/cli
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t009[39m
+
+ [32m✓[39m tests/cli/format.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m tests/cli/run.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 289[2mms[22m[39m
+ [32m✓[39m tests/cli/args.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/cli/e2e.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 5035[2mms[22m[39m
+   [32m✓[39m e2e — acceptance-shaped runs [2m(4)[22m
+     [33m[2m✓[22m[39m acceptance command: exit 0, stdout is exactly one valid JSON report[33m 1157[2mms[22m[39m
+     [33m[2m✓[22m[39m literal `npm run cli` acceptance command: exit 0, JSON parses after npm's banner[33m 774[2mms[22m[39m
+     [33m[2m✓[22m[39m text run: exit 0, human-readable summary, no raw command[33m 733[2mms[22m[39m
+     [33m[2m✓[22m[39m pwsh run with a Windows cwd: exit 0, READ effect[33m 636[2mms[22m[39m
+   [32m✓[39m e2e — errors and privacy [2m(3)[22m
+     [33m[2m✓[22m[39m usage error exits 2 with the message on stderr[33m 530[2mms[22m[39m
+     [33m[2m✓[22m[39m does not persist the raw command anywhere in the working directory[33m 606[2mms[22m[39m
+     [33m[2m✓[22m[39m never leaks a --var value to stdout or stderr[33m 594[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m59 passed[39m[22m[90m (59)[39m
+[2m   Start at [22m 04:17:15
+[2m   Duration [22m 5.87s[2m (tests 82%, transform 9%, import 8%, worker 1%)[22m
+

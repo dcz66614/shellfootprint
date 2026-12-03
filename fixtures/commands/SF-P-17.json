@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-17",
+  "shell": "pwsh",
+  "command": "Get-ChildItem .\\data | Export-Csv .\\reports\\rows.csv",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

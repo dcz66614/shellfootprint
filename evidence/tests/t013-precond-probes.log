@@ -1,0 +1,74 @@
+# P036 T013-PRECOND — live probes (2026-12-01, worktree t013-precond, base 6d2a267)
+
+All probes run through the real CLI launcher (`npm run cli --silent -- analyze
+--shell <shell> --cwd /tmp/work --command "<cmd>" --format json`). Analysis
+only; nothing executed, nothing written by the analysed commands.
+
+## P2-21 (a) — package install
+
+- `npm install foo` (bash) → status `PARTIAL_UNKNOWN`;
+  effects `[EXEC npm, UNKNOWN]`; unknowns `[PACKAGE_INSTALL]`.
+  Book §6.5 says NETWORK + WRITE. Deviation confirmed; see ADR-003.
+
+## P2-21 (b) — git subcommand coverage, cross-shell
+
+- `git diff HEAD` (bash) → status `PARTIAL_UNKNOWN`;
+  effects `[EXEC git, UNKNOWN]`; unknowns `[GIT_SUBCOMMAND]`.
+- `git diff HEAD` (pwsh) → status `COMPLETE_WITHIN_SUBSET`;
+  effects `[READ ".", EXEC git]`; unknowns `[]`.
+  Same command, different conclusion per shell. Deviation confirmed; see ADR-003.
+
+## P2-2 — `C:/x` drive-absolute (registration text wrong, behaviour right)
+
+- `Get-Content C:/x.txt` (pwsh) → status `COMPLETE_WITHIN_SUBSET`;
+  effects `[READ "C:\x.txt", targetKind file, scope exact]`.
+  Drive-absolute, correct. The old registration text ("`C:/x` 判
+  drive-relative") does not match reality; entry withdrawn by amendment
+  (METRICS_REPORT.md §5, REVIEW_PACK_01.md).
+
+## P2-3 / T013-P2-03 — tilde asymmetry (ruling: both literal)
+
+- `cat " ~/x"` (bash) → status `COMPLETE_WITHIN_SUBSET`;
+  effects `[READ " ~/x", EXEC cat]`; unknowns `[]`.
+- `cat "~/x"` (bash) → status `PARTIAL_UNKNOWN`;
+  effects `[UNKNOWN]`; unknowns `[UNRESOLVED_TILDE]`.
+- `cat '~/x'` (bash) → status `PARTIAL_UNKNOWN`;
+  effects `[UNKNOWN]`; unknowns `[UNRESOLVED_TILDE]`.
+  Asymmetry confirmed (one leading space flips the verdict). Ruling in
+  ADR-004: all three are literal filenames; implementation change belongs
+  to T013-FIX-01 (verbatim family).
+
+## Code anchors checked (not probes)
+
+- `src/rules/bash.ts:66-78` — module header admits both §6.5 deviations
+  and says "to be recorded in an ADR at T008 integration" (never written
+  until ADR-003).
+- `src/rules/bash.ts:74-75` — git models only `status` and `clone`.
+- `src/rules/powershell.ts:1863-1893` (`handleGit`) — `status`/`diff`/
+  `log`/`show` → READ `.` + EXEC.
+- `src/paths/resolve.ts:143-145` (`isTildePath`: `text.startsWith("~")`)
+  and `:430` — tilde check runs on de-quoted text, so it cannot tell a
+  quoted tilde from an unquoted one (root of the P2-03 asymmetry).
+
+## FIX1 verification probes (2026-12-01, review P1s re-checked live)
+
+- `npm install foo` (pwsh) → PARTIAL_UNKNOWN, [EXEC npm, UNKNOWN],
+  unknowns [NPM_COMMAND] ("npm runs a package command whose side effects
+  are not modelled"). ADR-003 now notes per-shell codes; pwsh handler is
+  the generic handlePackageManager (powershell.ts ~2315), which does not
+  distinguish install from any other subcommand.
+- `npm install foo --registry https://example.test/x` (bash) → still
+  PARTIAL_UNKNOWN + PACKAGE_INSTALL. `npm install
+  https://example.test/foo.tgz` (bash) → still PARTIAL_UNKNOWN +
+  PACKAGE_INSTALL. The network target is determinable in both spellings,
+  yet unmodelled — ADR-003 reason 1 now carries this qualification.
+- `Get-Content ~/x` / `Get-Content ~` / `Get-Content "~/x"` (pwsh) → all
+  PARTIAL_UNKNOWN + UNRESOLVED_TILDE. ADR-004's earlier "PowerShell has
+  no tilde expansion / already literal" aside was wrong on both counts
+  and is struck; the ruling is Bash-only, pwsh semantics left for
+  T013-FIX-01.
+- `git clone <url>` one-arg (bash) → PARTIAL_UNKNOWN, [NETWORK url, EXEC,
+  UNKNOWN], unknowns [GIT_CLONE_TARGET]. Two-arg (+ mydir) → COMPLETE,
+  [NETWORK url, WRITE mydir, EXEC]. pwsh one- and two-arg (incl. absolute
+  target) → PARTIAL_UNKNOWN + UNKNOWN_CWD. ADR-003 clone section now
+  carries the one-argument qualification.

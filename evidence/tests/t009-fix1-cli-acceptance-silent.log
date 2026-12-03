@@ -1,0 +1,113 @@
+P036 T009 FIX1 evidence log — F-01 acceptance, --silent form
+commit: 37ce51c9602b7fbc9813edbc75e533b4181c15f2 (fix commit 37ce51c; base 9d92a0c; main 41672bd)
+date: 2026-12-01T04:17:57Z  node: v24.22.1  npm: 10.9.4  os: Linux 7.0.0-44-generic x86_64
+worktree: ~/workspace/projects/P036-shellfootprint-t009 (branch t009)
+command: npm run cli --silent -- analyze --shell bash --cwd "$PWD" --command "find ./tmp -type f -delete" --format json
+--- stdout (complete, unedited) ---
+
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/home/hatch/workspace/projects/P036-shellfootprint-t009",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "notExecuted": true,
+  "commandSha256": "b396d4079293a531466728b470f07c01db9af1d8663752297a685cc1f10bc9b9",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "tmp/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 10,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 10
+      },
+      "ruleId": "bash.find.read",
+      "reason": "find traverses the tmp/ directory tree"
+    },
+    {
+      "id": "e2",
+      "kind": "DELETE",
+      "target": "tmp/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "possible",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 19,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 19,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "bash.find.delete",
+      "reason": "find -delete removes matching regular files under tmp/"
+    },
+    {
+      "id": "e3",
+      "kind": "EXEC",
+      "target": "find",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the find process"
+    }
+  ],
+  "unknowns": [],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+--- stderr ---
+
+shellfootprint: cwd (input): /home/hatch/workspace/projects/P036-shellfootprint-t009 [source: explicit --cwd]
+exit: 0
+--- verification (stdout captured separately) ---
+exit: 0
+whole-stdout JSON.parse: OK (no banner stripping needed)
+schema: shellfootprint.report/v1
+status: COMPLETE_WITHIN_SUBSET
+commandSha256: b396d4079293a531466728b470f07c01db9af1d8663752297a685cc1f10bc9b9
+sha256 matches find ./tmp -type f -delete: True
+effects: ['READ', 'DELETE', 'EXEC']
+raw command text in stdout: False
+npm banner present in stdout: False
+stderr: shellfootprint: cwd (input): /home/hatch/workspace/projects/P036-shellfootprint-t009 [source: explicit --cwd]
+
+--- fix note (P036-T009-FIX1, review evidence/tests/t009-review.md) ---
+F-01 fixed: USAGE (src/cli/args.ts) and the launcher comment (bin/shellfootprint.js) now
+distinguish the CLI's own stdout (exactly one report) from plain `npm run cli` stdout
+(npm prepends banner lines, including an echo of the full argv, i.e. the raw command
+text). Machine-readable invocation is the direct node form or `npm run cli --silent -- ...`.
+This log is the --silent-form acceptance evidence.
+F-02 fixed: src/cli/run.ts header comment narrowed to the analysis behaviour (no stat /
+realpath / enumeration of analysed paths, no process.env); module loading excepted
+(the import-resolution hook's load-time existsSync check).
+F-04 fixed: runCli takes an optional injectable analysis function (CliDeps.analyze,
+default core analyzeCommand); tests/cli/run.test.ts adds two exit-1 tests (analysis
+throws a non-usage error; produced report fails validateReport), both asserting
+exit 1 with the error on stderr and empty stdout.
+F-03 NOT fixed (out of scope, core follow-up): src/core/report.ts:311 limitation wording
+still says 'The initial cwd is not an absolute path' for a pwsh + absolute POSIX cwd,
+where the real cause is a platform-flavour mismatch (reviewer裁决 3 / F-03). Recorded
+here as a known limitation; the core wording must be changed by a later core task,
+not by T009. src/core/report.ts was not touched.

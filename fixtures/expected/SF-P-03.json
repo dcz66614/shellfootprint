@@ -1,0 +1,47 @@
+{
+  "id": "SF-P-03",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "63fad569912ff0ec127390fe7b19bc664228b595db4ec451815b50648c399ed1",
+  "effects": [
+    {
+      "id": "SF-P-03-e1",
+      "kind": "NETWORK",
+      "target": "https://example.test/a",
+      "targetKind": "network",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 18,
+        "endByte": 40,
+        "startRow": 0,
+        "startColumn": 18,
+        "endRow": 0,
+        "endColumn": 40
+      },
+      "ruleId": "pwsh.invoke-webrequest.network",
+      "reason": "Invoke-WebRequest fetches https://example.test/a"
+    },
+    {
+      "id": "SF-P-03-e2",
+      "kind": "WRITE",
+      "target": "a.zip",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 50,
+        "endByte": 57,
+        "startRow": 0,
+        "startColumn": 50,
+        "endRow": 0,
+        "endColumn": 57
+      },
+      "ruleId": "pwsh.invoke-webrequest.write",
+      "reason": "Invoke-WebRequest -OutFile writes a.zip"
+    }
+  ],
+  "unknowns": []
+}

@@ -1,0 +1,95 @@
+P036 T009 evidence log
+commit: 41672bdbbdb9f9c6f843a2e8c2d54d3cbf2cc630 (base 41672bd)
+date: 2026-12-01T04:11:45Z  node: v24.22.1  npm: 10.9.4  os: Linux 7.0.0-44-generic x86_64
+worktree: ~/workspace/projects/P036-shellfootprint-t009 (branch t009)
+command: npm run cli -- analyze --shell bash --cwd "$PWD" --command "find ./tmp -type f -delete" --format json
+--- output ---
+
+> shellfootprint@0.1.0 cli
+> node --no-warnings --experimental-transform-types bin/shellfootprint.js analyze --shell bash --cwd /home/hatch/workspace/projects/P036-shellfootprint-t009 --command find ./tmp -type f -delete --format json
+
+shellfootprint: cwd (input): /home/hatch/workspace/projects/P036-shellfootprint-t009 [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/home/hatch/workspace/projects/P036-shellfootprint-t009",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "notExecuted": true,
+  "commandSha256": "b396d4079293a531466728b470f07c01db9af1d8663752297a685cc1f10bc9b9",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "tmp/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 10,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 10
+      },
+      "ruleId": "bash.find.read",
+      "reason": "find traverses the tmp/ directory tree"
+    },
+    {
+      "id": "e2",
+      "kind": "DELETE",
+      "target": "tmp/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "possible",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 19,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 19,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "bash.find.delete",
+      "reason": "find -delete removes matching regular files under tmp/"
+    },
+    {
+      "id": "e3",
+      "kind": "EXEC",
+      "target": "find",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the find process"
+    }
+  ],
+  "unknowns": [],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+exit: 0
+--- verification (stdout captured separately; npm prepends its own banner lines to stdout) ---
+exit: 0
+stdout parses as JSON after npm banner: yes
+schema: shellfootprint.report/v1
+status: COMPLETE_WITHIN_SUBSET
+commandSha256: b396d4079293a531466728b470f07c01db9af1d8663752297a685cc1f10bc9b9
+sha256 matches find ./tmp -type f -delete: True
+effects: ['READ', 'DELETE', 'EXEC']
+raw command text in JSON document: False
+raw command text in npm banner lines only (npm echoes argv; not CLI output): True
+stderr: shellfootprint: cwd (input): /home/hatch/workspace/projects/P036-shellfootprint-t009 [source: explicit --cwd]

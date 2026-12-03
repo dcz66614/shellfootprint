@@ -1,0 +1,42 @@
+--- Copy-Item -Path @files .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('MISSING_PATH', 0, 29)]
+--- Copy-Item -LiteralPath @files .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('MISSING_PATH', 0, 36)]
+--- Copy-Item -Path .\a.txt .\dest
+  status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'a.txt'), ('WRITE', 'dest')] unknowns=[]
+--- Move-Item -Path .\a.txt .\dest
+  status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'a.txt'), ('WRITE', 'dest'), ('DELETE', 'a.txt')] unknowns=[]
+--- Move-Item -Path @files .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('MISSING_PATH', 0, 29)]
+--- Copy-Item -Path $UNSET .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('UNRESOLVED_VARIABLE', 16, 22)]
+--- Copy-Item -Path .\a.txt @files
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt')] unknowns=[('UNMODELLED_NODE', 24, 30)]
+--- Copy-Item -Path .\a.txt .\b.txt .\c.txt
+  status=PARTIAL_UNKNOWN effects=[('READ', 'a.txt'), ('WRITE', 'b.txt'), ('UNKNOWN', None)] unknowns=[('EXTRA_ARGUMENT', 32, 39)]
+--- Copy-Item -Path .\a.txt @files .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt'), ('UNKNOWN', None)] unknowns=[('UNMODELLED_NODE', 24, 30), ('EXTRA_ARGUMENT', 31, 37)]
+--- Copy-Item .\src .\dest
+  status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'src'), ('WRITE', 'dest')] unknowns=[]
+--- Copy-Item @files .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+--- Copy-Item -Path .\a.txt -Destination .\dest
+  status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'a.txt'), ('WRITE', 'dest')] unknowns=[]
+--- Copy-Item -Path @files -Destination .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('MISSING_PATH', 0, 42)]
+--- Copy-Item -Path @files
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None)] unknowns=[('MISSING_PATH', 0, 22)]
+--- Copy-Item -Path .\a.txt
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt')] unknowns=[('MISSING_DESTINATION', 0, 23)]
+--- Copy-Item @files .\src .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'src'), ('WRITE', 'dest')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+--- Copy-Item .\a.txt @files .\dest
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt'), ('WRITE', 'dest')] unknowns=[('UNMODELLED_NODE', 18, 24)]
+--- Copy-Item .\src .\dest @files
+  status=PARTIAL_UNKNOWN effects=[('READ', 'src'), ('WRITE', 'dest'), ('UNKNOWN', None)] unknowns=[('UNMODELLED_NODE', 23, 29)]
+--- Move-Item .\src .\dest @files
+  status=PARTIAL_UNKNOWN effects=[('READ', 'src'), ('WRITE', 'dest'), ('DELETE', 'src'), ('UNKNOWN', None)] unknowns=[('UNMODELLED_NODE', 23, 29)]
+--- Copy-Item -Destination .\dest @files
+  status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('UNMODELLED_NODE', 30, 36)]
+--- Copy-Item -Path .\a.txt -Destination .\dest .\extra
+  status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'a.txt'), ('READ', 'extra'), ('WRITE', 'dest')] unknowns=[]

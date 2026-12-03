@@ -1,0 +1,36 @@
+### Set-Location .\a .\b
+status=COMPLETE_WITHIN_SUBSET effects=[] unknowns=[]
+
+### Copy-Item -Path .\a.txt .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-destination'), ('READ', 'a.txt', 'pwsh.copy-item.read'), ('READ', 'dest', 'pwsh.copy-item.read')] unknowns=[('MISSING_DESTINATION', 0, 30)]
+
+### Copy-Item -Path @files .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-destination'), ('READ', 'dest', 'pwsh.copy-item.read')] unknowns=[('MISSING_DESTINATION', 0, 29)]
+
+### Set-Content .\a.txt .\x.txt .\y.txt
+status=PARTIAL_UNKNOWN effects=[('WRITE', 'a.txt', 'pwsh.set-content.write'), ('UNKNOWN', None, 'unknown.extra-argument')] unknowns=[('EXTRA_ARGUMENT', 28, 35)]
+
+### git clone @files https://example.com/r.git
+status=PARTIAL_UNKNOWN effects=[('EXEC', 'git', 'native.git.exec'), ('NETWORK', 'https://example.com/r.git', 'native.git.network'), ('WRITE', 'r', 'native.git.write'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### git clone https://example.com/r.git @files
+status=PARTIAL_UNKNOWN effects=[('EXEC', 'git', 'native.git.exec'), ('NETWORK', 'https://example.com/r.git', 'native.git.network'), ('WRITE', 'r', 'native.git.write'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 36, 42)]
+
+### New-Item .\p myname file extra
+status=COMPLETE_WITHIN_SUBSET effects=[('WRITE', 'p\\myname', 'pwsh.new-item.write')] unknowns=[]
+
+### Start-Process notepad.exe @files
+status=PARTIAL_UNKNOWN effects=[('EXEC', 'notepad.exe', 'pwsh.start-process.exec'), ('UNKNOWN', None, 'unknown.start-process-args')] unknowns=[('START_PROCESS_ARGS', 0, 32)]
+
+### Invoke-WebRequest https://example.com -OutFile @files
+status=PARTIAL_UNKNOWN effects=[('NETWORK', 'https://example.com', 'pwsh.invoke-webrequest.network'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 47, 53)]
+
+### Copy-Item @a @b .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-destination'), ('READ', 'dest', 'pwsh.copy-item.read')] unknowns=[('MISSING_DESTINATION', 0, 22)]
+
+### Move-Item .\src @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-destination'), ('READ', 'src', 'pwsh.move-item.read'), ('DELETE', 'src', 'pwsh.move-item.delete')] unknowns=[('MISSING_DESTINATION', 0, 22)]
+
+### Copy-Item @files .\dest -Force
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-destination'), ('READ', 'dest', 'pwsh.copy-item.read')] unknowns=[('MISSING_DESTINATION', 0, 30)]
+

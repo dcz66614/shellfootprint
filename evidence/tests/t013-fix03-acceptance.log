@@ -1,0 +1,132 @@
+# P036 T013-FIX-03 — acceptance log (T013-P0-03)
+
+- Worktree: `~/workspace/projects/P036-shellfootprint-t013-fix03`, branch `t013-fix03`, base `6d2a267`
+- Task: REVIEW_PACK_01 `### T013-P0-03` / FIX_TASKS.md T013-FIX-03 (P0)
+- Date: 2026-12-01 ~06:00-06:20 GMT
+- Full CLI outputs: `evidence/tests/t013-fix03-baseline.log` (pre-fix) and
+  `evidence/tests/t013-fix03-repro.log` (post-fix). All repros use the real
+  CLI launcher (`npm run --silent cli -- analyze --shell bash --cwd /tmp/ws
+  --command '...'`); nothing was executed, only statically analysed.
+
+## Fix (engine reuses analyze.ts conditionality; no applyCd contract change)
+
+`src/rules/bash.ts` only, plus a header comment update in `src/core/analyze.ts`:
+- `BashRuleEngine` records the last operator event (`lastOperator`, set in
+  `processOperator` for every operator, exactly as `deriveBashFinalCwd` does).
+- `run()` also computes `nextIsBackground` (next event is operator `&`) and
+  passes it to `processCommand` → `handleCd`.
+- `handleCd` now, in the same precedence order as `deriveBashFinalCwd`:
+  1. pipeline (`prevWasPipe || nextIsPipe`) → PIPELINE_CD, cwd untouched (unchanged);
+  2. followed by `&` → backgrounded subshell cd: NOT applied, cwd left alone
+     (not marked indeterminate either, per analyze.ts F-01); no second UNKNOWN
+     — the `&` operator itself is already reported as UNSUPPORTED_OPERATOR;
+  3. after `&&` / `||` / `&` → conditional: cwd marked indeterminate via
+     `markCwdUnreliable` + new UNKNOWN `unknown.conditional-cd` /
+     `CONDITIONAL_CD` (operator-specific message), so later relative paths
+     fail closed with UNKNOWN_CWD instead of resolving as if the branch ran;
+  4. otherwise → unconditional `applyCd` (unchanged, SF-B-16 still applies).
+- New reason code `CONDITIONAL_CD` needs no `report.ts` change: the status
+  table is not an allow-list and unlisted codes fail closed to
+  PARTIAL_UNKNOWN (pinned by `tests/report/analyze.test.ts`).
+- `src/core/analyze.ts` header: the "deliberate asymmetry" paragraph is
+  replaced — the asymmetry is now closed (engine and final-cwd derivation
+  agree); `deriveBashFinalCwd` itself needed no code change.
+- `src/paths/resolve.ts` (`applyCd`) needed no change: conditionality lives
+  at the call site, as in `deriveBashFinalCwd`.
+
+## Acceptance repros (post-fix, cwd /tmp/ws)
+
+1. `cat ./a.txt && cd /tmp && cat ./b.txt` → PARTIAL_UNKNOWN, cwd null,
+   effects READ a.txt + EXEC cat + UNKNOWN CONDITIONAL_CD 15-17 + UNKNOWN
+   UNKNOWN_CWD 30-37. NO `READ ../b.txt known/exact`; no known path beside
+   cwd=null. (Pre-fix: COMPLETE_WITHIN_SUBSET + READ ../b.txt known + cwd null.)
+2. `false && cd /tmp; cat ./x` → PARTIAL_UNKNOWN, unknowns UNKNOWN_COMMAND
+   0-5 + CONDITIONAL_CD 9-11 + UNKNOWN_CWD 22-25. NO `READ ../x`. (Pre-fix:
+   READ ../x known/exact.)
+3. `false || cd /tmp; cat ./x` → same shape as (2) with `||` wording.
+   NO `READ ../x`. (Pre-fix: READ ../x known/exact.)
+4. `cd /tmp & cat ./x` → PARTIAL_UNKNOWN, cwd /tmp/ws, effects READ x
+   + EXEC cat + UNKNOWN UNSUPPORTED_OPERATOR 8-9. Background cd not applied;
+   `./x` resolves under the original cwd. (Pre-fix: READ ../x known/exact
+   while reporting cwd /tmp/ws.)
+5. Control `cd /tmp | cat; cat ./x` → unchanged: PARTIAL_UNKNOWN,
+   READ x + EXEC cat + EXEC cat + UNKNOWN PIPELINE_CD 0-2 + UNKNOWN STDIN
+   10-13. Identical to pre-fix.
+6. `cd ./a && cd ./b && cat ./x.txt` → PARTIAL_UNKNOWN, cwd null, unknowns
+   CONDITIONAL_CD 10-12 + UNKNOWN_CWD 24-31. NO `READ a/b/x.txt known` +
+   COMPLETE. (Pre-fix: COMPLETE_WITHIN_SUBSET + READ a/b/x.txt known + cwd null.)
+   Note: the trailing `cat` has no EXEC effect in (1)/(2)/(3)/(6) because its
+   main operand is unresolved — EXEC suppression per the SF-U-07/08/19/20 rule,
+   not a regression.
+
+## Regression samples added
+
+- `tests/semantics/bash.test.ts` (cwd block): 6 new tests — conditional cd
+  after `&&` (with and without a later path), `&&`/`||` after `false`,
+  backgrounded cd, chained `cd ./a && cd ./b`, pipeline control.
+- `tests/report/analyze.test.ts`: 2 new tests — engine/report cwd agreement
+  on the P0 case (no known READ beside null cwd), backgrounded cd resolves
+  under the input cwd.
+
+## Commands run (worktree) and exit codes
+
+- `npm run typecheck` → exit 0 (log: `evidence/tests/t013-fix03-typecheck.log`)
+- `npm run verify:oracle` → exit 0: **1277 checks, 0 failures**; 60 fixtures
+  (log: `evidence/tests/t013-fix03-verify-oracle.log`)
+- `npm test` (full) → exit 1: **972 passed, 2 failed** (log:
+  `evidence/tests/t013-fix03-test-full.log`). Both failures are pre-existing
+  environment flakes, proven by base comparison (see below); all 8 new
+  regression tests pass (targeted run: `tests/semantics/bash.test.ts` +
+  `tests/report/analyze.test.ts` = 255/255).
+- `npx vitest run tests/server/launch.test.ts` (alone, this branch) → exit 0, 1/1.
+- `npx vitest run tests/metrics/metrics.test.ts -t P95` (alone, this branch) →
+  pwsh P95 377–483 ms across runs (gate 300 ms); bash P95 267–290 ms.
+
+## Full-suite failures: base comparison (both pre-existing, not this change)
+
+1. `tests/metrics/metrics.test.ts` §11.3 P95 <= 300 ms — the failing side is
+   the **pwsh** probe; this change touches only the Bash engine. With my
+   changes stashed (base `6d2a267`), the same test fails WORSE: pwsh P95 =
+   688.3 ms (bash 187.2 ms). On base in an earlier quieter run it was
+   293.4 ms (barely passing). P95 swings 293→688 ms on base alone, so the
+   gate is marginal on this loaded 1.5-CPU VM (6 parallel FIX tasks running).
+   The change adds one string comparison + one event lookahead per command;
+   it cannot move the pwsh probe.
+2. `tests/server/launch.test.ts` "npm run serve … launches the server" —
+   "server did not print a listening line within 60000ms": `build:server`
+   (typecheck + esbuild) did not finish in 60 s under full-suite load. No
+   server/build file was touched; the test passes alone on this branch (60.9 s).
+
+## Fixture expectation changes
+
+NONE. `verify:oracle` 1277/0 — no existing fixture output changed, so no
+`fixtures/expected` edit was needed (and none was made).
+
+## Files changed
+
+- `src/rules/bash.ts` (engine fix)
+- `src/core/analyze.ts` (header comment only: asymmetry paragraph updated)
+- `tests/semantics/bash.test.ts` (6 regression tests)
+- `tests/report/analyze.test.ts` (2 regression tests)
+- `evidence/tests/t013-fix03-baseline.log` (new, pre-fix repro)
+- `evidence/tests/t013-fix03-repro.log` (new, post-fix repro)
+- `evidence/tests/t013-fix03-typecheck.log`, `t013-fix03-verify-oracle.log`,
+  `t013-fix03-test-full.log`, `t013-fix03-acceptance.log` (this file, new)
+
+No other business files, fixtures/expected, package-lock.json, evidence/s0/,
+or METRICS_REPORT.md touched. No child_process/spawn/eval/fetch added;
+static analysis only; no process.env read.
+
+## Known limitations
+
+- `false & cd /tmp; cat ./x` (cd after `&`): treated as conditional per
+  analyze.ts (`&` as lastOperator → indeterminate + CONDITIONAL_CD), although
+  real bash would apply that foreground cd. Conservative fail-closed choice,
+  matching the task instruction and the final-cwd derivation; the `&` already
+  forces PARTIAL_UNKNOWN via UNSUPPORTED_OPERATOR.
+- A conditional `cd` with no later relative path still yields PARTIAL_UNKNOWN
+  (CONDITIONAL_CD alone) — deliberate: otherwise the report would be
+  COMPLETE_WITHIN_SUBSET with cwd=null and no explanation (the P0-06 pattern).
+- The `&`-preceded wording ("follows a backgrounded command") is a
+  simplification; the operator-specific messages for `&&`/`||` state the
+  exact condition.

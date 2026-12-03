@@ -1,0 +1,85 @@
+{
+  "id": "SF-B-20",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "73048d0fc7d59594c8c9079829b6ac735b0bdb903f35b7623e25fb3388d92adb",
+  "effects": [
+    {
+      "id": "SF-B-20-e1",
+      "kind": "READ",
+      "target": "data/raw.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 18
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "SF-B-20-e2",
+      "kind": "WRITE",
+      "target": "data/copy.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 40,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 40
+      },
+      "ruleId": "bash.tee.write",
+      "reason": "tee writes copy.txt"
+    },
+    {
+      "id": "SF-B-20-e3",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "SF-B-20-e4",
+      "kind": "EXEC",
+      "target": "tee",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 21,
+        "endByte": 24,
+        "startRow": 0,
+        "startColumn": 21,
+        "endRow": 0,
+        "endColumn": 24
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the tee process"
+    }
+  ],
+  "unknowns": []
+}

@@ -1,0 +1,60 @@
+{
+  "id": "SF-U-04",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "21faed43279c012eea5fa1d88baaa0ae583bbea4b3c010d67d76da9ebeeebf18",
+  "effects": [
+    {
+      "id": "SF-U-04-e1",
+      "kind": "EXEC",
+      "target": "node",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the node process"
+    },
+    {
+      "id": "SF-U-04-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 24,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 24
+      },
+      "ruleId": "unknown.interpreter-code",
+      "reason": "node -e runs inline code; its side effects are not analysed"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "INTERPRETER_CODE",
+      "message": "node -e runs inline code whose side effects cannot be determined statically",
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 24,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 24
+      }
+    }
+  ]
+}

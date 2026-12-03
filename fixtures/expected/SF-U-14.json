@@ -1,0 +1,60 @@
+{
+  "id": "SF-U-14",
+  "shell": "pwsh",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "1693e7247da791e8d701dfce4099602eb4c910bc2a6675b1b4809ab7219efcf1",
+  "effects": [
+    {
+      "id": "SF-U-14-e1",
+      "kind": "EXEC",
+      "target": "powershell",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 10,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 10
+      },
+      "ruleId": "pwsh.exec",
+      "reason": "starts the powershell process"
+    },
+    {
+      "id": "SF-U-14-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "unknown.encoded-command",
+      "reason": "-EncodedCommand content is not decoded or executed; its side effects are unknown"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "ENCODED_COMMAND",
+      "message": "-EncodedCommand content is not decoded; its side effects are unknown",
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 26
+      }
+    }
+  ]
+}

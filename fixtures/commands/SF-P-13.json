@@ -1,0 +1,10 @@
+{
+  "id": "SF-P-13",
+  "shell": "pwsh",
+  "command": "Get-Content $FilePath > .\\copy.csv",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows",
+  "variables": {
+    "FilePath": ".\\data.csv"
+  }
+}

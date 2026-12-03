@@ -1,0 +1,79 @@
+=== npm run verify:review-pack ===
+
+> shellfootprint@0.1.0 verify:review-pack
+> node scripts/verify-review-pack.ts
+
+PASS: required file present and non-empty: evidence/review/REVIEW_INDEX.md
+PASS: required file present and non-empty: evidence/review/REVIEW_PACK_01.md
+PASS: required file present and non-empty: evidence/review/REVIEW_REPORT.md
+PASS: required file present and non-empty: evidence/review/FIX_TASKS.md
+PASS: required file present and non-empty: evidence/review/reviewer-a.md
+PASS: required file present and non-empty: evidence/review/reviewer-b.md
+PASS: required file present and non-empty: evidence/review/reviewer-c.md
+PASS: required file present and non-empty: evidence/tests/t013-coordinator-probes.log
+PASS: index covers area: parser
+PASS: index covers area: 路径解析
+PASS: index covers area: 规则
+PASS: index covers area: UNKNOWN 聚合
+PASS: index covers area: API
+PASS: index covers area: 隐私
+PASS: index covers area: 构建
+PASS: pack has 6 P0 findings
+PASS: pack has 16 P1 findings
+PASS: pack has 31 P2 findings
+PASS: fix tasks T013-FIX-01..15 all present
+PASS: fix tasks cover P0-01
+PASS: fix tasks cover P0-02
+PASS: fix tasks cover P0-03
+PASS: fix tasks cover P0-04
+PASS: fix tasks cover P0-05
+PASS: fix tasks cover P0-06
+PASS: fix tasks cover P1-01
+PASS: fix tasks cover P1-02
+PASS: fix tasks cover P1-03
+PASS: fix tasks cover P1-04
+PASS: fix tasks cover P1-05
+PASS: fix tasks cover P1-06
+PASS: fix tasks cover P1-07
+PASS: fix tasks cover P1-08
+PASS: fix tasks cover P1-09
+PASS: fix tasks cover P1-10
+PASS: fix tasks cover P1-11
+PASS: fix tasks cover P1-12
+PASS: fix tasks cover P1-13
+PASS: fix tasks cover P1-14
+PASS: fix tasks cover P1-15
+PASS: fix tasks cover P1-16
+PASS: cited line exists: src/parsers/bash.ts:500
+PASS: cited line exists: src/parsers/bash.ts:659
+PASS: cited line exists: src/parsers/powershell.ts:268
+PASS: cited line exists: src/paths/resolve.ts:543
+PASS: cited line exists: src/paths/variables.ts:276
+PASS: cited line exists: src/rules/bash.ts:2022
+PASS: cited line exists: src/rules/bash.ts:1447
+PASS: cited line exists: src/rules/powershell.ts:1233
+PASS: cited line exists: src/rules/powershell.ts:1375
+PASS: cited line exists: src/core/analyze.ts:801
+PASS: cited line exists: src/core/report.ts:167
+PASS: cited line exists: src/core/report.ts:213
+PASS: cited line exists: src/server/server.ts:131
+PASS: cited line exists: src/server/server.ts:65
+PASS: cited line exists: src/cli/run.ts:44
+PASS: cited line exists: src/ui/segments.ts:258
+PASS: cited line exists: playwright.config.ts:14
+PASS: pack states reviewer independence from T003–T012 builders
+PASS: only review-pack paths changed vs candidate commit
+PASS: at least one review file changed
+PASS: package.json only adds verify:review-pack
+verify:review-pack: PASS
+exit: 0
+=== npm run typecheck ===
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+exit: 0
+=== npm test (full) ===
+[2m Test Files [22m [1m[32m28 passed[39m[22m[90m (28)[39m
+[2m      Tests [22m [1m[32m966 passed[39m[22m[90m (966)[39m
+=== npm run verify:oracle (extra) ===
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS

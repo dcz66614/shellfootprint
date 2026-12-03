@@ -1,0 +1,60 @@
+{
+  "id": "SF-U-19",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "b686bbce014e6c2a9ad90a7e46c9b349826a62acf410111c0a11d374eb57b45e",
+  "effects": [
+    {
+      "id": "SF-U-19-e1",
+      "kind": "NETWORK",
+      "target": "https://example.test/f.bin",
+      "targetKind": "network",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 31,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 31
+      },
+      "ruleId": "bash.wget.network",
+      "reason": "wget fetches https://example.test/f.bin"
+    },
+    {
+      "id": "SF-U-19-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 35,
+        "endByte": 48,
+        "startRow": 0,
+        "startColumn": 35,
+        "endRow": 0,
+        "endColumn": 48
+      },
+      "ruleId": "unknown.unresolved-variable",
+      "reason": "$OUT is not in the variable snapshot, so the -O output target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNRESOLVED_VARIABLE",
+      "message": "$OUT is not in the variable snapshot, so the -O output target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 35,
+        "endByte": 48,
+        "startRow": 0,
+        "startColumn": 35,
+        "endRow": 0,
+        "endColumn": 48
+      }
+    }
+  ]
+}

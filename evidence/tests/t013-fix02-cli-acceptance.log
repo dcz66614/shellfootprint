@@ -1,0 +1,23 @@
+=== [bash] 'cat café.txt' -> COMPLETE_WITHIN_SUBSET
+  READ 'café.txt' @4-13 cols 4-13
+  EXEC 'cat' @0-3 cols 0-3
+=== [bash] 'cat 😀.txt' -> COMPLETE_WITHIN_SUBSET
+  READ '😀.txt' @4-12 cols 4-12
+  EXEC 'cat' @0-3 cols 0-3
+=== [bash] 'cat 文件.txt && cat ./b.txt' -> COMPLETE_WITHIN_SUBSET
+  READ '文件.txt' @4-14 cols 4-14
+  READ 'b.txt' @22-29 cols 22-29
+  EXEC 'cat' @0-3 cols 0-3
+  EXEC 'cat' @18-21 cols 18-21
+=== [pwsh] 'Get-Content .\\café.txt' -> PARTIAL_UNKNOWN
+  UNKNOWN None @12-23 cols 12-23
+=== [pwsh] 'Get-Content .\\文件.txt; Get-Content .\\b.txt' -> PARTIAL_UNKNOWN
+  UNKNOWN None @12-24 cols 12-24
+  UNKNOWN None @38-45 cols 38-45
+=== [pwsh] 'Get-Content .\\😀.txt' -> PARTIAL_UNKNOWN
+  UNKNOWN None @12-22 cols 12-22
+
+=== [pwsh] 'Get-Content .\café.txt' --cwd C:\ws --platform windows -> COMPLETE_WITHIN_SUBSET
+  READ 'café.txt' @12-23 cols 12-23
+=== [pwsh] 'Get-Content .\café.txt' (default cwd) -> PARTIAL_UNKNOWN
+  UNKNOWN None @12-23 cols 12-23 (ruleId unknown.unknown-cwd: default POSIX cwd is not a Windows absolute path, so the relative target cannot resolve; span itself is the fixed 12-23)

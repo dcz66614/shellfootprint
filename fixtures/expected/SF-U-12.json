@@ -1,0 +1,21 @@
+{
+  "id": "SF-U-12",
+  "shell": "pwsh",
+  "status": "PARSE_ERROR",
+  "commandSha256": "2a66e042ec99d88600256d44ac4aadb0a313ae5aafeee2f49c6f3e158796ba26",
+  "effects": [],
+  "unknowns": [
+    {
+      "reasonCode": "PARSE_ERROR",
+      "message": "unclosed script block; the command boundary cannot be recovered",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 46,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 46
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+=== T013-FIX-04 post-fix repro (worktree, CLI analyze, --cwd /tmp/ws) ===
+--- $ /usr/bin/cd /tmp; cat ./x
+status: PARTIAL_UNKNOWN
+cwd: /tmp/ws
+effects: [('READ', 'x'), ('EXEC', 'cat'), ('UNKNOWN', None)]
+unknowns: ['UNKNOWN_COMMAND']
+--- $ builtin cd /tmp; cat ./x
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp
+effects: [('READ', '../x'), ('EXEC', 'cat')]
+unknowns: []
+--- $ "cd" /tmp; cat ./x
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp
+effects: [('READ', '../x'), ('EXEC', 'cat')]
+unknowns: []
+--- $ \cd /tmp; cat ./x
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp
+effects: [('READ', '../x'), ('EXEC', 'cat')]
+unknowns: []
+--- $ time cat ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp/ws
+effects: [('READ', 'a.txt'), ('EXEC', 'cat')]
+unknowns: []
+--- $ "cat" ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp/ws
+effects: [('READ', 'a.txt'), ('EXEC', 'cat')]
+unknowns: []
+--- $ command cd ./sub && cat ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp/ws/sub
+effects: [('READ', 'sub/a.txt'), ('EXEC', 'cat')]
+unknowns: []
+--- $ command -v cd
+status: PARTIAL_UNKNOWN
+cwd: /tmp/ws
+effects: [('UNKNOWN', None)]
+unknowns: ['UNKNOWN_COMMAND']
+--- $ /usr/bin/cat ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp/ws
+effects: [('READ', 'a.txt'), ('EXEC', 'cat')]
+unknowns: []
+--- $ command -p cd /tmp; cat ./x
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp
+effects: [('READ', '../x'), ('EXEC', 'cat')]
+unknowns: []
+--- $ /usr/bin/echo hi
+status: PARTIAL_UNKNOWN
+cwd: /tmp/ws
+effects: [('UNKNOWN', None)]
+unknowns: ['UNKNOWN_COMMAND']
+--- $ command -- cd /tmp; cat ./x
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp
+effects: [('READ', '../x'), ('EXEC', 'cat')]
+unknowns: []

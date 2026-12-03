@@ -1,0 +1,28 @@
+=== BASE e345a7c flake对照 (clean worktree, no FIX-10 changes) ===
+--- npx vitest run tests/metrics/metrics.test.ts tests/server/launch.test.ts ---
+
+> shellfootprint@0.1.0 build:server
+> npm run typecheck && esbuild src/server/start.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server/start.js
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+[39m
+[36m [2m❯[22m ChildProcess.<anonymous> tests/server/launch.test.ts:[2m43:14[22m[39m
+    [90m 41|[39m     child[33m.[39m[34mon[39m([32m"exit"[39m[33m,[39m (code) [33m=>[39m {
+    [90m 42|[39m       [34mclearTimeout[39m(timer)[33m;[39m
+    [90m 43|[39m       reject(new Error(`server exited early with code ${code}; output …
+    [90m   |[39m              [31m^[39m
+    [90m 44|[39m     })[33m;[39m
+    [90m 45|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 07:12:56
+[2m   Duration [22m 42.49s[2m (tests 85%, transform 12%, import 3%)[22m
+
+base flake-check exit=1

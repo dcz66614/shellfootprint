@@ -1,0 +1,145 @@
+# P036 T013-FIX-15-FIX1 acceptance log
+
+- TASK: P036-T013-FIX-15-FIX1 (fix review FAIL: 1x P1 + 4x P2)
+- REVIEWED_COMMIT (FIX-15): 3cabb1a; base: e345a7c
+- Review record: ~/workspace/projects/P036-shellfootprint-t013-fix15-review/evidence/tests/t013-fix15-review.md
+- Worktree: ~/workspace/projects/P036-shellfootprint-t013-fix15 (branch t013-fix15)
+- Date: 2026-12-01 ~08:00-08:20 UTC
+- NOTE: P2-04 (launch.test.ts 60s budget) is a coordinator decision item,
+  NOT part of FIX1; the 60_000/120_000 thresholds were not touched.
+
+## Fix summary
+
+- P1-01: `assertUiBuilt` in `src/server/start.ts` now judges `index.html`
+  by the SAME canonical-containment rule the server serves by: it calls
+  `resolveStaticPath(dir, "/index.html")` (exported from
+  `src/server/static.ts`, F-02) instead of `stat(index).isFile()`.
+  A symlink pointing outside the static directory now returns null and
+  the entry point exits 1; a symlink to a file inside the directory
+  still passes (verified: starts, GET / 200). `src/server/static.ts`
+  and `src/server/server.ts` untouched.
+- P2-01: `docs/serve-build-note.md` error block is now the real
+  two-line stderr (line 2 is one 231-char line), with a note that the
+  block is printed verbatim. Scope section also documents the
+  symlink rule and the three distinct error wordings.
+- P2-02: the guard now distinguishes three cases — missing
+  ("does not exist"), exists but not a file ("exists but is not a
+  file"), resolves outside the static directory ("resolves outside
+  the static directory ..."). No case claims "does not exist" for a
+  path that exists.
+- P2-03: `tests/server/start-missing-ui.test.ts` now removes
+  `emptyDir`/`uiDir` (and every new test's temp dirs) in `finally`;
+  the 6 pre-existing leaked dirs in /tmp
+  (shellfootprint-fix15-empty-{B0BOFu,Zq8fRO,iyVsWy},
+  shellfootprint-fix15-ui-{10UvHC,JWHZAb,hHzrHL}) were deleted after
+  `ls` confirmed they belong to this task only. A post-run `ls`
+  after the 5-test run shows no new leaks.
+
+## Pre-fix probes (bundle from 3cabb1a, .tmp-fix1-prefx/start.js)
+
+- P1-01 PRE: `/tmp/fix1-prefx-sym/index.html -> /tmp/fix1-prefx-outside.html`
+  (target exists, normal content). `node start.js --port 18131
+  --static-dir /tmp/fix1-prefx-sym` printed the listening line,
+  process alive; `curl GET /` -> 404 `{"error":"not found"}`.
+  BUG REPRODUCED (same as review B3).
+- P2-02 PRE: `index.html` is a directory (`/tmp/fix1-prefx-dirdx`):
+  exit 1, but stderr said ".../index.html does not exist." — wording
+  wrong, exit code right. BUG REPRODUCED (same as review B4).
+- P2-01 PRE: missing-UI stderr captured to /tmp/fix1-prefx-missing.err:
+  exactly 2 lines (83 + 231 chars, `cat -A` verified), while the doc
+  showed 4 lines. DISCREPANCY CONFIRMED.
+
+## Post-fix probes (bundle rebuilt from fixed start.ts)
+
+- P1-01 POST (outside symlink): same /tmp/fix1-prefx-sym setup.
+  `node start.js --port 18141 --static-dir /tmp/fix1-prefx-sym` ->
+  exit 1, stderr: "error: the static UI is not built:
+  /tmp/fix1-prefx-sym/index.html resolves outside the static
+  directory /tmp/fix1-prefx-sym (a symlink pointing outside it is
+  not served)." Port 18141 closed after (curl 000). FIXED.
+- P1-01 POST (inside symlink, must NOT be killed):
+  `/tmp/fix1-postfix-symin/index.html -> /tmp/fix1-postfix-symin/real.html`.
+  Server printed listening on 18144, `curl GET /` -> 200 with the
+  real file content ("inside link"). Killed by pid, port closed.
+  LEGAL LINK STILL SERVED.
+- P2-02 POST: same directory-index setup. exit 1, stderr:
+  ".../index.html exists but is not a file." — no "does not exist".
+  FIXED.
+- Missing case POST: exit 1, stderr still exactly 2 lines, first line
+  unchanged ("... does not exist."). No regression in the common case.
+
+## New tests
+
+- `npx vitest run tests/server/start-missing-ui.test.ts` -> 5/5 PASS
+  (exit 0, ~45s wall clock under load):
+  1. exits non-zero with an explicit error when --static-dir has no index.html
+  2. exits non-zero when index.html is a directory, and says so
+     (not 'does not exist') [NEW, P2-02]
+  3. exits non-zero when index.html is a symlink pointing outside
+     --static-dir [NEW, P1-01]
+  4. starts normally when index.html is a symlink to a file inside
+     --static-dir [NEW, P1-01 no-false-positive]
+  5. starts normally when --static-dir contains index.html
+- /tmp leak check after the run: `ls -d /tmp/shellfootprint-fix15-*`
+  -> none left (P2-03 verified by the run itself).
+
+## Typecheck / oracle
+
+- `npm run typecheck` -> exit 0 (tsc --noEmit, both tsconfigs).
+- `npm run verify:oracle` -> exit 0: 1277 checks, 0 failures; PASS.
+
+## Regression probes (B branch, real bundles)
+
+- `npm run build` -> exit 0 (vite build 18.70s, dist/index.html
+  produced); `npm run build:server` -> exit 0 (dist-server bundle
+  rebuilt from the fixed start.ts). Both from the FIX1 working tree.
+- With dist: `node dist-server/server/start.js --port 18151`
+  (default static dir) -> listening; `curl GET /` -> 200, real
+  `dist/index.html` (`<title>ShellFootprint</title>`); `GET
+  /api/meta` -> 200. Killed by pid, port 18151 closed (curl 000).
+- Without dist: `rm -rf dist`, same real bundle, default path ->
+  exit 1, stderr names the worktree's
+  `.../t013-fix15/dist/index.html does not exist.` (defaultStaticDir
+  formula correct in the real bundle). Port 18152 closed. `dist/`
+  left absent, as it was before this task.
+- All probe servers were killed by pid and ports verified closed;
+  `pgrep` check at the end (see full-test section) left no
+  leftovers from this task.
+
+## Full test suite
+
+- `npm test` (started 08:07:33 UTC, backgrounded to
+  /tmp/fix1-fulltest.log) -> **1062 passed, 2 failed, 1064 total**
+  (29 test files: 27 passed, 2 failed), Duration 123.92s.
+  Total grew 1061 -> 1064 vs FIX-15, exactly the +3 new tests.
+- The 2 failures are the two pre-existing load flakes already
+  established in the review (§6) and in the FIX-15 base check
+  (`/tmp/fix15-basecheck.log`); no clean-base re-run was needed
+  beyond that record, and neither failure touches the changed code:
+  1. `tests/metrics/metrics.test.ts` §11.3: P95=419.2ms > 300ms
+     (min 21.5ms / mean 160.1ms / max 576.7ms — the machine runs
+     the same probe at 21.5ms when unloaded; base对照 389.1ms,
+     FIX-15 run 407.5ms, review isolation 470.7ms: values float
+     with load, same signature).
+  2. `tests/server/launch.test.ts`: 60s timeout, still in the first
+     `npm run typecheck && vite build` step at expiry (same as base
+     old-chain timeout and the review's two isolation re-runs).
+- No other test file failed; `tests/server/start-missing-ui.test.ts`
+  5/5 passed inside the full run as well.
+- Cleanup after the run: no `.tmp-fix15-*` dirs left under the repo
+  root, no `/tmp/shellfootprint-fix15-*` dirs left, no 181xx
+  listeners, no probe servers of this task left running. (The
+  `vitest run` / `start.js --port` processes visible in `pgrep`
+  during this window belong to a sibling agent's FIX-14 merge
+  acceptance in ~/workspace/projects/P036-shellfootprint, not to
+  this task; `/tmp/fix1-cli.sh` is likewise the sibling
+  FIX-06-F01-FIX1's script, left untouched.)
+
+## Final state
+
+- FIX1 commit: f9ee7f3; this log's full-test section was appended
+  afterwards and committed separately (see git log).
+- `git status` clean except the evidence log update committed
+  separately; `dist/` left absent as before; `dist-server/` rebuilt
+  from the fixed sources (gitignored build output).
+- No `git stash` was used at any point (per task rule).

@@ -1,0 +1,12 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix13-f01[39m
+
+ [32m✓[39m tests/parser/powershell.test.ts [2m([22m[2m83 tests[22m[2m)[22m[33m 900[2mms[22m[39m
+ [32m✓[39m tests/adversarial/adversarial.test.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 975[2mms[22m[39m
+ [32m✓[39m tests/semantics/powershell.test.ts [2m([22m[2m133 tests[22m[2m)[22m[33m 1200[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m268 passed[39m[22m[90m (268)[39m
+[2m   Start at [22m 08:58:52
+[2m   Duration [22m 5.00s[2m (tests 38%, transform 36%, import 21%, worker 6%)[22m
+

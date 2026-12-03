@@ -1,0 +1,8 @@
+{
+  "id": "SF-U-07",
+  "shell": "bash",
+  "command": "cat $UNSET_VAR/file.txt",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix",
+  "variables": {}
+}

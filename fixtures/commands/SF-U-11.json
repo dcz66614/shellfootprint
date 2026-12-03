@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-11",
+  "shell": "bash",
+  "command": "echo \"unclosed",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

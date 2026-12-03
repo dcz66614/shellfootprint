@@ -1,0 +1,20 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix11[39m
+
+ [32m✓[39m tests/adversarial/adversarial.test.ts [2m([22m[2m49 tests[22m[2m)[22m[33m 2278[2mms[22m[39m
+   [32m✓[39m fail-closed invariants over the whole adversarial corpus [2m(4)[22m
+     [33m[2m✓[22m[39m no report in the corpus claims COMPLETE while carrying an unknown[33m 381[2mms[22m[39m
+     [33m[2m✓[22m[39m every unknown has a non-empty reason code and a span inside the command text[33m 406[2mms[22m[39m
+     [33m[2m✓[22m[39m no report claims the command was executed[33m 303[2mms[22m[39m
+ [32m✓[39m tests/report/analyze.test.ts [2m([22m[2m141 tests[22m[2m)[22m[33m 1283[2mms[22m[39m
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m167 tests[22m[2m)[22m[33m 1881[2mms[22m[39m
+ [32m✓[39m tests/parser/bash.test.ts [2m([22m[2m85 tests[22m[2m)[22m[33m 1995[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m442 passed[39m[22m[90m (442)[39m
+[2m   Start at [22m 08:11:43
+[2m   Duration [22m 10.09s[2m (tests 61%, transform 21%, import 16%, worker 2%)[22m
+
+[2m    Isolate [22m [33m4 workers spawned[39m[2m · ~2.94s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~980ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

@@ -1,0 +1,16 @@
+
+> shellfootprint@0.1.0 build
+> npm run typecheck && vite build
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.25 kB │ gzip:  0.19 kB
+dist/assets/index-eTsNgfIB.js  222.59 kB │ gzip: 69.34 kB
+✓ built in 1.83s

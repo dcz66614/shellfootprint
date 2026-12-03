@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-16",
+  "shell": "pwsh",
+  "command": "Remove-Item .\\cache -Recurse -Force",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

@@ -1,0 +1,14 @@
+# P036 T013-FIX-13-F01-F03 clean-base flake check
+# Base = main 954bd5c, detached worktree
+# ~/workspace/projects/P036-shellfootprint-t013-fix13-f01-f03-basecheck
+# Command: npx vitest run tests/metrics/metrics.test.ts tests/server/launch.test.ts
+#
+# Result: 2 failed / 5 passed — SAME two failures as on the fix branch:
+#   1. tests/metrics/metrics.test.ts §11.3 P95: pwsh P95=306.8ms > 300ms
+#      (bash P95=176.4ms; fix branch full run: pwsh 386.1ms in isolated rerun)
+#   2. tests/server/launch.test.ts: server did not print a listening line
+#      within 60s (60,204ms timeout)
+# Both reproduce on the clean base with no fix applied: they are the two
+# known load-sensitive flakes, not regressions. Full-suite delta is
+# exact: base 1214/1216 (per merge log of 954bd5c) -> fix branch
+# 1226/1228 = +12 new tests (9 cwd-null + 3 no-regression), all passing.

@@ -1,0 +1,426 @@
+/* P036 ShellFootprint — T011 UI styles.
+ *
+ * Desktop-first single page, three columns (PROJECT_BOOK.md §5.1).
+ * Kind colours follow §5.2 but are never the only carrier: every
+ * kind also has a text label and a distinct shape glyph (see
+ * ./kinds.tsx). Layout degrades to a single column on narrow screens.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.sf-app {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 24px 32px;
+}
+
+.sf-header h1 {
+  font-size: 22px;
+  margin: 4px 0 8px;
+}
+
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.status-bar .disclaimer {
+  font-weight: 700;
+}
+
+.input-panel {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.input-row label,
+.command-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cwd-field {
+  flex: 1;
+  min-width: 240px;
+}
+
+.input-panel select,
+.input-panel input,
+.input-panel textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.command-field {
+  margin-top: 12px;
+}
+
+.command-field textarea,
+.variables-panel textarea {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  width: 100%;
+}
+
+.variables-panel {
+  margin-top: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+.variables-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.variables-hint {
+  font-size: 13px;
+  color: #4b5563;
+  margin: 8px 0;
+}
+
+.form-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.analyze-button {
+  margin-top: 12px;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.analyze-button:disabled {
+  background: #93c5fd;
+  cursor: wait;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.columns > section {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px 16px;
+  min-width: 0;
+}
+
+.columns h2,
+.directory-tree h2 {
+  font-size: 16px;
+  margin: 4px 0 12px;
+}
+
+.empty-note {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.segment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.segment {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.segment-operator {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.segment-text {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.segment-span {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.segment-effects,
+.graph-list ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.effect-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 3px 8px;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.effect-chip.selected {
+  border-width: 2px;
+  border-color: #111827;
+  background: #fff7ed;
+}
+
+.effect-target {
+  overflow-wrap: anywhere;
+}
+
+.kind-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid;
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  background: #ffffff;
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.legend-meaning {
+  color: #4b5563;
+}
+
+.impact-graph svg {
+  display: block;
+}
+
+.impact-graph svg g[role="button"]:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.graph-list h3 {
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+
+.details-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.details-list > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+}
+
+.details-list dt {
+  font-weight: 700;
+  color: #374151;
+}
+
+.details-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.unknown-section h3,
+.limitations-section h3 {
+  font-size: 14px;
+  margin: 16px 0 6px;
+}
+
+.unknown-section ul,
+.limitations-section ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.unknown-section li {
+  margin-bottom: 10px;
+}
+
+.unknown-section p {
+  margin: 2px 0;
+}
+
+.unknown-span {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: #1d4ed8;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:disabled {
+  color: #9ca3af;
+  text-decoration: none;
+  cursor: default;
+}
+
+.directory-tree {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 16px;
+}
+
+.tree-note {
+  font-size: 13px;
+  color: #4b5563;
+  margin: 0 0 8px;
+}
+
+.tree-root,
+.tree-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.tree-toggle {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+}
+
+.tree-toggle-spacer {
+  width: 22px;
+}
+
+.tree-name {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.tree-effect {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.outside-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+  border: 1.5px solid #b45309;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.sf-footer {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.sf-footer p {
+  margin: 4px 0;
+}
+
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}

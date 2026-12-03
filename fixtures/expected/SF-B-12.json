@@ -1,0 +1,85 @@
+{
+  "id": "SF-B-12",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "dcb5a2b81522f69c625f5155638f8d1bee9e4d130b8103bc2bde071d8616a7b5",
+  "effects": [
+    {
+      "id": "SF-B-12-e1",
+      "kind": "READ",
+      "target": "tmp/old.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 3,
+        "endByte": 16,
+        "startRow": 0,
+        "startColumn": 3,
+        "endRow": 0,
+        "endColumn": 16
+      },
+      "ruleId": "bash.mv.read",
+      "reason": "mv reads the source file"
+    },
+    {
+      "id": "SF-B-12-e2",
+      "kind": "WRITE",
+      "target": "archive/old.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 17,
+        "endByte": 34,
+        "startRow": 0,
+        "startColumn": 17,
+        "endRow": 0,
+        "endColumn": 34
+      },
+      "ruleId": "bash.mv.write",
+      "reason": "mv writes the destination file"
+    },
+    {
+      "id": "SF-B-12-e3",
+      "kind": "DELETE",
+      "target": "tmp/old.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 3,
+        "endByte": 16,
+        "startRow": 0,
+        "startColumn": 3,
+        "endRow": 0,
+        "endColumn": 16
+      },
+      "ruleId": "bash.mv.delete",
+      "reason": "mv removes the source file"
+    },
+    {
+      "id": "SF-B-12-e4",
+      "kind": "EXEC",
+      "target": "mv",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 2,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 2
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the mv process"
+    }
+  ],
+  "unknowns": []
+}

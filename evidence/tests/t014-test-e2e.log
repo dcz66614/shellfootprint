@@ -1,0 +1,23 @@
+
+> shellfootprint@0.1.0 test:e2e
+> playwright test --config tests/e2e/playwright.config.ts
+
+
+Running 7 tests using 1 worker
+
+T012 requests recorded (5, all loopback):
+  GET http://127.0.0.1:36765/
+  GET http://127.0.0.1:36765/assets/index-BjWfk6OY.js
+  GET http://127.0.0.1:36765/assets/index-rUrvTnbz.css
+  GET http://127.0.0.1:36765/api/meta
+  POST http://127.0.0.1:36765/api/analyze
+  ✓  1 tests/e2e/t012-network.e2e.ts:198:1 › complete UI analysis flow makes zero non-loopback requests (656ms)
+  ✓  2 tests/e2e/ui.e2e.ts:166:1 › disclaimer is visible before any analysis; legend lists all six kinds (929ms)
+  ✓  3 tests/e2e/ui.e2e.ts:186:1 › Bash delete graph: find ./tmp -type f -delete (721ms)
+  ✓  4 tests/e2e/ui.e2e.ts:208:1 › path-escape graph: rm -rf ../../x flags outside the workspace (547ms)
+  ✓  5 tests/e2e/ui.e2e.ts:222:1 › curl|bash UNKNOWN graph: PARTIAL_UNKNOWN with PIPED_INTERPRETER (687ms)
+  ✓  6 tests/e2e/ui.e2e.ts:242:1 › PowerShell graph: Remove-Item deletes a Windows path (595ms)
+  ✓  7 tests/e2e/ui.e2e.ts:257:1 › directory tree expands and collapses by keyboard (663ms)
+
+  7 passed (1.6m)
+EXIT=0

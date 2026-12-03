@@ -1,0 +1,80 @@
+### cat ..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","..","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ../..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","../..","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ./..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","..","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ../x/..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","..","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### head ..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.head.read","..","file","exact","known"],["EXEC","bash.exec","head","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### grep foo ..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.grep.read","..","file","exact","known"],["EXEC","bash.exec","grep","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### grep -f .. foo.txt
+status=PARTIAL_UNKNOWN
+effects=[["READ","bash.grep.read","..","file","exact","known"],["EXEC","bash.exec","grep","process","exact","known"],["UNKNOWN","unknown.stdin",null,"unknown","unknown","unknown"]]
+unknowns=[["STDIN",{"startByte":0,"endByte":4,"startRow":0,"startColumn":0,"endRow":0,"endColumn":4}]]
+limitations=[]
+### cat < ..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.redirect.read","..","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ./dir/..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read",".","directory","directory","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat x/..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read",".","directory","directory","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat a/b/../..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read",".","directory","directory","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ../x
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","../x","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ..//x
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","../x","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### rm -rf ..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["DELETE","bash.rm.delete","..","directory","directory","possible"],["EXEC","bash.exec","rm","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat > ..
+status=PARTIAL_UNKNOWN
+effects=[["WRITE","bash.redirect.write","..","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"],["UNKNOWN","unknown.stdin",null,"unknown","unknown","unknown"]]
+unknowns=[["STDIN",{"startByte":0,"endByte":3,"startRow":0,"startColumn":0,"endRow":0,"endColumn":3}]]
+limitations=[]
+### sort ..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.unknown-command",null,"unknown","unknown","unknown"]]
+unknowns=[["UNKNOWN_COMMAND",{"startByte":0,"endByte":4,"startRow":0,"startColumn":0,"endRow":0,"endColumn":4}]]
+limitations=[]

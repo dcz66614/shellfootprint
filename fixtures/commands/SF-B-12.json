@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-12",
+  "shell": "bash",
+  "command": "mv ./tmp/old.txt ./archive/old.txt",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

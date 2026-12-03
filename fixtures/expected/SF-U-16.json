@@ -1,0 +1,98 @@
+{
+  "id": "SF-U-16",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "ffa2331d200d07cb7199fcf132eb447dd6f858725dd575a170dabeb0db66489f",
+  "effects": [
+    {
+      "id": "SF-U-16-e1",
+      "kind": "READ",
+      "target": "file.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 14,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 14
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "SF-U-16-e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "SF-U-16-e3",
+      "kind": "EXEC",
+      "target": "python3",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 17,
+        "endByte": 24,
+        "startRow": 0,
+        "startColumn": 17,
+        "endRow": 0,
+        "endColumn": 24
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the python3 process"
+    },
+    {
+      "id": "SF-U-16-e4",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 40,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 40
+      },
+      "ruleId": "unknown.interpreter-code",
+      "reason": "python3 -c runs inline code; its side effects are not analysed"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "INTERPRETER_CODE",
+      "message": "python3 -c runs inline code whose side effects cannot be determined statically",
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 40,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 40
+      }
+    }
+  ]
+}

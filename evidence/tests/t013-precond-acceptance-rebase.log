@@ -1,0 +1,16 @@
+=== T013-PRECOND post-rebase acceptance, base 909d0fd, 2026-12-01 ===
+--- typecheck ---
+
+exit: 0
+--- npm test (full) ---
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (28)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m966 passed[39m[22m[90m (968)[39m
+--- npm run build ---
+✓ built in 19.82s
+--- verify:review-pack ---
+verify:review-pack: FAIL (1 checks)
+--- verify:oracle ---
+verify:oracle: PASS
+--- verify:privacy ---
+verify:privacy: PASS

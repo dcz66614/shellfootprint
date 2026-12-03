@@ -1,0 +1,43 @@
+=== T013-FIX-15 post-merge acceptance log ===
+merge: b94d6d5 (Merge P036-T013-FIX-15; branch 897acd3 build + 06c4626 FIX1 + 353d5fa log, rebased onto 6c63f77, clean)
+base: e345a7c; main HEAD at merge time: f2db7e7 (FIX-12 post-merge log)
+
+--- Rebased branch (t013-fix15 onto 6c63f77), coordinator re-ran ---
+  npm run typecheck -> exit 0
+  npx vitest run tests/server/start-missing-ui.test.ts -> 5/5 PASS
+  npm run verify:oracle -> PASS (1277 checks, 0 failures)
+  npm test full -> 1118/1120, only the 2 known load flakes
+    (metrics §11.3 P95, launch.test.ts 60s timeout)
+
+--- Merged main (b94d6d5), coordinator re-ran ---
+  npm run typecheck -> exit 0
+  npx vitest run tests/server/start-missing-ui.test.ts -> 5/5 PASS
+  npm run verify:oracle -> PASS (1277 checks, 0 failures)
+  npm test full -> 1176/1178 (29 files), only the 2 known load flakes
+    (metrics §11.3 P95, launch.test.ts 60s timeout)
+    Total 1178 = 1173 (FIX-12 main) + 5 new FIX-15 tests. Consistent.
+
+--- Review chain ---
+  Build PASS -> independent review FAIL (P1-01 symlink fail-open + 4xP2)
+  -> FIX1 (guard reuses static.ts resolveStaticPath, same containment
+     rule; doc quote fixed to true 2-line format; 3-state wording;
+     test temp-dir cleanup) -> independent re-review FIX VERIFIED
+     (2 new non-blocking P2s registered: static-dir-is-a-file /
+     dangling-symlink wording; ELOOP unhandled exception in guard).
+
+--- Coordinator-verified probes (main) ---
+  Outside symlink index.html -> exit 1 "resolves outside the static directory"
+  Inside symlink index.html -> starts, GET / 200
+  Missing index.html -> exit 1 "does not exist"
+  Directory index.html -> exit 1 "exists but is not a file"
+  All probe servers killed by pid, ports confirmed closed.
+
+--- Open items (not blocking this merge) ---
+  P2-04 (review) / launch.test.ts 60s threshold: serve is now slower
+  (extra typecheck + vite build); threshold untouched per instruction.
+  Quiet-machine verification or an explicit threshold decision is
+  still owed to the main chat. The 60s timeout already failed on
+  clean base e345a7c under load (old serve chain), so it is a
+  pre-existing load flake, not a regression from this fix.
+  Re-review P2s: wording for static-dir-is-a-file / dangling symlink;
+  ELOOP unhandled exception in assertUiBuilt (fail-closed, exit 1).

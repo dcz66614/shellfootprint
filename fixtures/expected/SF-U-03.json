@@ -1,0 +1,60 @@
+{
+  "id": "SF-U-03",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "b9171ac8bc1f57e91d87fdf6bfb48b38b7df3bc2594bd493eaa052c4b4f89256",
+  "effects": [
+    {
+      "id": "SF-U-03-e1",
+      "kind": "EXEC",
+      "target": "eval",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.eval.exec",
+      "reason": "starts the eval process"
+    },
+    {
+      "id": "SF-U-03-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 19,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 19
+      },
+      "ruleId": "unknown.eval",
+      "reason": "eval runs a dynamically built command"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "EVAL",
+      "message": "eval runs a dynamically built command whose side effects are unknown",
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 19,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 19
+      }
+    }
+  ]
+}

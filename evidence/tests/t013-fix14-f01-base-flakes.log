@@ -1,0 +1,75 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix14-f01-basecheck[39m
+
+[90mstdout[2m | tests/metrics/metrics.test.ts[2m > [22m[2mT012 metrics (PROJECT_BOOK §11)
+[22m[39mkind      support   TP   FP   FN      P       R      F1
+READ           24   24    0    0  1.0000  1.0000  1.0000
+WRITE          21   21    0    0  1.0000  1.0000  1.0000
+DELETE          6    6    0    0  1.0000  1.0000  1.0000
+NETWORK         5    5    0    0  1.0000  1.0000  1.0000
+EXEC           22   22    0    0  1.0000  1.0000  1.0000
+macro-F1: 1.0000 (gate >= 0.90)
+exact-set accuracy: 40/40 = 1.0000
+
+[90mstdout[2m | tests/metrics/metrics.test.ts[2m > [22m[2mT012 metrics (PROJECT_BOOK §11)[2m > [22m[2m§11.3 fixed fixtures reproduce 60/60 (second full pass, core reports identical)
+[22m[39mrepeatability: 60/60 core reports identical
+
+[90mstdout[2m | tests/metrics/metrics.test.ts[2m > [22m[2mT012 metrics (PROJECT_BOOK §11)[2m > [22m[2m§11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)
+[22m[39mbash: 8 KiB probe min=16.0ms mean=123.4ms max=375.3ms P95=303.3ms (gate <= 300ms)
+
+ [31m❯[39m tests/metrics/metrics.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 6315[2mms[22m[39m
+   [31m❯[39m T012 metrics (PROJECT_BOOK §11) [2m(6)[22m
+     [32m✓[39m §11.1 macro-F1 >= 0.90 on the 40 supported fixtures[32m 9[2mms[22m[39m
+     [32m✓[39m §11.1 every one of the five kinds has a listed F1 with support[32m 4[2mms[22m[39m
+     [32m✓[39m §11.1 exact-set accuracy is recorded (40 supported fixtures)[32m 1[2mms[22m[39m
+     [32m✓[39m §11.2 all 20 unsupported fixtures report UNKNOWN/PARSE_ERROR with span + reason code[32m 7[2mms[22m[39m
+     [32m✓[39m §11.3 fixed fixtures reproduce 60/60 (second full pass, core reports identical)[32m 273[2mms[22m[39m
+[31m     [31m×[31m §11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)[39m[33m 4823[2mms[22m[39m
+ [31m❯[39m tests/server/launch.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 60399[2mms[22m[39m
+   [31m❯[39m documented start path [2m(1)[22m
+[31m     [31m×[31m npm run serve -- --port 0 launches the server and /api/meta answers 200[39m[33m 60382[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/metrics/metrics.test.ts[2m > [22mT012 metrics (PROJECT_BOOK §11)[2m > [22m§11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)
+[31m[1mAssertionError[22m: expected 303.31753000000026 to be less than or equal to 300[39m
+[36m [2m❯[22m tests/metrics/metrics.test.ts:[2m198:19[22m[39m
+    [90m196|[39m           [32m`P95=[39m[36m${[39mp95[33m.[39m[34mtoFixed[39m([34m1[39m)[36m}[39m[32mms (gate <= [39m[36m${[39m[33mP95_MS_GATE[39m[36m}[39m[32mms)`[39m[33m,[39m
+    [90m197|[39m       )[33m;[39m
+    [90m198|[39m       [34mexpect[39m(p95)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mP95_MS_GATE[39m)[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m199|[39m     }
+    [90m200|[39m   }[33m,[39m [34m180_000[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/server/launch.test.ts[2m > [22mdocumented start path[2m > [22mnpm run serve -- --port 0 launches the server and /api/meta answers 200
+[31m[1mError[22m: server did not print a listening line within 60000ms; output so far: 
+> shellfootprint@0.1.0 serve
+> npm run build:server && node dist-server/server/start.js --port 0
+
+
+> shellfootprint@0.1.0 build:server
+> npm run typecheck && esbuild src/server/start.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server/start.js
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+[39m
+[36m [2m❯[22m Timeout.<anonymous> tests/server/launch.test.ts:[2m27:14[22m[39m
+    [90m 25|[39m     [35mlet[39m output [33m=[39m [32m""[39m[33m;[39m
+    [90m 26|[39m     [35mconst[39m timer [33m=[39m [34msetTimeout[39m(() [33m=>[39m {
+    [90m 27|[39m       reject(new Error(`server did not print a listening line within $…
+    [90m   |[39m              [31m^[39m
+    [90m 28|[39m     }[33m,[39m timeoutMs)[33m;[39m
+    [90m 29|[39m     child[33m.[39mstdout[33m.[39m[34mon[39m([32m"data"[39m[33m,[39m (chunk[33m:[39m [33mBuffer[39m) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 08:28:03
+[2m   Duration [22m 64.81s[2m (tests 85%, transform 12%, import 3%)[22m
+

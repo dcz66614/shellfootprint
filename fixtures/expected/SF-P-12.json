@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-12",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "2621956e2fe312dad2ecc3b8c14a08f3a89d43d02ba983cfa9931a05f27142d0",
+  "effects": [
+    {
+      "id": "SF-P-12-e1",
+      "kind": "READ",
+      "target": "config\\settings.json",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 32,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 32
+      },
+      "ruleId": "pwsh.test-path.read",
+      "reason": "Test-Path reads the path metadata"
+    }
+  ],
+  "unknowns": []
+}

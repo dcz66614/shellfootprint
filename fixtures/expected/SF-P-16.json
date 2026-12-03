@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-16",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "0328fc1221516386790b95d4eb0d05829cb5149c20895e2cec84c27909ef3ca4",
+  "effects": [
+    {
+      "id": "SF-P-16-e1",
+      "kind": "DELETE",
+      "target": "cache",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "possible",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 19,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 19
+      },
+      "ruleId": "pwsh.remove-item.delete",
+      "reason": "Remove-Item -Recurse deletes the cache subtree"
+    }
+  ],
+  "unknowns": []
+}

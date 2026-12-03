@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-09",
+  "shell": "pwsh",
+  "command": "Move-Item .\\tmp\\old.txt .\\archive\\old.txt",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

@@ -1,0 +1,14 @@
+
+> shellfootprint@0.1.0 test:privacy
+> vitest run tests/privacy
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t010[39m
+
+ [32m✓[39m tests/privacy/paths-privacy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 04:28:34
+[2m   Duration [22m 301ms[2m (transform 34%, import 29%, tests 24%, worker 13%)[22m
+

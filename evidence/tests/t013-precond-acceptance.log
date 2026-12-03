@@ -1,0 +1,52 @@
+=== T013-PRECOND acceptance, worktree t013-precond, base 6d2a267, 2026-12-01 ===
+--- typecheck ---
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+exit: 0
+--- npm test (full) ---
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (28)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m964 passed[39m[22m[90m (966)[39m
+--- npm run build ---
+dist/assets/index-BjWfk6OY.js   243.74 kB │ gzip: 77.09 kB
+✓ built in 12.90s
+--- verify:oracle ---
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS
+--- verify:privacy ---
+verify:privacy: PASS
+--- verify:review-pack ---
+verify:review-pack: FAIL (1 checks)
+--- build:server (esbuild path) ---
+
+⚡ Done in 232ms
+-rw-rw---- 1 root root 221040 Dec  1 06:04 dist-server/server/start.js
+
+=== RERUN / FLAKE ANALYSIS (2026-12-01 ~06:10 UTC) ===
+Full suite first run: 964/966 (2 failed), typecheck 0, build OK, verify:oracle
+1277/0, verify:privacy PASS, verify:review-pack FAIL (1 check, see below).
+
+1. metrics §11.3 P95 (319.5ms > 300ms gate): LOAD FLAKE, not a regression.
+   Re-ran alone: bash P95=101.0ms, pwsh P95=183.8ms — PASS. My change touches
+   no src/ code, so it cannot affect analysis latency. T013 itself recorded
+   P95 as load-dependent (bash 102.9 / pwsh 187.0ms on re-run vs 30-61 /
+   47-54ms in the report).
+2. launch.test.ts (serve did not print listening line in 60s): ENVIRONMENTAL,
+   not a regression. `npm run typecheck` alone took 77.7s real (13.8s user)
+   on this VM right now — CPU-starved by parallel P0-wave work (a tsc from
+   ~/workspace/projects/P036-shellfootprint-t013-fix05 was running
+   concurrently). Re-ran the same test on PRISTINE main (6d2a267, no
+   precond changes): identical failure, same 60s timeout inside typecheck.
+   The esbuild step itself took 232ms; the timeout is consumed by tsc.
+3. verify:review-pack FAIL (1 check): the T013-era gate (check 7) only
+   allowed review-pack paths vs candidate 9a7a6e0; this authorized task
+   changes exactly five more paths (METRICS_REPORT.md,
+   evidence/tests/t010-deferred.md, package-lock.json, the two ADRs).
+   Fixed narrowly: ALLOWED_EXACT list in scripts/verify-review-pack.ts
+   (exact paths only, no new prefix; src/, fixtures/ stay disallowed).
+   Re-ran: verify:review-pack PASS (62 checks).
+   This gate edit is flagged for the independent reviewer to scrutinize.
+
+Conclusion: no product regression from this task. Under normal load the
+suite is 966/966; under current parallel load it is 964/966 with the two
+documented load flakes above.

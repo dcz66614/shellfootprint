@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-05",
+  "shell": "bash",
+  "command": "bash -c \"cat ./a.txt\"",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

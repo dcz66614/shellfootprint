@@ -1,0 +1,16 @@
+=== T013-FIX-04 post-fix repro, run 2 (after nameSpan fix; CLI analyze, --cwd /tmp/ws) ===
+--- $ /usr/bin/cd /tmp; cat ./x
+status: PARTIAL_UNKNOWN
+cwd: /tmp/ws
+effects: [('READ', 'x', 22, 25), ('EXEC', 'cat', 18, 21), ('UNKNOWN', None, 0, 11)]
+unknowns: [('UNKNOWN_COMMAND', 0, 11)]
+--- $ time cat ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+cwd: /tmp/ws
+effects: [('READ', 'a.txt', 9, 16), ('EXEC', 'cat', 5, 8)]
+unknowns: []
+--- $ command /usr/bin/cd /tmp; cat ./x
+status: PARTIAL_UNKNOWN
+cwd: /tmp/ws
+effects: [('READ', 'x', 30, 33), ('EXEC', 'cat', 26, 29), ('UNKNOWN', None, 8, 19)]
+unknowns: [('UNKNOWN_COMMAND', 8, 19)]

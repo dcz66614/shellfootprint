@@ -1,0 +1,5 @@
+# bash-01
+command: cat ./README.md
+rootType: program
+hasError: false
+tree: (program (command name: (command_name (word)) argument: (word)))

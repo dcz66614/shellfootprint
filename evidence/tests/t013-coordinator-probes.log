@@ -1,0 +1,103 @@
+# T013 协调员复现探针日志
+
+协调员：T013 执行协调员（未参与 T003–T012 施工）。
+工作区：`~/workspace/projects/P036-shellfootprint-t013`（main `9a7a6e0`）。
+方法：CLI 真实 launcher（`npm run cli --silent -- analyze … --format json`），只分析、不执行、无写入；serve 探针起 loopback 服务后 curl，跑完按 pid 杀掉、确认端口关闭。
+结论：8 项关键探针全部证实（P0-01 首次探针因协调员自身引号传参错误得 PARTIAL，干净重测后证实，见注）。
+
+## 1. A P0-01 单引号内变量展开（证实）
+
+注：首轮探针因 shell 引用把 `--var` 写错位置，变量未实际传入，得 PARTIAL + UNRESOLVED_VARIABLE；该结果是探针错误，不是反证。干净重测如下：
+
+```
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command 'cat "$DIR/x"' --var DIR=sub --format json
+status: COMPLETE_WITHIN_SUBSET
+effects: [('READ', 'sub/x'), ('EXEC', 'cat')]        # 双引号对照：正确展开
+
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command "cat '\$DIR/x'" --var DIR=sub --format json
+status: COMPLETE_WITHIN_SUBSET
+effects: [('READ', 'sub/x'), ('EXEC', 'cat')]        # BUG：单引号内 $DIR 不应展开
+
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command "cd '\$D'; cat ./x" --var D=sub --format json
+status: COMPLETE_WITHIN_SUBSET | cwd: /tmp/ws/sub
+effects: [('READ', 'sub/x'), ('EXEC', 'cat')]        # BUG：cwd 误移至 /tmp/ws/sub
+```
+
+## 2. A P0-02 非 ASCII span 混淆（证实）
+
+```
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command 'cat café.txt' --format json
+status: COMPLETE_WITHIN_SUBSET | cwd: /tmp/ws
+effects: [('READ', 'café.tx', 'file', 'exact'), ('EXEC', 'cat', 'process', 'exact')]
+# BUG：应为 READ "café.txt" @4-13，实为 "café.tx" @4-12（é 占 2 字节被截）
+```
+
+## 3. A P0-03 条件 cd（证实）
+
+```
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command 'cat ./a.txt && cd /tmp && cat ./b.txt' --format json
+status: COMPLETE_WITHIN_SUBSET | cwd: None
+effects: [('READ', 'a.txt', 'file', 'exact'), ('READ', '../b.txt', 'file', 'exact'),
+          ('EXEC', 'cat', 'process', 'exact'), ('EXEC', 'cat', 'process', 'exact')]
+# BUG：READ "../b.txt" 报 known/exact，但同一报告 cwd=null，自相矛盾
+```
+
+## 4. A P0-04 /usr/bin/cd（证实）
+
+```
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command '/usr/bin/cd /tmp; cat ./x' --format json
+status: COMPLETE_WITHIN_SUBSET | cwd: /tmp/ws
+effects: [('READ', '../x', 'file', 'exact'), ('EXEC', 'cat', 'process', 'exact')]
+# BUG：外部程序不能改父 shell cwd，真实目标应为 /tmp/ws/x；cwd 字段本身未移动，与 READ 矛盾
+```
+
+## 5. A P0-05 &> 重定向（证实）
+
+```
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command 'cat ./a.txt &> ./out.txt' --format json
+status: COMPLETE_WITHIN_SUBSET | cwd: /tmp/ws
+effects: [('READ', 'a.txt', 'file', 'exact'), ('READ', 'out.txt', 'file', 'exact'),
+          ('EXEC', 'cat', 'process', 'exact')]
+# BUG：out.txt 应为 WRITE（stdout+stderr 写文件），却被标 READ
+```
+
+## 6. B P0-01 pwsh 不可解析 Set-Location（证实）
+
+```
+$ npm run cli --silent -- analyze --shell pwsh --cwd 'C:\Users\sam\work' --command 'Set-Location $env:USERPROFILE' --format json
+status: COMPLETE_WITHIN_SUBSET | cwd: None
+effects: []
+unknowns: []
+# BUG：动态 cd 被丢弃、无任何 UNKNOWN、却声称“全部已建模”；cwd=null 与状态矛盾
+```
+
+## 7. B P1-1 rm -r 目录标 file（证实）
+
+```
+$ npm run cli --silent -- analyze --shell bash --cwd /tmp/ws --command 'rm -rf ./mydir' --format json
+status: COMPLETE_WITHIN_SUBSET | cwd: /tmp/ws
+effects: [('DELETE', 'mydir', 'file', 'exact'), ('EXEC', 'rm', 'process', 'exact')]
+# BUG：-r 语义即删除目录树，目标应为 directory/directory；对照 rm -rf ./dir/（尾斜杠）正确为 directory
+```
+
+## 8. C P1-3 serve 不构建 UI（证实）
+
+```
+$ ls dist
+ls: cannot access 'dist': No such file or directory     # 干净检出态，无 dist/
+$ setsid nohup npm run serve -- --port 18099 > /tmp/t013-serve2.log 2>&1 < /dev/null &
+# 20 秒后：
+GET / : 404
+GET / body: {"error":"not found"}
+GET /api/meta : 200
+# 服务日志：shellfootprint listening on http://127.0.0.1:18099；GET / 404；GET /api/meta 200
+# 清理：按 pid 杀掉 server 进程组（kill 15902 15830 15818 15815），curl 确认端口 18099 已关闭，
+# ps 确认无残留 server 进程；rm -rf dist-server；git status 干净。
+# 注：首轮探针的 pkill -f "node dist-server/server/start.js" 误杀了协调员自身的 exec 会话
+# （命令行含该字样），会话被 SIGTERM；第二轮改用 pid kill，正常完成。
+```
+
+## 9. 环境核对
+
+- `node_modules` 在 worktree 内已由审查员 A/B 的 `npm ci` 装好（未追踪依赖安装，不改源码）。
+- 全部探针只分析、不执行、无写入；`git status` 在探针前后均干净（除 `dist-server/` 外，已删）。

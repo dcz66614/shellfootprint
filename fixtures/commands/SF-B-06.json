@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-06",
+  "shell": "bash",
+  "command": "python3 -c 'open(\"/tmp/x\",\"w\").write(\"x\")'",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

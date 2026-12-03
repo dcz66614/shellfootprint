@@ -1,0 +1,29 @@
+=== bash :: rm -rf ./mydir
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="mydir" targetKind=directory scope=directory certainty=possible outside=false ruleId=bash.rm.delete reason="rm -r removes mydir"
+  EXEC target="rm" targetKind=process scope=exact certainty=known outside=null ruleId=bash.exec reason="starts the rm process"
+=== bash :: rm -rf ./mydir/sub
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="mydir/sub" targetKind=directory scope=directory certainty=possible outside=false ruleId=bash.rm.delete reason="rm -r removes mydir/sub"
+  EXEC target="rm" targetKind=process scope=exact certainty=known outside=null ruleId=bash.exec reason="starts the rm process"
+=== bash :: rm -r ./mydir
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="mydir" targetKind=directory scope=directory certainty=possible outside=false ruleId=bash.rm.delete reason="rm -r removes mydir"
+  EXEC target="rm" targetKind=process scope=exact certainty=known outside=null ruleId=bash.exec reason="starts the rm process"
+=== bash :: rm -rf ./dir/
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="dir" targetKind=directory scope=directory certainty=possible outside=false ruleId=bash.rm.delete reason="rm -r removes dir"
+  EXEC target="rm" targetKind=process scope=exact certainty=known outside=null ruleId=bash.exec reason="starts the rm process"
+=== bash :: rmdir ./mydir
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="mydir" targetKind=directory scope=directory certainty=possible outside=false ruleId=bash.rmdir.delete reason="rmdir removes mydir"
+  EXEC target="rmdir" targetKind=process scope=exact certainty=known outside=null ruleId=bash.exec reason="starts the rmdir process"
+=== pwsh :: Remove-Item -Recurse -Force .\temp\old.txt
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="temp\\old.txt" targetKind=file scope=exact certainty=known outside=false ruleId=pwsh.remove-item.delete reason="Remove-Item -Recurse deletes temp\\old.txt"
+=== pwsh :: Remove-Item -Recurse .\mydir
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="mydir" targetKind=directory scope=directory certainty=possible outside=false ruleId=pwsh.remove-item.delete reason="Remove-Item -Recurse deletes the mydir subtree"
+=== pwsh :: Remove-Item .\mydir
+status: COMPLETE_WITHIN_SUBSET
+  DELETE target="mydir" targetKind=file scope=exact certainty=known outside=false ruleId=pwsh.remove-item.delete reason="Remove-Item deletes mydir"

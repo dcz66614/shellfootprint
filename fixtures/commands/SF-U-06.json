@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-06",
+  "shell": "bash",
+  "command": "find . -exec rm {} \\;",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

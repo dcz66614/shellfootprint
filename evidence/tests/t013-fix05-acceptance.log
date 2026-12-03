@@ -1,0 +1,31 @@
+=== T013-FIX-05 build: acceptance re-run (worktree t013-fix05, base 6d2a267) ===
+--- test:semantics -- bash ---
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m311 passed[39m[22m[90m (311)[39m
+--- typecheck ---
+
+exit: 0
+--- npm test (full) ---
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (28)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m966 passed[39m[22m[90m (968)[39m
+--- verify:oracle ---
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS
+--- CLI repro post-fix ---
+COMPLETE_WITHIN_SUBSET [('READ', 'a.txt'), ('WRITE', 'out.txt'), ('EXEC', 'cat')]
+COMPLETE_WITHIN_SUBSET [('READ', 'a.txt'), ('WRITE', 'out.txt'), ('EXEC', 'cat')]
+
+=== NOTE: full-suite re-runs showed 2 timing flakes, NOT a regression ===
+- tests/metrics/metrics.test.ts §11.3 P95 (bash P95=300.8ms vs gate <=300ms) and
+  tests/server/launch.test.ts (serve launch, 60s timeout) failed in the full-suite
+  re-run AND in isolated re-runs on this branch.
+- Both reproduce on the UNMODIFIED base commit 6d2a267 in the main repo under the
+  same load: base P95=301.4ms (fails), base launch test fails (60.2s timeout).
+- Cause: VM heavily loaded right now (6 parallel P0 fix waves running full suites);
+  T012 already recorded P95 as load-dependent. The fix touches one line in
+  processRedirect (one extra startsWith check per redirect) and cannot affect
+  server launch or analysis latency.
+- All deterministic suites pass on this branch: test:semantics -- bash 311/311,
+  full suite 966/968 with only the 2 timing flakes above, typecheck 0,
+  verify:oracle 1277/0.

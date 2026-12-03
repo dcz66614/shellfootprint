@@ -1,0 +1,99 @@
+# P036 T013-FIX-11-FIX1 施工验收日志
+
+- 施工员：FIX1 施工员（全新会话，与施工员和审查员均无关）
+- Worktree：`~/workspace/projects/P036-shellfootprint-t013-fix11`（分支 `t013-fix11`，base `e345a7c`，FIX-11 commit `e38dd25`）
+- 审查依据：`~/workspace/projects/P036-shellfootprint-t013-fix11-review/evidence/tests/t013-fix11-review.md`（结论 FAIL，F-01 P1 必须修后复审）
+- 日期：2026-12-01
+
+## 修了什么
+
+### F-01（P1）：`!` 对算符状态透明
+
+根因与审查记录一致：两层的算符状态跟踪都把 `!` 当普通算符，覆盖前一个算符。
+
+- `src/rules/bash.ts` `processOperator`：`!` 不再更新 `lastOperator`，不再清 `prevWasPipe` / `lastPipeSpan`，也不再重置 `pipelineHadNetwork`（`!` 不结束管道——`curl x | ! python` 的管道网络状态必须留给 PIPED_INTERPRETER 判定）。`!` 分支现在只做两件事：`flushPending()`（防御性，实际到达时 pending 恒为 null——分隔符总在 `!` 之前）与报 `UNSUPPORTED_OPERATOR`。`&` 仍按原规则处理。
+- `src/core/analyze.ts` `deriveBashFinalCwd`：operator 事件为 `!` 时不更新 `lastOperator`，与引擎层一致。
+- 结论：`! cd` 的条件 / 管道 / 后台判定与去掉 `!` 的同一 cd 完全一致。无条件位置的 `! cd` 仍无条件应用（P1-04 未回退，CLI 探针与靶向测试均证实）。
+- 前向扫描（nextIsPipe / nextIsBackground，两层）未动：`!` 事件永远出现在其命令之前、分隔符之后，不可能成为命令事件之后第一个算符事件，所以扫描不可能先撞上 `!`；改它没有意义。
+
+### `&` 腿裁决（审查记录要求明说）
+
+`cd /tmp & ! cd /sub` 修后报 CONDITIONAL_CD，与 plain `cd /tmp & cd /sub` 一致。按真实 bash，前台的 `! cd` 会在后台任务启动后无条件运行，cwd=/sub 是对的；但代码库对 `&` 后 cd 的既有规则就是保守的 CONDITIONAL_CD。按“`!` 透明”统一处理，不悄悄留例外。见 `src/rules/bash.ts` processOperator 的 `!` 分支注释。
+
+### 审查注释里的错误论断已更正
+
+`src/parsers/bash.ts` 的 `negated_command` 注释原称 negated cd“never CONDITIONAL_CD”——该论断只在 `! cd` 本身处于无条件位置时成立，已重写为“与去掉 `!` 的同一 cd 完全一致”，并写明两层透明规则的位置。
+
+### F-04（P2）：`negated` 标志——裁决：删除
+
+删掉 `BashCommandEvent.negated?: boolean`（含 `buildCommand` / `visit` 的 `negated` 参数透传）。理由：
+
+1. `!` operator 事件已在事件流里用 span 完整记录了否定，标志只是重复信息；
+2. 全 `src/` 无任何消费方，唯一读者是断言标志本身的测试（自指钉点）；
+3. 留着会误导后人以为引擎按标志决策——实际两层都按 operator 事件决策。
+
+测试调整：三处 parser 测试去掉 `.negated` 断言，改 pin `not.toHaveProperty("negated")`（锁定删除）+ operator 事件列表 / 命令名（否定不泄漏的实际载体）；另补一处 parser 钉点：`cd /tmp && ! cd /sub; cat ./x` 的 operator 顺序为 `["&&", "!", ";"]`（两层下游依赖该顺序）。语义测试一处注释里的“negated command event”措辞改为“plain command event”；`src/core/analyze.ts:244` 注释同理。
+
+## 验收（全部在 worktree 里亲自跑）
+
+| 命令 | 退出码 | 结果 |
+|---|---|---|
+| `npm run typecheck`（→ `t013-fix11-fix1-typecheck.log`） | 0 | 通过 |
+| `npm run verify:oracle`（→ `t013-fix11-fix1-oracle.log`） | 0 | 1277 checks, 0 failures |
+| 靶向 4 文件 `npx vitest run tests/parser/bash.test.ts tests/semantics/bash.test.ts tests/report/analyze.test.ts tests/adversarial/adversarial.test.ts`（→ `t013-fix11-fix1-targeted.log`） | 0 | 442 passed, 0 failed（FIX-11 审查时 432，新增 10 个 FIX1 钉点） |
+| `npm test` 全量（→ `t013-fix11-fix1-full.log`） | 1 | 1080 passed / 2 failed（1082）：仅 metrics §11.3 P95 与 server launch 两项既存 flake，见下 |
+| base 对照：干净 `e345a7c` 解包（`git archive`，node_modules 软链）上 `npx vitest run tests/metrics/metrics.test.ts tests/server/launch.test.ts`（→ `t013-fix11-fix1-base-control.log`） | 1 | 2 failed / 5 passed——两项 flake 在 base 上同样失败，非回归 |
+
+两项 flake 详情（本次全量）：metrics §11.3 pwsh P95=738.6ms > 300ms 门禁（bash 256.8ms 通过）；launch 测试 60 秒内未打出 listening 行，卡在 `tsc --noEmit`（本 VM 当下极慢，单次 typecheck 约 100 秒以上）。Base 对照上 bash P95 也失败（381.6ms），属负载敏感。
+
+## CLI 复现（`--cwd /tmp/ws --format json`，launcher 直跑）
+
+原始输出：修前 `t013-fix11-fix1-pre.log`，修后 `t013-fix11-fix1-post.log`（探针定义：`t013-fix11-fix1-pre-probes.sh` / `t013-fix11-fix1-post-probes.sh`，同一组 18 个探针）。
+
+| 命令 | 修前 | 修后 |
+|---|---|---|
+| `cd /tmp && ! cd /sub; cat ./x` | cwd /sub，READ ../../sub/x known，无 CONDITIONAL_CD（错） | cwd null，UNSUPPORTED_OPERATOR + CONDITIONAL_CD + UNKNOWN_CWD，无 READ——与去 `!` 对照组完全一致（仅多 UNSUPPORTED_OPERATOR） |
+| `cd /tmp && cd /sub; cat ./x`（对照） | cwd null + CONDITIONAL_CD + UNKNOWN_CWD | 不变 |
+| `false && ! cd /tmp; cat ./x` | cwd /tmp，READ ../x known（可证错误） | cwd null，UNKNOWN_COMMAND + UNSUPPORTED_OPERATOR + CONDITIONAL_CD + UNKNOWN_CWD，无 READ——与对照组一致 |
+| `false && cd /tmp; cat ./x`（对照） | cwd null + CONDITIONAL_CD + UNKNOWN_CWD | 不变 |
+| `cd /tmp || ! cd /sub; cat ./x` | cwd /sub，READ ../../sub/x known（错） | cwd null，UNSUPPORTED_OPERATOR + CONDITIONAL_CD + UNKNOWN_CWD——与对照组一致 |
+| `cd /tmp || cd /sub; cat ./x`（对照） | cwd null + CONDITIONAL_CD + UNKNOWN_CWD | 不变 |
+| `cat ./a.txt | ! cd /tmp; cat ./x` | cwd /tmp，READ ../x known，无 PIPELINE_CD（错） | cwd /tmp/ws，UNSUPPORTED_OPERATOR + PIPELINE_CD，READ a.txt + READ x（对输入 cwd 解析）——与对照组一致 |
+| `cat ./a.txt | cd /tmp; cat ./x`（对照） | cwd /tmp/ws + PIPELINE_CD | 不变 |
+| `cd /tmp & ! cd /sub; cat ./x`（& 腿） | cwd /sub（比 plain 更“准”，与代码库规则不一致） | cwd null，UNSUPPORTED_OPERATOR ×2 + CONDITIONAL_CD + UNKNOWN_CWD——与 plain 对照组一致（保守裁决，见上） |
+| `cd /tmp & cd /sub; cat ./x`（对照） | cwd null + CONDITIONAL_CD | 不变 |
+| `! cd /tmp; cat ./x`（P1-04） | cwd /tmp，READ ../x known | 不变（无条件 `! cd` 仍应用） |
+| `! cd /tmp && cat ./x`（P1-04） | cwd /tmp | 不变 |
+| `! cd /tmp & cat ./x`（P1-04） | cwd /tmp/ws | 不变 |
+| `! cd /tmp | cat ./x`（P1-04） | cwd /tmp/ws + PIPELINE_CD | 不变 |
+| `! cat ./a.txt`（P2-08） | READ a.txt + EXEC cat + UNSUPPORTED_OPERATOR | 不变 |
+| `! cat ./a.txt | wc -l`（P2-08） | 同上 + wc EXEC + STDIN | 不变 |
+
+补充探针（未进脚本，单次跑）：`false || ! cd /tmp; cat ./x` 修后为 cwd null + UNKNOWN_COMMAND + UNSUPPORTED_OPERATOR + CONDITIONAL_CD + UNKNOWN_CWD，与 plain `false || cd /tmp` 对照组一致。说明：按真实 bash 该分支必运行（false 恒失败），但工具不对 `false` 的常量结果求值，plain 形同样报 CONDITIONAL_CD；透明规则要求两者一致，故此处取保守的 CONDITIONAL_CD，而非修前“碰巧对”的无条件应用。
+
+## 已知局限（正式登记）
+
+### F-02（P2，登记，不修行为）
+
+续行切在引号 / 变量一半时不合并。`cat foo\<LF>"bar".txt` → COMPLETE_WITHIN_SUBSET，READ foo + READ bar.txt（各 exact/known）；真实 bash：`\<LF>` 删除后是单个词 `foobar.txt`，只读一个文件。工具以 COMPLETE 断言读了两个并不存在的文件（over-claim），漏了真实目标。`ca\<LF>"t" ./x` → PARTIAL_UNKNOWN + UNKNOWN_COMMAND @0-2，零 READ（fail-closed 方向）；`cat foo\<LF>$V` → READ foo + UNRESOLVED_VARIABLE（fail-closed）。属既存行为（修前同样两词），不在 FIX-11 验收范围（卡片只要求 word 间合并）。登记位置：本日志本节 + `src/parsers/bash.ts` `mergeContinuedWords` 注释（已由“registered follow-up”改为指向本日志）。
+
+### F-03（P2，登记，不修行为）
+
+嵌套否定丢失内层命令。`! ! cat ./a.txt` → PARTIAL_UNKNOWN + UNSUPPORTED_OPERATOR @0-1 + UNKNOWN_COMMAND @2-3（文案“`!` is not in the known command catalogue”），零 READ/EXEC；真实读 `a.txt`。Fail-closed（少报、无 false-known），触发罕见。登记位置：本日志本节 + `src/parsers/bash.ts` `negated_command` 注释（已加指向本日志的说明）。
+
+### 其他（本次确认无变化）
+
+- CRLF 间隙 `cat foo\<CR><LF>bar.txt` 仍两 READ、不合并——符合“恰 2 字节 `\\\n`”判定，tree-sitter 既存行为（审查记录观察项）。
+- 空 `!`、空 `!;` 仍为 PARSE_ERROR，cwd null，零效果（审查记录已核实，本次未动 parser 该路径）。
+
+## 改动文件
+
+- `src/rules/bash.ts`（F-01 引擎层：processOperator 的 `!` 透明）
+- `src/core/analyze.ts`（F-01 报告层：deriveBashFinalCwd 的 `!` 透明；另 `negated_command` 注释一词措辞）
+- `src/parsers/bash.ts`（F-04 删除 `negated` 标志及透传；更正 `negated_command` 错误注释 + F-03 登记指针；`mergeContinuedWords` 注释改为指向本日志 F-02 登记）
+- `tests/parser/bash.test.ts`（F-04 测试调整 + F-01 operator 顺序钉点）
+- `tests/semantics/bash.test.ts`（F-01 五组回归钉点：`&&` / `false &&` / `||` / `|` / `&`）
+- `tests/report/analyze.test.ts`（F-01 四行 N-02 cwd 钉点）
+- `evidence/tests/t013-fix11-fix1*.log`、`evidence/tests/t013-fix11-fix1-*-probes.sh`（本日志与验收日志）
+
+禁碰项未动：fixtures/commands、fixtures/expected、fixtures/ORACLE_INDEX.md、package-lock.json、evidence/s0/、METRICS_REPORT.md（`git status` / diff 核对）。

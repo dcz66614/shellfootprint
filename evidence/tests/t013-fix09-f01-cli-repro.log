@@ -1,0 +1,137 @@
+--- $ grep -rf ./patterns.txt ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 003a363788e1e8bed63166bbea36ca7adf52d27d6cf64543f33b2b9863fc1389
+variables: none provided
+
+effects (3):
+  e1 READ patterns.txt [exact, known] (bash.grep.read) — grep reads its patterns from the file argument
+  e2 READ a.txt/ [directory, known] (bash.grep.read) — grep -r reads files under the directory argument
+  e3 EXEC grep [exact, known] (bash.exec) — starts the grep process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ grep -ieTODO ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 9616095efd9451cc91a5f038d6b8725819951f9faee03fc2f2fe1dace007a4fb
+variables: none provided
+
+effects (2):
+  e1 READ a.txt [exact, known] (bash.grep.read) — grep reads the file argument
+  e2 EXEC grep [exact, known] (bash.exec) — starts the grep process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ curl -vo out https://example.test/a
+status: COMPLETE_WITHIN_SUBSET
+command sha256: c136cfb181b46b723bab8ff3bb7120d60bfa0e8c9e3fbf3b42e71cb6c797ac1b
+variables: none provided
+
+effects (3):
+  e1 NETWORK https://example.test/a [exact, known] (bash.curl.network) — curl fetches https://example.test/a
+  e2 WRITE out [exact, known] (bash.curl.write) — curl -o writes out
+  e3 EXEC curl [exact, known] (bash.exec) — starts the curl process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ grep -rfeTODO ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 775b1506d6601b3ad007902ae99c0672beef312e70647209cb2dcf92e15d39be
+variables: none provided
+
+effects (3):
+  e1 READ eTODO [exact, known] (bash.grep.read) — grep reads its patterns from the file argument
+  e2 READ a.txt/ [directory, known] (bash.grep.read) — grep -r reads files under the directory argument
+  e3 EXEC grep [exact, known] (bash.exec) — starts the grep process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ grep -rfv ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+command sha256: dcd49a0c4041eb4ba7b545acc56a1f83d3986f589a951f2a525afeb1dcd9e35c
+variables: none provided
+
+effects (3):
+  e1 READ v [exact, known] (bash.grep.read) — grep reads its patterns from the file argument
+  e2 READ a.txt/ [directory, known] (bash.grep.read) — grep -r reads files under the directory argument
+  e3 EXEC grep [exact, known] (bash.exec) — starts the grep process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ curl -vo
+status: PARTIAL_UNKNOWN
+command sha256: 483b7d12c071b672cfdb5bb5cfcd060ecc93812fce4149f1b7db5688c0e41707
+variables: none provided
+
+effects (2):
+  e1 EXEC curl [exact, known] (bash.exec) — starts the curl process
+  e2 UNKNOWN (unknown target) [unknown, unknown] (unknown.missing-operand) — curl -vo was given no value; the request cannot be made
+
+unknowns (1):
+  - MISSING_OPERAND (bytes 5-8): curl -vo was given no value; the request cannot be made
+
+limitations (1):
+--- $ grep -f ./patterns.txt ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 1a5ad37549803c6cba84402e48b1cdd36aa0c137157b6ce0fb569863a7e5abba
+variables: none provided
+
+effects (3):
+  e1 READ patterns.txt [exact, known] (bash.grep.read) — grep reads its patterns from the file argument
+  e2 READ a.txt [exact, known] (bash.grep.read) — grep reads the file argument
+  e3 EXEC grep [exact, known] (bash.exec) — starts the grep process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ curl -o out https://example.test/a
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 7f14a1ee3caef847933afec91713b485d885fcf342c65b20e199d02799a256cf
+variables: none provided
+
+effects (3):
+  e1 NETWORK https://example.test/a [exact, known] (bash.curl.network) — curl fetches https://example.test/a
+  e2 WRITE out [exact, known] (bash.curl.write) — curl -o writes out
+  e3 EXEC curl [exact, known] (bash.exec) — starts the curl process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ curl -oout https://example.test/a
+status: COMPLETE_WITHIN_SUBSET
+command sha256: e8fd718ba0526baf528efb43b09ed42de7be3d63bb93947eb82d5c199d5d132f
+variables: none provided
+
+effects (3):
+  e1 NETWORK https://example.test/a [exact, known] (bash.curl.network) — curl fetches https://example.test/a
+  e2 WRITE out [exact, known] (bash.curl.write) — curl -o writes out
+  e3 EXEC curl [exact, known] (bash.exec) — starts the curl process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+--- $ grep -eTODO ./a.txt
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 03a11d34fc0c27174eb02e56651e44baa32dff73ca2db914fb547324c7428ed8
+variables: none provided
+
+effects (2):
+  e1 READ a.txt [exact, known] (bash.grep.read) — grep reads the file argument
+  e2 EXEC grep [exact, known] (bash.exec) — starts the grep process
+
+unknowns (0):
+  (none)
+
+limitations (1):

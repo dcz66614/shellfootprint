@@ -1,0 +1,66 @@
+{
+  "id": "SF-P-09",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "5b6a815122310bc616a7a6b70324170389d9f9f2219ebf42f5fd85f5771d51ce",
+  "effects": [
+    {
+      "id": "SF-P-09-e1",
+      "kind": "READ",
+      "target": "tmp\\old.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 23,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 23
+      },
+      "ruleId": "pwsh.move-item.read",
+      "reason": "Move-Item reads the source file"
+    },
+    {
+      "id": "SF-P-09-e2",
+      "kind": "WRITE",
+      "target": "archive\\old.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 41,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 41
+      },
+      "ruleId": "pwsh.move-item.write",
+      "reason": "Move-Item writes the destination file"
+    },
+    {
+      "id": "SF-P-09-e3",
+      "kind": "DELETE",
+      "target": "tmp\\old.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 23,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 23
+      },
+      "ruleId": "pwsh.move-item.delete",
+      "reason": "Move-Item removes the source file"
+    }
+  ],
+  "unknowns": []
+}

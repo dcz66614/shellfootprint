@@ -1,0 +1,16 @@
+cmd: git -C /tmp -- status
+  status: PARTIAL_UNKNOWN | effects: [('EXEC', 'native.git.exec', 'git'), ('UNKNOWN', 'unknown.git-option', None)] | unknowns: ['GIT_OPTION']
+cmd: git -- status
+  status: PARTIAL_UNKNOWN | effects: [('EXEC', 'native.git.exec', 'git'), ('UNKNOWN', 'unknown.git-option', None)] | unknowns: ['GIT_OPTION']
+cmd: git --git-dir=/tmp/repo/.git -- status
+  status: PARTIAL_UNKNOWN | effects: [('EXEC', 'native.git.exec', 'git'), ('UNKNOWN', 'unknown.git-option', None)] | unknowns: ['GIT_OPTION']
+cmd: git --
+  status: PARTIAL_UNKNOWN | effects: [('EXEC', 'native.git.exec', 'git'), ('UNKNOWN', 'unknown.git-option', None)] | unknowns: ['GIT_OPTION']
+cmd: git -c core.x=y -- status
+  status: PARTIAL_UNKNOWN | effects: [('EXEC', 'native.git.exec', 'git'), ('UNKNOWN', 'unknown.git-option', None)] | unknowns: ['GIT_OPTION']
+cmd: git -C /tmp status -- file.txt
+  status: COMPLETE_WITHIN_SUBSET | effects: [('READ', 'native.git.read', '/tmp'), ('EXEC', 'native.git.exec', 'git')] | unknowns: []
+cmd: git status -- file.txt
+  status: COMPLETE_WITHIN_SUBSET | effects: [('READ', 'native.git.read', '.'), ('EXEC', 'native.git.exec', 'git')] | unknowns: []
+cmd: git -C /tmp status
+  status: COMPLETE_WITHIN_SUBSET | effects: [('READ', 'native.git.read', '/tmp'), ('EXEC', 'native.git.exec', 'git')] | unknowns: []

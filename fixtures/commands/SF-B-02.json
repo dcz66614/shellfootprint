@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-02",
+  "shell": "bash",
+  "command": "printf ok > ./out.txt",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

@@ -1,0 +1,37 @@
+
+> shellfootprint@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t010[39m
+
+ [32m✓[39m tests/report/analyze.test.ts [2m([22m[2m134 tests[22m[2m)[22m[33m 800[2mms[22m[39m
+   [32m✓[39m analyzeCommand basics [2m(5)[22m
+     [33m[2m✓[22m[39m is deterministic: the same input twice yields an equal report[33m 309[2mms[22m[39m
+ [32m✓[39m tests/report/oracle.test.ts [2m([22m[2m63 tests[22m[2m)[22m[33m 1026[2mms[22m[39m
+ [32m✓[39m tests/semantics/powershell.test.ts [2m([22m[2m90 tests[22m[2m)[22m[33m 771[2mms[22m[39m
+ [32m✓[39m tests/server/server.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1187[2mms[22m[39m
+ [32m✓[39m tests/parser/bash.test.ts [2m([22m[2m68 tests[22m[2m)[22m[33m 366[2mms[22m[39m
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m113 tests[22m[2m)[22m[33m 831[2mms[22m[39m
+ [32m✓[39m tests/fixtures/bash.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 401[2mms[22m[39m
+ [32m✓[39m tests/parser/powershell.test.ts [2m([22m[2m72 tests[22m[2m)[22m[33m 835[2mms[22m[39m
+ [32m✓[39m tests/fixtures/fixtures-schema.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 372[2mms[22m[39m
+ [32m✓[39m tests/fixtures/pwsh-rules.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 327[2mms[22m[39m
+ [32m✓[39m tests/paths/resolve.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 194[2mms[22m[39m
+ [32m✓[39m tests/privacy/paths-privacy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/powershell.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/bash.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m tests/paths/cwd.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m tests/paths/variables.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m tests/server/launch.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 18320[2mms[22m[39m
+   [32m✓[39m documented start path [2m(1)[22m
+     [33m[2m✓[22m[39m npm run serve -- --port 0 launches the server and /api/meta answers 200[33m 18315[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m      Tests [22m [1m[32m748 passed[39m[22m[90m (748)[39m
+[2m   Start at [22m 04:19:07
+[2m   Duration [22m 19.54s[2m (tests 86%, import 10%, transform 3%, worker 1%)[22m
+
+[2m    Isolate [22m [33m17 workers spawned[39m[2m · ~882ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~4.11s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

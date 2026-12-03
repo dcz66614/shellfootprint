@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-06",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "0370d7e72321a00e4e5913107b8621ca9f7a7659d5c475aeb979010c355daba7",
+  "effects": [
+    {
+      "id": "SF-P-06-e1",
+      "kind": "WRITE",
+      "target": "logs\\run.log",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "pwsh.add-content.write",
+      "reason": "Add-Content appends to run.log"
+    }
+  ],
+  "unknowns": []
+}

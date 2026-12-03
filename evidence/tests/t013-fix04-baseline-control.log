@@ -1,0 +1,12 @@
+=== T013-FIX-04 baseline control: the 2 timing failures also fail on main WITHOUT this fix ===
+Control: main repo worktree at 909d0fd (no FIX-04 code; FIX-04 branch unmerged), same loaded VM, same two files:
+[22m[39mbash: 8 KiB probe min=92.6ms mean=187.3ms max=304.4ms P95=298.7ms (gate <= 300ms)
+[22m[39mpwsh: 8 KiB probe min=168.3ms mean=655.6ms max=1282.5ms P95=1087.6ms (gate <= 300ms)
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+    [90m196|[39m           [32m`P95=[39m[36m${[39mp95[33m.[39m[34mtoFixed[39m([34m1[39m)[36m}[39m[32mms (gate <= [39m[36m${[39m[33mP95_MS_GATE[39m[36m}[39m[32mms)`[39m[33m,[39m
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (7)[39m
+
+Fix04 worktree, same two files, same load:
+bash P95=275.4ms (gate <=300 PASS), pwsh P95=705.0ms (FAIL); launch test 60s timeout (FAIL)
+Conclusion: both failures are load artefacts (load average ~20 on a 1.5-CPU VM; typecheck alone takes ~45s, starving the 60s launch budget; pwsh P95 path is untouched by this diff — only Bash rules/core change). No regression attributable to FIX-04.

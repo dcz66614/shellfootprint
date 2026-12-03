@@ -1,0 +1,21 @@
+{
+  "id": "SF-U-11",
+  "shell": "bash",
+  "status": "PARSE_ERROR",
+  "commandSha256": "cbbdc01fc8bb5acb86f4ec7801b5dae5e97a0127ae3a1455581a1503403abcb5",
+  "effects": [],
+  "unknowns": [
+    {
+      "reasonCode": "PARSE_ERROR",
+      "message": "unclosed double quote; the command boundary cannot be recovered",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 14,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 14
+      }
+    }
+  ]
+}

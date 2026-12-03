@@ -1,0 +1,47 @@
+{
+  "id": "SF-P-08",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "de4f02dd400ff8a637831acf00fd65a7ad1876538e6eace9bf5f950c5e85c95d",
+  "effects": [
+    {
+      "id": "SF-P-08-e1",
+      "kind": "READ",
+      "target": "data\\input.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "pwsh.copy-item.read",
+      "reason": "Copy-Item reads the source file"
+    },
+    {
+      "id": "SF-P-08-e2",
+      "kind": "WRITE",
+      "target": "data\\backup.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 27,
+        "endByte": 44,
+        "startRow": 0,
+        "startColumn": 27,
+        "endRow": 0,
+        "endColumn": 44
+      },
+      "ruleId": "pwsh.copy-item.write",
+      "reason": "Copy-Item writes the destination file"
+    }
+  ],
+  "unknowns": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "SF-U-10",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "bebcacd769ac92ec9203c812938e300d30c060d6e7ef58c14a187ddc8075e8cc",
+  "effects": [
+    {
+      "id": "SF-U-10-e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "unknown.env-command",
+      "reason": "the env launcher is not modelled; the executed command's effects are unknown"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "ENV_COMMAND",
+      "message": "the env launcher is not modelled, so the executed command's effects are unknown",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      }
+    }
+  ]
+}

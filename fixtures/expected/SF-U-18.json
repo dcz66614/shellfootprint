@@ -1,0 +1,41 @@
+{
+  "id": "SF-U-18",
+  "shell": "pwsh",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "6573beaa54d83262cfc2febace510a75d6ececa2b00038d7a9e575fbd9f6dc02",
+  "effects": [
+    {
+      "id": "SF-U-18-e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 6,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 6
+      },
+      "ruleId": "unknown.dynamic-call",
+      "reason": "the call operator target $cmd is a variable, so the invoked command is unknown"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "DYNAMIC_CALL",
+      "message": "the call operator target $cmd is a variable, so the invoked command is unknown",
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 6,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 6
+      }
+    }
+  ]
+}

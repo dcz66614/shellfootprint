@@ -1,0 +1,36 @@
+=== Set-Location @files .\x
+status PARTIAL_UNKNOWN cwd None
+effects [{"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 13, "endByte": 19, "startRow": 0, "startColumn": 13, "endRow": 0, "endColumn": 19}, "ruleId": "unknown.unmodelled-node", "reason": "an unmodelled syntax node is present; its side effects are unknown", "id": "e1"}]
+unknowns [('UNMODELLED_NODE', None)]
+=== Set-Location @files
+status PARTIAL_UNKNOWN cwd None
+effects [{"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 0, "endByte": 12, "startRow": 0, "startColumn": 0, "endRow": 0, "endColumn": 12}, "ruleId": "unknown.unknown-cwd", "reason": "Set-Location with no target changes to the home directory, which is not in the variable snapshot", "id": "e1"}, {"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 13, "endByte": 19, "startRow": 0, "startColumn": 13, "endRow": 0, "endColumn": 19}, "ruleId": "unknown.unmodelled-node", "reason": "an unmodelled syntax node is present; its side effects are unknown", "id": "e2"}]
+unknowns [('UNKNOWN_CWD', None), ('UNMODELLED_NODE', None)]
+=== Set-Location @files .\x; Get-Content .\y.txt
+status PARTIAL_UNKNOWN cwd None
+effects [{"kind": "READ", "target": "x\\y.txt", "targetKind": "file", "scope": "exact", "certainty": "known", "outsideWorkspace": false, "sourceSpan": {"startByte": 37, "endByte": 44, "startRow": 0, "startColumn": 37, "endRow": 0, "endColumn": 44}, "ruleId": "pwsh.get-content.read", "reason": "after Set-Location .\\x, y.txt resolves under x/", "id": "e1"}, {"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 13, "endByte": 19, "startRow": 0, "startColumn": 13, "endRow": 0, "endColumn": 19}, "ruleId": "unknown.unmodelled-node", "reason": "an unmodelled syntax node is present; its side effects are unknown", "id": "e2"}]
+unknowns [('UNMODELLED_NODE', None)]
+=== Set-Location @files[0] .\x
+status PARTIAL_UNKNOWN cwd None
+effects [{"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 13, "endByte": 22, "startRow": 0, "startColumn": 13, "endRow": 0, "endColumn": 22}, "ruleId": "unknown.unmodelled-node", "reason": "an unmodelled syntax node is present; its side effects are unknown", "id": "e1"}]
+unknowns [('UNMODELLED_NODE', None)]
+=== Set-Location -Path @files .\x
+status PARTIAL_UNKNOWN cwd None
+effects [{"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 19, "endByte": 25, "startRow": 0, "startColumn": 19, "endRow": 0, "endColumn": 25}, "ruleId": "unknown.unmodelled-node", "reason": "an unmodelled syntax node is present; its side effects are unknown", "id": "e1"}]
+unknowns [('UNMODELLED_NODE', None)]
+=== Set-Location @files -Path .\x
+status PARTIAL_UNKNOWN cwd None
+effects [{"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 13, "endByte": 19, "startRow": 0, "startColumn": 13, "endRow": 0, "endColumn": 19}, "ruleId": "unknown.unmodelled-node", "reason": "an unmodelled syntax node is present; its side effects are unknown", "id": "e1"}]
+unknowns [('UNMODELLED_NODE', None)]
+=== Set-Location .\a @files
+status PARTIAL_UNKNOWN cwd C:\ws\a
+effects [{"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 17, "endByte": 23, "startRow": 0, "startColumn": 17, "endRow": 0, "endColumn": 23}, "ruleId": "unknown.unmodelled-node", "reason": "an unmodelled syntax node is present; its side effects are unknown", "id": "e1"}]
+unknowns [('UNMODELLED_NODE', None)]
+=== Set-Location $Dir/sub
+status PARTIAL_UNKNOWN cwd None
+effects [{"kind": "UNKNOWN", "target": null, "targetKind": "unknown", "scope": "unknown", "certainty": "unknown", "outsideWorkspace": null, "sourceSpan": {"startByte": 13, "endByte": 21, "startRow": 0, "startColumn": 13, "endRow": 0, "endColumn": 21}, "ruleId": "unknown.unresolved-variable", "reason": "$Dir is not in the variable snapshot, so the Set-Location target cannot be resolved", "id": "e1"}]
+unknowns [('UNRESOLVED_VARIABLE', None)]
+=== Set-Location .\a
+status COMPLETE_WITHIN_SUBSET cwd C:\ws\a
+effects []
+unknowns []

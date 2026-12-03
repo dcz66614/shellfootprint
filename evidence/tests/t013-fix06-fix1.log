@@ -1,0 +1,10 @@
+T013-FIX-06 FIX1 (review F-04, coordinator-applied)
+- Dangling -Path/-LiteralPath with no value now reports a parameter-binding
+  error message instead of the home-directory message (same UNKNOWN_CWD
+  code, same cwd handling; fail-closed behaviour unchanged).
+- Verified: typecheck exit 0; tests/semantics/powershell.test.ts 96/96;
+  CLI `Set-Location -Path` -> PARTIAL_UNKNOWN, UNKNOWN_CWD,
+  "Set-Location -Path was given no value; the target cannot be determined".
+- F-01 (analyze.ts derivePwshFinalCwd headline-cwd truncation, pre-existing,
+  confirmed by coordinator CLI probe) NOT fixed here: separate task, file
+  outside FIX-06 scope. F-02/F-03 (verbatim family) belong to FIX-01.

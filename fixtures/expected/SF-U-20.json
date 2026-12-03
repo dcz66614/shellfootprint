@@ -1,0 +1,41 @@
+{
+  "id": "SF-U-20",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "ece32a1007ea811006ccf66d0a9e5ebd7007dcd36888985261d2d55481b644d7",
+  "effects": [
+    {
+      "id": "SF-U-20-e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 7,
+        "endByte": 14,
+        "startRow": 0,
+        "startColumn": 7,
+        "endRow": 0,
+        "endColumn": 14
+      },
+      "ruleId": "unknown.unresolved-variable",
+      "reason": "$TARGET is not in the variable snapshot, so the delete target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNRESOLVED_VARIABLE",
+      "message": "$TARGET is not in the variable snapshot, so the delete target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 7,
+        "endByte": 14,
+        "startRow": 0,
+        "startColumn": 7,
+        "endRow": 0,
+        "endColumn": 14
+      }
+    }
+  ]
+}

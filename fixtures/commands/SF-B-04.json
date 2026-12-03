@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-04",
+  "shell": "bash",
+  "command": "rm -rf ../outside",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

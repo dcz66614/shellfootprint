@@ -1,0 +1,16 @@
+=== FINAL-STATE 2026-12-01T07:31:27Z ===
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+typecheck exit=0
+> shellfootprint@0.1.0 test:semantics
+ Test Files  5 passed (5)
+      Tests  380 passed (380)
+
+> shellfootprint@0.1.0 verify:oracle
+> node scripts/verify-oracle.ts
+
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS
+verify:oracle exit=0

@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-13",
+  "shell": "bash",
+  "command": "wc -l < ./data/rows.csv 2> ./logs/wc.err",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-13",
+  "shell": "pwsh",
+  "command": "Invoke-Expression \"Get-Content ./a.txt\"",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

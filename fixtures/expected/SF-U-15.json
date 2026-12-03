@@ -1,0 +1,91 @@
+{
+  "id": "SF-U-15",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "5b35a108df5f246244acd0536eb714d36169c910ddbcbb5d285a2c4ce00e3625",
+  "effects": [
+    {
+      "id": "SF-U-15-e1",
+      "kind": "EXEC",
+      "target": "python3",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 7,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 7
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the python3 process"
+    },
+    {
+      "id": "SF-U-15-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 28,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 28
+      },
+      "ruleId": "unknown.interpreter-code",
+      "reason": "python3 -c runs code supplied by command substitution; its side effects are not analysed"
+    },
+    {
+      "id": "SF-U-15-e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 27
+      },
+      "ruleId": "unknown.command-substitution",
+      "reason": "command substitution output is dynamic; its content cannot be determined statically"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "INTERPRETER_CODE",
+      "message": "python3 -c runs code supplied by command substitution whose side effects cannot be determined statically",
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 28,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 28
+      }
+    },
+    {
+      "reasonCode": "COMMAND_SUBSTITUTION",
+      "message": "command substitution output is dynamic and cannot be determined statically",
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 27
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "SF-B-13",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "f6176d0c177eeac9bc34e0f8db8e3a065b739aca839652cf4404ee4065eee020",
+  "effects": [
+    {
+      "id": "SF-B-13-e1",
+      "kind": "READ",
+      "target": "data/rows.csv",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 23,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 23
+      },
+      "ruleId": "bash.redirect.read",
+      "reason": "input redirection reads rows.csv"
+    },
+    {
+      "id": "SF-B-13-e2",
+      "kind": "WRITE",
+      "target": "logs/wc.err",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 27,
+        "endByte": 40,
+        "startRow": 0,
+        "startColumn": 27,
+        "endRow": 0,
+        "endColumn": 40
+      },
+      "ruleId": "bash.redirect.write",
+      "reason": "stderr redirection writes wc.err"
+    },
+    {
+      "id": "SF-B-13-e3",
+      "kind": "EXEC",
+      "target": "wc",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 2,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 2
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the wc process"
+    }
+  ],
+  "unknowns": []
+}

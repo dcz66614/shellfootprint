@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-10",
+  "shell": "bash",
+  "command": "env git status",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

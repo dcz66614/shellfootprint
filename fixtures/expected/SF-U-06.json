@@ -1,0 +1,60 @@
+{
+  "id": "SF-U-06",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "4f0b3cfc4bc02c30b13313c0451f88ec8d8aa610ad15c7fdfa24760ad8010548",
+  "effects": [
+    {
+      "id": "SF-U-06-e1",
+      "kind": "EXEC",
+      "target": "find",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the find process"
+    },
+    {
+      "id": "SF-U-06-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 7,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 7,
+        "endRow": 0,
+        "endColumn": 12
+      },
+      "ruleId": "unknown.find-exec",
+      "reason": "find -exec runs an arbitrary command per match; the executed command's side effects are unknown"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "FIND_EXEC",
+      "message": "find -exec runs an arbitrary command per match; its side effects are unknown",
+      "sourceSpan": {
+        "startByte": 7,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 7,
+        "endRow": 0,
+        "endColumn": 12
+      }
+    }
+  ]
+}

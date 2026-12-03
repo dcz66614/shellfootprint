@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-06",
+  "shell": "pwsh",
+  "command": "Add-Content .\\logs\\run.log \"done\"",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

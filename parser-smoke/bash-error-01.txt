@@ -1,0 +1,6 @@
+# bash-error-01
+command: echo "unclosed
+rootType: program
+hasError: true
+errorNodes: [{"type":"ERROR","startIndex":5,"endIndex":14,"missing":false}]
+tree: (program (command name: (command_name (word))) (ERROR (string_content)))

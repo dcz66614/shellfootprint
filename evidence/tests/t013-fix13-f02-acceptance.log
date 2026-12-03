@@ -1,0 +1,105 @@
+# P036-T013-FIX-13-F02: acceptance log (branch t013-fix13-f02, base main 19dc88b)
+
+Task: F-02 (P1, queued follow-up from the T013-FIX-13-F01 reviews) — named
+`-Path`/`-LiteralPath` + positional destination mixed binding: `Copy-Item
+-Path @files .\dest` wrongly reported MISSING_DESTINATION + READ dest, and
+the non-splat `Copy-Item -Path .\a.txt .\dest` did the same (MISSING_DESTINATION
++ READ a.txt + READ dest; Move-Item additionally DELETE dest).
+
+## Fix (src/rules/powershell.ts, handleCopyMove only)
+
+- A named `-Path`/`-LiteralPath` already occupies the source role (position 0),
+  so when no named `-Destination` is given the FIRST positional slot is the
+  destination (position 1). Presence is checked with `namedParam` (not
+  `namedValue`), so `-Path @files` — whose value stays null after the splat is
+  consumed — counts as a named source. The FIX1 "destination is the last TOKEN
+  slot" rule still governs the all-positional case; the comment in
+  `handleCopyMove` records the named-source exception so the two rules are not
+  confused.
+- A dynamic first positional slot means the destination itself is unknown
+  (`Copy-Item -Path .\src @files` → UNMODELLED_NODE, no MISSING_DESTINATION).
+- Slots past the destination are excess: reported with EXTRA_ARGUMENT via the
+  established `extraSlots` mechanism (keep=1), instead of silently dropped.
+  (The all-positional excess-token case, R-01, is unchanged and stays with the
+  F-06 follow-up.)
+
+## Deliberate decisions (pinned by tests)
+
+- `Copy-Item -Path @files .\dest` still reports MISSING_PATH for the source:
+  the splat consumed by `-Path` leaves no value, and the codebase convention
+  (pinned by T013-FIX-13-F01 for `-Path @files -Destination .\dest` and
+  `Get-Content -Path @files`) is to report MISSING_PATH exactly as if no value
+  had been given. The F-02 acceptance is "no MISSING_DESTINATION + no READ
+  dest", which the fix satisfies; MISSING_PATH is a different code and is
+  kept.
+- `Copy-Item -Path .\a.txt -Destination .\dest .\extra` is UNCHANGED
+  (COMPLETE, READ extra as a source): with a named -Destination every
+  positional is a source, as before. That shape is F-06 family (positional
+  after a named destination has no parameter to bind to) and is out of this
+  task's scope; recorded as a P2 observation below.
+
+## Test numbers (personally run in this worktree, TMPDIR outside the worktree)
+
+- typecheck: exit 0
+- verify:oracle: 1277 checks, 0 failures — PASS
+- targeted pwsh (semantics pwsh + adversarial): 195/195 (base 189; +6 new)
+- parser (bash + pwsh): 172/172
+- full suite: 29 files, 1260/1260 passed (base 1254; delta = 6 new tests)
+
+## CLI probes (personally run, --shell pwsh --cwd 'C:\ws' --format json)
+
+Full FIX output: evidence/tests/t013-fix13-f02-fix-cli.log
+Full BASE output (main 19dc88b): evidence/tests/t013-fix13-f02-base-cli.log
+FIX-vs-BASE diff: evidence/tests/t013-fix13-f02-base-vs-fix.diff (9 shapes
+changed, all intended; the other 13 shapes are byte-identical)
+
+Fixed shapes (FIX state):
+- `Copy-Item -Path @files .\dest` → PARTIAL_UNKNOWN: UNKNOWN + WRITE dest;
+  unknowns [MISSING_PATH 0-29]. No MISSING_DESTINATION, no READ dest.
+- `Copy-Item -LiteralPath @files .\dest` → same; unknowns [MISSING_PATH 0-36].
+- `Copy-Item -Path .\a.txt .\dest` → COMPLETE: READ a.txt + WRITE dest.
+- `Move-Item -Path .\a.txt .\dest` → COMPLETE: READ a.txt + WRITE dest +
+  DELETE a.txt (no DELETE dest).
+- `Move-Item -Path @files .\dest` → PARTIAL_UNKNOWN: UNKNOWN + WRITE dest;
+  unknowns [MISSING_PATH 0-29].
+- `Copy-Item -Path $UNSET .\dest` → PARTIAL_UNKNOWN: UNKNOWN + WRITE dest;
+  unknowns [UNRESOLVED_VARIABLE 16-22].
+- `Copy-Item -Path .\a.txt @files` → PARTIAL_UNKNOWN: UNKNOWN + READ a.txt;
+  unknowns [UNMODELLED_NODE 24-30]. No MISSING_DESTINATION.
+- `Copy-Item -Path .\a.txt .\b.txt .\c.txt` → PARTIAL_UNKNOWN: READ a.txt +
+  WRITE b.txt + UNKNOWN; unknowns [EXTRA_ARGUMENT 32-39].
+- `Copy-Item -Path .\a.txt @files .\dest` → PARTIAL_UNKNOWN: UNKNOWN + READ
+  a.txt + UNKNOWN; unknowns [UNMODELLED_NODE 24-30, EXTRA_ARGUMENT 31-37].
+
+No-regression shapes (FIX == BASE, verified by diff):
+- `Copy-Item .\src .\dest`, `Copy-Item @files .\dest`,
+  `Copy-Item -Path .\a.txt -Destination .\dest`,
+  `Copy-Item -Path @files -Destination .\dest` (MISSING_PATH pinned),
+  `Copy-Item -Path @files`, `Copy-Item -Path .\a.txt` (MISSING_DESTINATION),
+  `Copy-Item @files .\src .\dest`, `Copy-Item .\a.txt @files .\dest`
+  (FIX1 guards), `Copy-Item .\src .\dest @files`,
+  `Move-Item .\src .\dest @files` (FIX1 regression cases),
+  `Copy-Item -Destination .\dest @files`,
+  `Copy-Item -Path .\a.txt -Destination .\dest .\extra` (see P2 below).
+
+## New tests (6)
+
+- tests/semantics/powershell.test.ts (5, in the T013-FIX-13-F01 describe):
+  `-Path @files` / `-LiteralPath @files` write the destination; non-splat
+  `-Path .\a.txt .\dest` (+ Move-Item, + `$UNSET`); `-Path .\a.txt @files`
+  leaves the destination unknown; excess positional flagged EXTRA_ARGUMENT;
+  `-Path .\a.txt` with no positional still MISSING_DESTINATION (guard).
+- tests/adversarial/adversarial.test.ts (1): headline F-02 shapes through the
+  real `analyzeCommand` entry point, with exact spans.
+
+## New findings
+
+- P2 (pre-existing, out of scope, F-06 family): `Copy-Item -Path .\a.txt
+  -Destination .\dest .\extra` reports COMPLETE with READ extra — a positional
+  after named -Path AND -Destination is read as a source, although real
+  PowerShell has no positional parameter left to bind it to. Unchanged by this
+  fix (named -Destination branch untouched); suggest the F-06 follow-up cover
+  it together with R-01.
+- No other findings. Frozen files untouched (fixtures/, ORACLE_INDEX.md,
+  package-lock.json, evidence/s0/, METRICS_REPORT.md); no src/parsers/,
+  src/core/, src/paths/ changes; static analysis only, nothing executed.

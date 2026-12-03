@@ -1,0 +1,85 @@
+{
+  "id": "SF-B-15",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "f3c76f46366331c0b0968c9fa9c039af3db0864207cf2cc59f7219382d1d046a",
+  "effects": [
+    {
+      "id": "SF-B-15-e1",
+      "kind": "READ",
+      "target": "a.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 11
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "SF-B-15-e2",
+      "kind": "READ",
+      "target": "b.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 19,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 19
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "SF-B-15-e3",
+      "kind": "WRITE",
+      "target": "combined.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 22,
+        "endByte": 36,
+        "startRow": 0,
+        "startColumn": 22,
+        "endRow": 0,
+        "endColumn": 36
+      },
+      "ruleId": "bash.redirect.write",
+      "reason": "output redirection creates combined.txt"
+    },
+    {
+      "id": "SF-B-15-e4",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    }
+  ],
+  "unknowns": []
+}

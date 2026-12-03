@@ -1,0 +1,58 @@
+# P036 T013-FIX-07 — 施工验收记录 (acceptance log)
+
+- Worktree: `~/workspace/projects/P036-shellfootprint-t013-fix07`, branch `t013-fix07`, base `e345a7c`
+- 任务原文：`evidence/review/FIX_TASKS.md` T013-FIX-07 行；`evidence/review/REVIEW_PACK_01.md` P1-08 / P1-14 / P2-22
+- 日期：2026-12-01 ~07:10–07:25 UTC。未合并，未动 main。
+
+## 改动文件（5 个，均在允许集内）
+
+- `src/rules/bash.ts` — `handleRm` 递归分支：pattern 除外，递归 `rm`/`rmdir` 目标一律 directory/directory/possible（P1-08）。旧 T006-FIX1 窄化（仅 `..` 目标强制、其余走 `fileForm`）已删除；`rmdir` 由旧的 directory + resolvePath certainty（exact 时 known）改为与递归 rm 一致的 directory/directory/possible（按 FIX_TASKS 验收句“递归 rm/rmdir 目标一律 directory/directory/possible”）。`..` 覆写逻辑不再需要单独分支（新规则已覆盖），`rm -rf ./dir/` 尾斜杠仍为 directory，非递归 `rm` 仍走 `fileForm`。模块头 F-09 段落同步更新。
+- `src/rules/powershell.ts` — `handleRemoveItem` 的 `-Recurse` 分支：尾段有扩展名（与 Get-ChildItem 同款词法启发式：含 `.` 且非首字符）按 file/exact/known，reason 改为 `Remove-Item -Recurse deletes <target>`；无扩展名保留 directory/directory/possible + subtree reason（P1-14 / T011 F-03）。P2-22 登记：`Remove-Item .\mydir`（无 -Recurse）分类不动，登记在模块头 fail-closed notes（新增 bullet，注明属词法解析器固有限制、与 F-03 家族合并登记）及 `handleRemoveItem` 非递归分支注释。登记前核查：原文件头与 `computeLimitations` 均无该条登记，故补登记是新增行为。
+- `tests/adversarial/adversarial.test.ts` — 翻转 T011 F-03 pin（现 file/exact/known，标题改为 FIXED by T013-FIX-07）、ADV-P13（`effects[0]` directory→file）、文件头 deferral 清单同步；新增 P1-08 pin（`rm -rf ./mydir` / `rm -r ./mydir` 均为 directory/directory/possible）。ADV-B09（SF-B-04）与 ADV-F09-rm（`rm -rf ..`）行为未变，未动。
+- `tests/semantics/bash.test.ts` — 翻转 `rm -rf ./tmp` 测试（file/exact/known → directory/directory/possible）；`rmdir ./empty` certainty known→possible；新增回归：`rm -rf ./mydir` / `./mydir/sub` / `rm -r ./mydir` 三组、尾斜杠 `./dir/`、glob pattern 例外（`rm -rf ./tmp/*.log` 仍 pattern/pattern/possible）。
+- `tests/semantics/powershell.test.ts` — 新增：`-Recurse`  dotted 尾段 file/exact/known；`-Recurse .\mydir` directory/possible；无 `-Recurse` 的 `Remove-Item .\mydir` 仍 file/exact/known（P2-22 登记 pin，分类未改）。
+
+禁碰文件未动：`fixtures/`（commands/expected/ORACLE_INDEX.md）、`package-lock.json`、`evidence/s0/`、`METRICS_REPORT.md`。`git status` 仅上述 5 个修改 + 本批 `evidence/tests/t013-fix07-*.log`。
+
+## 验收命令与退出码（全部在 worktree 内亲自跑）
+
+| 命令 | 退出码 | 结果 |
+|---|---|---|
+| `npm ci`（worktree 初建时无 node_modules，`tsc` 不存在，exit 127） | 0 | 依赖装好；`t013-fix07-npm-ci.log` |
+| `npm run typecheck` | 0 | `t013-fix07-typecheck.log`（中途两次失败已修：一次 `PwshRuleResult` 无 `status` 字段——改用 unknowns/isParseError 断言；一次编辑丢了 `});`——已补回） |
+| `npm run verify:oracle` | 0 | **1277 checks, 0 failures**；60 fixtures；`t013-fix07-verify-oracle.log` |
+| `npx vitest run tests/semantics/bash.test.ts tests/semantics/powershell.test.ts tests/adversarial/adversarial.test.ts` | 0 | 311/311 通过；`t013-fix07-test-targeted.log` |
+| `npm test` 全量 | 1 | **1064/1066**；仅 2 失败，见下；`t013-fix07-test-full.log` |
+
+## 全量仅有的 2 失败 — 既存负载敏感 flake，已在干净 base e345a7c 上复现对照
+
+1. `tests/metrics/metrics.test.ts` §11.3 P95：全量跑 P95=321.5ms（>300ms 门禁）；本分支隔离重跑时 pwsh 探针 P95=773.0ms（bash 210.3ms 通过）。
+2. `tests/server/launch.test.ts`：`npm run serve` 60 秒内未打印 listening 行，输出停在 `build:server` 的 typecheck 阶段（VM 负载下 tsc 未在时限内完成）。
+
+对照（临时 worktree `/tmp/fix07-base` @ e345a7c，`npm ci` 后隔离跑同一 2 个文件，已删除）：**同样 2 失败**，bash P95=404.3ms，launch 同样 60s 超时。见 `t013-fix07-test-flaky-base-control.log`；本分支隔离重跑见 `t013-fix07-test-flaky-isolated.log`。结论：两项均为 base 已有、与本次改动无关的负载敏感 flake（FIX-03/前置条件合并时亦有同类记录）。
+
+## CLI 复现（真实 launcher，`npm run cli --silent -- analyze … --format json`；全文见 `t013-fix07-cli-repro.log`）
+
+| 命令 | status | DELETE 效果 |
+|---|---|---|
+| `rm -rf ./mydir` (bash, cwd /tmp/ws) | COMPLETE_WITHIN_SUBSET | `mydir` directory/directory/possible |
+| `rm -rf ./mydir/sub` | COMPLETE_WITHIN_SUBSET | `mydir/sub` directory/directory/possible |
+| `rm -r ./mydir` | COMPLETE_WITHIN_SUBSET | `mydir` directory/directory/possible |
+| `rm -rf ./dir/` | COMPLETE_WITHIN_SUBSET | `dir` directory/directory/possible（尾斜杠未破坏） |
+| `rmdir ./mydir` | COMPLETE_WITHIN_SUBSET | `mydir` directory/directory/possible（原 known→possible，见改动说明） |
+| `Remove-Item -Recurse -Force .\temp\old.txt` (pwsh) | COMPLETE_WITHIN_SUBSET | `temp\old.txt` **file/exact/known**，reason `Remove-Item -Recurse deletes temp\old.txt` |
+| `Remove-Item -Recurse .\mydir` (pwsh) | COMPLETE_WITHIN_SUBSET | `mydir` directory/directory/possible，subtree reason |
+| `Remove-Item .\mydir` (pwsh，无 -Recurse，P2-22 对照) | COMPLETE_WITHIN_SUBSET | `mydir` file/exact/known，分类未改（登记 pin） |
+
+## 冻结 fixture 冲突检查：无冲突
+
+- SF-B-04（`rm -rf ../outside`）：期望 directory/directory/possible，新规则同值；verify:oracle 1277/0 佐证。
+- SF-P-16（`Remove-Item .\cache -Recurse`）：无扩展名尾段，仍 directory/directory/possible。
+- SF-P-02（pattern）、SF-U-03 / SF-U-17 / SF-U-20（UNKNOWN 路径）：不受改动影响。`fixtures/` 未改任何文件。
+
+## 已知局限
+
+- `rmdir` certainty 由 known 改为 possible：按 FIX_TASKS 验收句“递归 rm/rmdir 目标一律 directory/directory/possible（pattern 除外）”的字面要求；若审查认为 rmdir 应保留 known（POSIX 上只能删目录），需改回并同步改语义测试。
+- pwsh `-Recurse` 的 file/directory 判定是词法启发式（与 Get-ChildItem 同款）：`.\my.dir`（真实目录）仍会判 file；`.\README`（真实文件）仍会判 directory；`.\.gitignore`（首字符 `.`）判 directory。三者与 GCI 的已知局限同源，未改。
+- P2-22 登记落点：`src/rules/powershell.ts` 模块头 fail-closed notes 新增 bullet + `handleRemoveItem` 非递归分支注释；未进报告 `limitations` 文本（报告 limitations 是证据驱动的、按 effect/unknown 触发，`Remove-Item` 无 -Recurse 与有 -Recurse 共用同一 ruleId，无法在不改报告结构的前提下区分；任务允许代码注释登记）。
+- 全量 2 项既存 flake（P95 / server launch）已在 base 对照复现，非本次引入。

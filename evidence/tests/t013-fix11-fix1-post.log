@@ -1,0 +1,1994 @@
+=== F-01 shape 1: cd /tmp && ! cd /sub; cat ./x
+--- cmd: cd /tmp && ! cd /sub; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "8ec65cada471b4db7e976a73c063b94cb4585352b02d82cf8a07a93290725798",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 12
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 13,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 13,
+        "endRow": 0,
+        "endColumn": 15
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 26,
+        "endByte": 29,
+        "startRow": 0,
+        "startColumn": 26,
+        "endRow": 0,
+        "endColumn": 29
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 12
+      }
+    },
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 13,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 13,
+        "endRow": 0,
+        "endColumn": 15
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 26,
+        "endByte": 29,
+        "startRow": 0,
+        "startColumn": 26,
+        "endRow": 0,
+        "endColumn": 29
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-01 shape 1 control (no !): cd /tmp && cd /sub; cat ./x
+--- cmd: cd /tmp && cd /sub; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "eb46472d5f8abe334ee9799825a3eb20d03a430abc3225a9d2e96aef277c623e",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 13
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 27
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 13
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 27
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-01 shape 2: false && ! cd /tmp; cat ./x
+--- cmd: false && ! cd /tmp; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "deb8869aa8b52e2f71a6956f5b282d4295241784dbb1bc9ef05b5df4ffb4f9f7",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 5,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 5
+      },
+      "ruleId": "unknown.unknown-command",
+      "reason": "false is not in the known command catalogue"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 9,
+        "endByte": 10,
+        "startRow": 0,
+        "startColumn": 9,
+        "endRow": 0,
+        "endColumn": 10
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 13
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e4",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 27
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNKNOWN_COMMAND",
+      "message": "false is not in the known command catalogue; its side effects are unknown",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 5,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 5
+      }
+    },
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 9,
+        "endByte": 10,
+        "startRow": 0,
+        "startColumn": 9,
+        "endRow": 0,
+        "endColumn": 10
+      }
+    },
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 13
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 27
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-01 shape 2 control (no !): false && cd /tmp; cat ./x
+--- cmd: false && cd /tmp; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "8da6cc5196f31583eb30b0b3e80da81a2fa7616781db7f67fea6ac8747fefa19",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 5,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 5
+      },
+      "ruleId": "unknown.unknown-command",
+      "reason": "false is not in the known command catalogue"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 9,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 9,
+        "endRow": 0,
+        "endColumn": 11
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 22,
+        "endByte": 25,
+        "startRow": 0,
+        "startColumn": 22,
+        "endRow": 0,
+        "endColumn": 25
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNKNOWN_COMMAND",
+      "message": "false is not in the known command catalogue; its side effects are unknown",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 5,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 5
+      }
+    },
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 9,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 9,
+        "endRow": 0,
+        "endColumn": 11
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 22,
+        "endByte": 25,
+        "startRow": 0,
+        "startColumn": 22,
+        "endRow": 0,
+        "endColumn": 25
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-01 shape 3: cd /tmp || ! cd /sub; cat ./x
+--- cmd: cd /tmp || ! cd /sub; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "5b9545708f771535af3c8fdcfd1b2c2a3e8e07ca743723f45420d921e7ecc16d",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 12
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 13,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 13,
+        "endRow": 0,
+        "endColumn": 15
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after || runs only when the preceding command fails; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 26,
+        "endByte": 29,
+        "startRow": 0,
+        "startColumn": 26,
+        "endRow": 0,
+        "endColumn": 29
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 12
+      }
+    },
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after || runs only when the preceding command fails; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 13,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 13,
+        "endRow": 0,
+        "endColumn": 15
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 26,
+        "endByte": 29,
+        "startRow": 0,
+        "startColumn": 26,
+        "endRow": 0,
+        "endColumn": 29
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-01 shape 3 control (no !): cd /tmp || cd /sub; cat ./x
+--- cmd: cd /tmp || cd /sub; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "9c9001e9cb568f8ecf59944798fb9a25ff1607ff561155bea6139c8b6cd11762",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 13
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after || runs only when the preceding command fails; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 27
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after || runs only when the preceding command fails; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 13
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 27,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 27
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-01 shape 4: cat ./a.txt | ! cd /tmp; cat ./x
+--- cmd: cat ./a.txt | ! cd /tmp; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "ecea8b6211ea179145a3ea9a996d6cc2b26a9d81acc58d14160e31dde2072a2c",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "a.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 11
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "READ",
+      "target": "x",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 29,
+        "endByte": 32,
+        "startRow": 0,
+        "startColumn": 29,
+        "endRow": 0,
+        "endColumn": 32
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e3",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e4",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 28,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 28
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e5",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 14,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 14,
+        "endRow": 0,
+        "endColumn": 15
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e6",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 16,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 16,
+        "endRow": 0,
+        "endColumn": 18
+      },
+      "ruleId": "unknown.pipeline-cd",
+      "reason": "cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 14,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 14,
+        "endRow": 0,
+        "endColumn": 15
+      }
+    },
+    {
+      "reasonCode": "PIPELINE_CD",
+      "message": "cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 16,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 16,
+        "endRow": 0,
+        "endColumn": 18
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-01 shape 4 control (no !): cat ./a.txt | cd /tmp; cat ./x
+--- cmd: cat ./a.txt | cd /tmp; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "e60098a11e76412f23f777420ab7ace7a6135ae7ee1dc3e729d780cc626fc739",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "a.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 11
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "READ",
+      "target": "x",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 27,
+        "endByte": 30,
+        "startRow": 0,
+        "startColumn": 27,
+        "endRow": 0,
+        "endColumn": 30
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e3",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e4",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 23,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 23,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e5",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 14,
+        "endByte": 16,
+        "startRow": 0,
+        "startColumn": 14,
+        "endRow": 0,
+        "endColumn": 16
+      },
+      "ruleId": "unknown.pipeline-cd",
+      "reason": "cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "PIPELINE_CD",
+      "message": "cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 14,
+        "endByte": 16,
+        "startRow": 0,
+        "startColumn": 14,
+        "endRow": 0,
+        "endColumn": 16
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== & leg (negated): cd /tmp & ! cd /sub; cat ./x
+--- cmd: cd /tmp & ! cd /sub; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "f7ba21f5c40465af0b804885c65733e47186d4bb9abc7e90a6d807a81f50ec41",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 9,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 9
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the & operator is outside the modelled subset"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 11
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 14,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 14
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after & follows a backgrounded command; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e4",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 28,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 28
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the & operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 9,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 9
+      }
+    },
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 11
+      }
+    },
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after & follows a backgrounded command; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 14,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 14
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 28,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 28
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== & leg control (plain): cd /tmp & cd /sub; cat ./x
+--- cmd: cd /tmp & cd /sub; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": null,
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "1550b1f5ae68aadc2c03884e949855015f108b99e3cdce8563c86457fafab9be",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 9,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 9
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the & operator is outside the modelled subset"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 12
+      },
+      "ruleId": "unknown.conditional-cd",
+      "reason": "cd after & follows a backgrounded command; its effect on the cwd is not modelled"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 23,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 23,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "unknown.unknown-cwd",
+      "reason": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the & operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 9,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 9
+      }
+    },
+    {
+      "reasonCode": "CONDITIONAL_CD",
+      "message": "cd after & follows a backgrounded command; its effect on the cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 12
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_CWD",
+      "message": "the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved",
+      "sourceSpan": {
+        "startByte": 23,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 23,
+        "endRow": 0,
+        "endColumn": 26
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== P1-04 pin: ! cd /tmp; cat ./x
+--- cmd: ! cd /tmp; cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "a3237a03606d3ec8edd9eb8011af6caffcb090037d513909aa98c1f43e20d960",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "../x",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": true,
+      "sourceSpan": {
+        "startByte": 15,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 15,
+        "endRow": 0,
+        "endColumn": 18
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 11,
+        "endByte": 14,
+        "startRow": 0,
+        "startColumn": 11,
+        "endRow": 0,
+        "endColumn": 14
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== P1-04 pin: ! cd /tmp && cat ./x
+--- cmd: ! cd /tmp && cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "38055515f2c76c3be3029d65c25600badd8797dc79e4c63ff45702648b5fb7ea",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "../x",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": true,
+      "sourceSpan": {
+        "startByte": 17,
+        "endByte": 20,
+        "startRow": 0,
+        "startColumn": 17,
+        "endRow": 0,
+        "endColumn": 20
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 13,
+        "endByte": 16,
+        "startRow": 0,
+        "startColumn": 13,
+        "endRow": 0,
+        "endColumn": 16
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== P1-04 pin: ! cd /tmp & cat ./x
+--- cmd: ! cd /tmp & cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "ee09e7af5ba85c0c6db3ddd846d1fd8ce3bd64fea97a24d1b303334b844c23eb",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "x",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 16,
+        "endByte": 19,
+        "startRow": 0,
+        "startColumn": 16,
+        "endRow": 0,
+        "endColumn": 19
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 15
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e4",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 11
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the & operator is outside the modelled subset"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      }
+    },
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the & operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 11
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== P1-04 pin: ! cd /tmp | cat ./x
+--- cmd: ! cd /tmp | cat ./x
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "6a60cfda24fa713332251b15d0f7e6f778fc41da8baefc4fdf852bda321194d4",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "x",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 16,
+        "endByte": 19,
+        "startRow": 0,
+        "startColumn": 16,
+        "endRow": 0,
+        "endColumn": 19
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 15
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e4",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "unknown.pipeline-cd",
+      "reason": "cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      }
+    },
+    {
+      "reasonCode": "PIPELINE_CD",
+      "message": "cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled",
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 4
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== P2-08 pin: ! cat ./a.txt
+--- cmd: ! cat ./a.txt
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "7ce86f2f504cbc78808aae99e510fceb96507073a7e483db55208f4621a65ead",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "a.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 6,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 6,
+        "endRow": 0,
+        "endColumn": 13
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 5,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 5
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e3",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== P2-08 pin: ! cat ./a.txt | wc -l
+--- cmd: ! cat ./a.txt | wc -l
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "24e0d5e106e5d98e0e39e92a4209644eaa3c2e5a4f1be8c866adc319061759ed",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "a.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 6,
+        "endByte": 13,
+        "startRow": 0,
+        "startColumn": 6,
+        "endRow": 0,
+        "endColumn": 13
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 5,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 5
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    },
+    {
+      "id": "e3",
+      "kind": "EXEC",
+      "target": "wc",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 16,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 16,
+        "endRow": 0,
+        "endColumn": 18
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the wc process"
+    },
+    {
+      "id": "e4",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e5",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 16,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 16,
+        "endRow": 0,
+        "endColumn": 18
+      },
+      "ruleId": "unknown.stdin",
+      "reason": "the command reads standard input; stdin content is not modelled"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      }
+    },
+    {
+      "reasonCode": "STDIN",
+      "message": "the command reads standard input; stdin content is not modelled",
+      "sourceSpan": {
+        "startByte": 16,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 16,
+        "endRow": 0,
+        "endColumn": 18
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-02: cat foo\<LF>"bar".txt
+--- cmd: cat foo\
+"bar".txt
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "notExecuted": true,
+  "commandSha256": "9961c3019a4084ffa2bdd2b1507196892e383c071b784e86ef813bb0fbd6f17f",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "READ",
+      "target": "foo",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 7,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 7
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e2",
+      "kind": "READ",
+      "target": "bar.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 9,
+        "endByte": 18,
+        "startRow": 1,
+        "startColumn": 0,
+        "endRow": 1,
+        "endColumn": 9
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "e3",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    }
+  ],
+  "unknowns": [],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+
+=== F-03: ! ! cat ./a.txt
+--- cmd: ! ! cat ./a.txt
+shellfootprint: cwd (input): /tmp/ws [source: explicit --cwd]
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/tmp/ws",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "b43fe95d12a47ca35eec015a37ff398b87158141cc82ed40c81794897a974b6b",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      },
+      "ruleId": "unknown.unsupported-operator",
+      "reason": "the ! operator is outside the modelled subset"
+    },
+    {
+      "id": "e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "unknown.unknown-command",
+      "reason": "! is not in the known command catalogue"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNSUPPORTED_OPERATOR",
+      "message": "the ! operator is outside the modelled subset",
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 1,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 1
+      }
+    },
+    {
+      "reasonCode": "UNKNOWN_COMMAND",
+      "message": "! is not in the known command catalogue; its side effects are unknown",
+      "sourceSpan": {
+        "startByte": 2,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 2,
+        "endRow": 0,
+        "endColumn": 3
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}
+

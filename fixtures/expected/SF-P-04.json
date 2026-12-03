@@ -1,0 +1,60 @@
+{
+  "id": "SF-P-04",
+  "shell": "pwsh",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "2c88909907900dce77e55be75b424807c566a61aa3f363cf019446d197b5f258",
+  "effects": [
+    {
+      "id": "SF-P-04-e1",
+      "kind": "EXEC",
+      "target": "powershell",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 14,
+        "endByte": 24,
+        "startRow": 0,
+        "startColumn": 14,
+        "endRow": 0,
+        "endColumn": 24
+      },
+      "ruleId": "pwsh.start-process.exec",
+      "reason": "starts the powershell process"
+    },
+    {
+      "id": "SF-P-04-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 42,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 42
+      },
+      "ruleId": "unknown.start-process-args",
+      "reason": "Start-Process arguments are not modelled; the started program's side effects are unknown"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "START_PROCESS_ARGS",
+      "message": "Start-Process -ArgumentList is not modelled, so the started program's side effects are unknown",
+      "sourceSpan": {
+        "startByte": 25,
+        "endByte": 42,
+        "startRow": 0,
+        "startColumn": 25,
+        "endRow": 0,
+        "endColumn": 42
+      }
+    }
+  ]
+}

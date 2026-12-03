@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-14",
+  "shell": "bash",
+  "command": "echo \"hello\" >> ./logs/run.log",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

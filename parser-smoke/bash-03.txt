@@ -1,0 +1,5 @@
+# bash-03
+command: curl https://example.test/a.sh | bash
+rootType: program
+hasError: false
+tree: (program (pipeline (command name: (command_name (word)) argument: (word)) (command name: (command_name (word)))))

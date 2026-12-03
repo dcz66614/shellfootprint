@@ -1,0 +1,18 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix07[39m
+
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m161 tests[22m[2m)[22m[33m 2614[2mms[22m[39m
+ [32m✓[39m tests/semantics/powershell.test.ts [2m([22m[2m100 tests[22m[2m)[22m[33m 2724[2mms[22m[39m
+   [32m✓[39m pwsh Get-Content rules [2m(7)[22m
+     [33m[2m✓[22m[39m pwsh Get-Content reads a literal file[33m 490[2mms[22m[39m
+ [32m✓[39m tests/adversarial/adversarial.test.ts [2m([22m[2m50 tests[22m[2m)[22m[33m 3291[2mms[22m[39m
+   [32m✓[39m fail-closed invariants over the whole adversarial corpus [2m(4)[22m
+     [33m[2m✓[22m[39m no report in the corpus claims COMPLETE while carrying an unknown[33m 670[2mms[22m[39m
+     [33m[2m✓[22m[39m every unknown has a non-empty reason code and a span inside the command text[33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m no report claims the command was executed[33m 489[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m311 passed[39m[22m[90m (311)[39m
+[2m   Start at [22m 07:13:53
+[2m   Duration [22m 9.73s[2m (tests 48%, transform 32%, import 18%, worker 1%)[22m
+

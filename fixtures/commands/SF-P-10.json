@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-10",
+  "shell": "pwsh",
+  "command": "New-Item -ItemType Directory -Path .\\build\\output",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

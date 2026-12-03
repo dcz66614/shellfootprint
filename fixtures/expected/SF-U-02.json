@@ -1,0 +1,41 @@
+{
+  "id": "SF-U-02",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "3a604a377da722025ba3d23633f93869221a6f61bf27239c32a5c1a1ddfaade5",
+  "effects": [
+    {
+      "id": "SF-U-02-e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 11
+      },
+      "ruleId": "unknown.backtick-substitution",
+      "reason": "backtick command substitution cannot be evaluated statically"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "BACKTICK_SUBSTITUTION",
+      "message": "backtick command substitution cannot be evaluated statically",
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 11,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 11
+      }
+    }
+  ]
+}

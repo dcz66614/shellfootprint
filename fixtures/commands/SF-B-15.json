@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-15",
+  "shell": "bash",
+  "command": "cat ./a.txt ./b.txt > ./combined.txt",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

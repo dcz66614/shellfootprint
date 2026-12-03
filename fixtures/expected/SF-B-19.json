@@ -1,0 +1,66 @@
+{
+  "id": "SF-B-19",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "d03d667ee9dc07b7a4cd0df6a799bd511cbdc04b7a97d4ee17a608ad14ecb847",
+  "effects": [
+    {
+      "id": "SF-B-19-e1",
+      "kind": "NETWORK",
+      "target": "https://example.test/pkg.tar.gz",
+      "targetKind": "network",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 31,
+        "endByte": 62,
+        "startRow": 0,
+        "startColumn": 31,
+        "endRow": 0,
+        "endColumn": 62
+      },
+      "ruleId": "bash.wget.network",
+      "reason": "wget fetches https://example.test/pkg.tar.gz"
+    },
+    {
+      "id": "SF-B-19-e2",
+      "kind": "WRITE",
+      "target": "downloads/pkg.tar.gz",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 8,
+        "endByte": 30,
+        "startRow": 0,
+        "startColumn": 8,
+        "endRow": 0,
+        "endColumn": 30
+      },
+      "ruleId": "bash.wget.write",
+      "reason": "wget -O writes downloads/pkg.tar.gz"
+    },
+    {
+      "id": "SF-B-19-e3",
+      "kind": "EXEC",
+      "target": "wget",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the wget process"
+    }
+  ],
+  "unknowns": []
+}

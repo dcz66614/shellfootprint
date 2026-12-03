@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-11",
+  "shell": "pwsh",
+  "command": "Get-Content .\\a.txt | Out-File .\\b.txt",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

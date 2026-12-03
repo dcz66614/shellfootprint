@@ -1,0 +1,25 @@
+P036 T005 acceptance log — npm run test:paths
+timestamp_utc: 2026-12-01T02:10:01Z
+os: Linux 7.0.0-44-generic x86_64 (Ubuntu 24.04.5 LTS)
+node: v24.22.1  npm: 10.9.4
+commit: a75868a9f570fe272e672a82901d8c69840367da
+worktree: /home/hatch/workspace/projects/P036-shellfootprint-t005
+branch: t005
+---
+
+> shellfootprint@0.1.0 test:paths
+> vitest run tests/paths
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t005[39m
+
+ [32m✓[39m tests/paths/resolve.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m tests/paths/cwd.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m tests/paths/variables.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m77 passed[39m[22m[90m (77)[39m
+[2m   Start at [22m 02:10:02
+[2m   Duration [22m 746ms[2m (import 36%, tests 36%, transform 20%, worker 8%)[22m
+
+exit=0

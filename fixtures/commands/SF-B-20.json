@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-20",
+  "shell": "bash",
+  "command": "cat ./data/raw.txt | tee ./data/copy.txt",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

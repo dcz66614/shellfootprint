@@ -1,0 +1,41 @@
+{
+  "id": "SF-U-07",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "32f10d4f21868440a8b3079ed2fe47f10ca0c909d50727f6e6dcad5e21fa3e7f",
+  "effects": [
+    {
+      "id": "SF-U-07-e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 23,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 23
+      },
+      "ruleId": "unknown.unresolved-variable",
+      "reason": "$UNSET_VAR is not in the variable snapshot, so the read target cannot be resolved"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNRESOLVED_VARIABLE",
+      "message": "$UNSET_VAR is not in the variable snapshot, so the path cannot be resolved",
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 23,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 23
+      }
+    }
+  ]
+}

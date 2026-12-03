@@ -1,0 +1,106 @@
+=== T013-FIX-10 acceptance (worktree, base e345a7c) ===
+--- npm run typecheck ---
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+typecheck exit=0
+
+--- npm run verify:oracle ---
+
+> shellfootprint@0.1.0 verify:oracle
+> node scripts/verify-oracle.ts
+
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS
+verify:oracle exit=0
+
+--- npm run test:semantics -- pwsh ---
+
+> shellfootprint@0.1.0 test:semantics
+> vitest run tests/semantics pwsh
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix10[39m
+
+ [32m✓[39m tests/fixtures/pwsh-rules.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 730[2mms[22m[39m
+ [32m✓[39m tests/semantics/powershell.test.ts [2m([22m[2m100 tests[22m[2m)[22m[33m 1065[2mms[22m[39m
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m158 tests[22m[2m)[22m[33m 1204[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m283 passed[39m[22m[90m (283)[39m
+[2m   Start at [22m 07:10:18
+[2m   Duration [22m 5.86s[2m (transform 61%, tests 28%, import 11%, worker 1%)[22m
+
+test:semantics pwsh exit=0
+
+--- npm run test:fixtures -- pwsh ---
+
+> shellfootprint@0.1.0 test:fixtures
+> vitest run tests/fixtures pwsh
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix10[39m
+
+ [32m✓[39m tests/fixtures/bash.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 316[2mms[22m[39m
+ [32m✓[39m tests/fixtures/pwsh-rules.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 710[2mms[22m[39m
+   [32m✓[39m pwsh rules against Oracle fixtures [2m(25)[22m
+     [33m[2m✓[22m[39m pwsh fixture SF-P-01 matches the frozen Oracle[33m 381[2mms[22m[39m
+ [32m✓[39m tests/fixtures/fixtures-schema.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 385[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m72 passed[39m[22m[90m (72)[39m
+[2m   Start at [22m 07:10:26
+[2m   Duration [22m 3.06s[2m (tests 47%, import 24%, transform 24%, worker 5%)[22m
+
+test:fixtures pwsh exit=0
+
+--- npm test (full) ---
+    [90m198|[39m       [34mexpect[39m(p95)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mP95_MS_GATE[39m)[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m199|[39m     }
+    [90m200|[39m   }[33m,[39m [34m180_000[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/server/launch.test.ts[2m > [22mdocumented start path[2m > [22mnpm run serve -- --port 0 launches the server and /api/meta answers 200
+[31m[1mError[22m: server did not print a listening line within 60000ms; output so far: 
+> shellfootprint@0.1.0 serve
+> npm run build:server && node dist-server/server/start.js --port 0
+
+
+> shellfootprint@0.1.0 build:server
+> npm run typecheck && esbuild src/server/start.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server/start.js
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+[39m
+[36m [2m❯[22m Timeout.<anonymous> tests/server/launch.test.ts:[2m27:14[22m[39m
+    [90m 25|[39m     [35mlet[39m output [33m=[39m [32m""[39m[33m;[39m
+    [90m 26|[39m     [35mconst[39m timer [33m=[39m [34msetTimeout[39m(() [33m=>[39m {
+    [90m 27|[39m       reject(new Error(`server did not print a listening line within $…
+    [90m   |[39m              [31m^[39m
+    [90m 28|[39m     }[33m,[39m timeoutMs)[33m;[39m
+    [90m 29|[39m     child[33m.[39mstdout[33m.[39m[34mon[39m([32m"data"[39m[33m,[39m (chunk[33m:[39m [33mBuffer[39m) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (28)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1060 passed[39m[22m[90m (1062)[39m
+[2m   Start at [22m 07:10:34
+[2m   Duration [22m 103.48s[2m (tests 87%, transform 6%, import 6%, worker 1%)[22m
+
+[2m    Isolate [22m [33m28 workers spawned[39m[2m · ~1.68s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~14.03s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit=1
+
+--- CLI repro (post-fix) ---
+see evidence/tests/t013-fix10-cli-repro.log: WRITE r [directory, known], WRITE dest [directory, known]; JSON: WRITE r directory/directory/known, WRITE dest directory/directory/known, WRITE de* pattern/pattern/possible
+cli repro exit=0
+
+--- pre-fix repro (for contrast) ---
+see evidence/tests/t013-fix10-repro-before.log: both WRITE were file/exact/known before the fix

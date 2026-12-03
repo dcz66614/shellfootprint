@@ -1,0 +1,60 @@
+{
+  "id": "SF-U-13",
+  "shell": "pwsh",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "1515ce17321e7d06e2f0bb80dbc1ed2fe4095ac6d853a29108e0b451a888065f",
+  "effects": [
+    {
+      "id": "SF-U-13-e1",
+      "kind": "EXEC",
+      "target": "Invoke-Expression",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 17,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 17
+      },
+      "ruleId": "pwsh.invoke-expression.exec",
+      "reason": "starts the Invoke-Expression process"
+    },
+    {
+      "id": "SF-U-13-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 18,
+        "endByte": 39,
+        "startRow": 0,
+        "startColumn": 18,
+        "endRow": 0,
+        "endColumn": 39
+      },
+      "ruleId": "unknown.invoke-expression",
+      "reason": "Invoke-Expression runs a dynamically built string; its side effects are unknown"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "INVOKE_EXPRESSION",
+      "message": "Invoke-Expression runs a dynamically built string whose side effects are unknown",
+      "sourceSpan": {
+        "startByte": 18,
+        "endByte": 39,
+        "startRow": 0,
+        "startColumn": 18,
+        "endRow": 0,
+        "endColumn": 39
+      }
+    }
+  ]
+}

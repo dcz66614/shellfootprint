@@ -1,0 +1,16 @@
+
+> shellfootprint@0.1.0 test:fixtures-schema
+> vitest run tests/fixtures
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix02[39m
+
+ [32m✓[39m tests/fixtures/pwsh-rules.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 302[2mms[22m[39m
+ [32m✓[39m tests/fixtures/fixtures-schema.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 485[2mms[22m[39m
+ [32m✓[39m tests/fixtures/bash.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 400[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m72 passed[39m[22m[90m (72)[39m
+[2m   Start at [22m 06:07:42
+[2m   Duration [22m 3.37s[2m (tests 49%, import 29%, transform 15%, worker 7%)[22m
+

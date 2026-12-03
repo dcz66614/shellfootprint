@@ -1,0 +1,87 @@
+### Copy-Item @files .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', {'startByte': 10, 'endByte': 16, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 16})]
+
+### Move-Item @files .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.move-item.write')] unknowns=[('UNMODELLED_NODE', {'startByte': 10, 'endByte': 16, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 16})]
+
+### Copy-Item .\src @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'src', 'pwsh.copy-item.read')] unknowns=[('UNMODELLED_NODE', {'startByte': 16, 'endByte': 22, 'startRow': 0, 'startColumn': 16, 'endRow': 0, 'endColumn': 22})]
+
+### Copy-Item @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('UNKNOWN', None, 'unknown.missing-destination')] unknowns=[('MISSING_DESTINATION', {'startByte': 0, 'endByte': 16, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 16}), ('UNMODELLED_NODE', {'startByte': 10, 'endByte': 16, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 16})]
+
+### Copy-Item .\src .\dest
+status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[]
+
+### Copy-Item $UNSET .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unresolved-variable'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNRESOLVED_VARIABLE', {'startByte': 10, 'endByte': 16, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 16})]
+
+### Copy-Item -Path @files -Destination .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('MISSING_PATH', {'startByte': 0, 'endByte': 42, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 42})]
+
+### Copy-Item @files -Destination .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', {'startByte': 10, 'endByte': 16, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 16})]
+
+### Copy-Item .\src -Destination @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-destination'), ('READ', 'src', 'pwsh.copy-item.read')] unknowns=[('MISSING_DESTINATION', {'startByte': 0, 'endByte': 35, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 35})]
+
+### Copy-Item @files .\src .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', {'startByte': 10, 'endByte': 16, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 16})]
+
+### Rename-Item .\a.txt .\b.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unknown-command')] unknowns=[('UNKNOWN_COMMAND', {'startByte': 0, 'endByte': 27, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 27})]
+
+### Rename-Item @files .\b.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unknown-command')] unknowns=[('UNKNOWN_COMMAND', {'startByte': 0, 'endByte': 26, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 26})]
+
+### Set-Location @files .\x; Get-Content .\y.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unknown-cwd'), ('UNKNOWN', None, 'unknown.unknown-cwd'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNKNOWN_CWD', {'startByte': 0, 'endByte': 12, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 12}), ('UNMODELLED_NODE', {'startByte': 13, 'endByte': 19, 'startRow': 0, 'startColumn': 13, 'endRow': 0, 'endColumn': 19}), ('UNKNOWN_CWD', {'startByte': 37, 'endByte': 44, 'startRow': 0, 'startColumn': 37, 'endRow': 0, 'endColumn': 44})]
+
+### Set-Content @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', {'startByte': 0, 'endByte': 26, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 26})]
+
+### Add-Content @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', {'startByte': 0, 'endByte': 26, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 26})]
+
+### Out-File @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', {'startByte': 0, 'endByte': 23, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 23})]
+
+### Export-Csv @files .\x.csv
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', {'startByte': 0, 'endByte': 25, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 25})]
+
+### Remove-Item @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('DELETE', 'x.txt', 'pwsh.remove-item.delete'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', {'startByte': 12, 'endByte': 18, 'startRow': 0, 'startColumn': 12, 'endRow': 0, 'endColumn': 18})]
+
+### Get-Content @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('READ', 'x.txt', 'pwsh.get-content.read'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', {'startByte': 12, 'endByte': 18, 'startRow': 0, 'startColumn': 12, 'endRow': 0, 'endColumn': 18})]
+
+### New-Item @files myname file
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', {'startByte': 0, 'endByte': 27, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 27})]
+
+### New-Item .\p myname file
+status=COMPLETE_WITHIN_SUBSET effects=[('WRITE', 'p\\myname', 'pwsh.new-item.write')] unknowns=[]
+
+### Invoke-WebRequest @files https://example.com
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-url')] unknowns=[('MISSING_URL', {'startByte': 0, 'endByte': 44, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 44})]
+
+### Start-Process @files notepad.exe
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-program')] unknowns=[('MISSING_PROGRAM', {'startByte': 0, 'endByte': 32, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 32})]
+
+### Invoke-Expression @files 'Get-Content .\x.txt'
+status=PARTIAL_UNKNOWN effects=[('EXEC', 'Invoke-Expression', 'pwsh.invoke-expression.exec'), ('UNKNOWN', None, 'unknown.invoke-expression'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', {'startByte': 18, 'endByte': 24, 'startRow': 0, 'startColumn': 18, 'endRow': 0, 'endColumn': 24}), ('INVOKE_EXPRESSION', {'startByte': 25, 'endByte': 46, 'startRow': 0, 'startColumn': 25, 'endRow': 0, 'endColumn': 46})]
+
+### git @files status
+status=PARTIAL_UNKNOWN effects=[('EXEC', 'git', 'native.git.exec'), ('UNKNOWN', None, 'unknown.git-subcommand')] unknowns=[('GIT_SUBCOMMAND', {'startByte': 0, 'endByte': 17, 'startRow': 0, 'startColumn': 0, 'endRow': 0, 'endColumn': 17})]
+
+### Test-Path @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('READ', 'x.txt', 'pwsh.test-path.read'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', {'startByte': 10, 'endByte': 16, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 16})]
+
+### Get-ChildItem @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('READ', 'x.txt', 'pwsh.get-childitem.read'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', {'startByte': 14, 'endByte': 20, 'startRow': 0, 'startColumn': 14, 'endRow': 0, 'endColumn': 20})]
+
+### Copy-Item @files[0] .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', {'startByte': 10, 'endByte': 19, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 19})]
+
+### Copy-Item @files.Count .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', {'startByte': 10, 'endByte': 22, 'startRow': 0, 'startColumn': 10, 'endRow': 0, 'endColumn': 22})]
+

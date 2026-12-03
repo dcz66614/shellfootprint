@@ -1,0 +1,8 @@
+{
+  "id": "SF-U-19",
+  "shell": "bash",
+  "command": "wget https://example.test/f.bin -O $OUT/file.bin",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix",
+  "variables": {}
+}

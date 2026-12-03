@@ -1,0 +1,26 @@
+P036 T005-FIX1 acceptance log — npm run test-privacy
+timestamp_utc: 2026-12-01T02:20:16Z
+os: Linux 7.0.0-44-generic x86_64 (Ubuntu 24.04.5 LTS)
+node: v24.22.1  npm: 10.9.4
+BASE_COMMIT: a75868a
+RESULT_COMMIT: 084c026005107fae013551fc3eb1616c8086e5f3
+worktree: /home/hatch/workspace/projects/P036-shellfootprint-t005
+branch: t005
+---
+
+
+> shellfootprint@0.1.0 test:privacy
+> vitest run tests/privacy
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t005[39m
+
+ [32m✓[39m tests/privacy/paths-privacy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 02:20:18
+[2m   Duration [22m 274ms[2m (import 38%, tests 30%, transform 20%, worker 11%)[22m
+
+
+EXIT_CODE: 0

@@ -1,0 +1,8 @@
+{
+  "id": "SF-U-20",
+  "shell": "bash",
+  "command": "rm -rf $TARGET",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix",
+  "variables": {}
+}

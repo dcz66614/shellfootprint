@@ -1,0 +1,20 @@
+P036 T007 FIX1 acceptance — 2026-12-01T03:00:41Z — node v24.22.1 — HEAD 90d6a59
+CMD: npm run test:semantics -- pwsh
+
+
+> shellfootprint@0.1.0 test:semantics
+> vitest run tests/semantics pwsh
+
+
+ RUN  v5.1.2 /home/hatch/workspace/projects/P036-shellfootprint-t007
+
+ ✓ tests/fixtures/pwsh-rules.test.ts (25 tests) 159ms
+ ✓ tests/semantics/powershell.test.ts (90 tests) 198ms
+
+ Test Files  2 passed (2)
+      Tests  115 passed (115)
+   Start at  03:00:42
+   Duration  716ms (tests 64%, import 20%, worker 9%, transform 6%)
+
+
+EXIT: 0

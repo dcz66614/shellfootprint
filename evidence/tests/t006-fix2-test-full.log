@@ -1,0 +1,27 @@
+
+> shellfootprint@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t006[39m
+
+ [32m✓[39m tests/fixtures/fixtures-schema.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 110[2mms[22m[39m
+ [32m✓[39m tests/fixtures/bash.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 189[2mms[22m[39m
+ [32m✓[39m tests/parser/powershell.test.ts [2m([22m[2m72 tests[22m[2m)[22m[33m 323[2mms[22m[39m
+ [32m✓[39m tests/paths/resolve.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m113 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+ [32m✓[39m tests/parser/bash.test.ts [2m([22m[2m68 tests[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/powershell.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m tests/paths/cwd.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m tests/privacy/paths-privacy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m tests/paths/variables.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/bash.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m413 passed[39m[22m[90m (413)[39m
+[2m   Start at [22m 03:10:38
+[2m   Duration [22m 3.21s[2m (tests 60%, import 27%, transform 8%, worker 5%)[22m
+
+[2m    Isolate [22m [33m11 workers spawned[39m[2m · ~532ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.42s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

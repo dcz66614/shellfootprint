@@ -1,0 +1,66 @@
+{
+  "id": "SF-B-18",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "ba94322d6134e88f4aee1ab8d6a425686ce29d6397208e57f8769f0872289c34",
+  "effects": [
+    {
+      "id": "SF-B-18-e1",
+      "kind": "NETWORK",
+      "target": "https://example.test/repo.git",
+      "targetKind": "network",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 10,
+        "endByte": 39,
+        "startRow": 0,
+        "startColumn": 10,
+        "endRow": 0,
+        "endColumn": 39
+      },
+      "ruleId": "native.git.network",
+      "reason": "git clone fetches https://example.test/repo.git"
+    },
+    {
+      "id": "SF-B-18-e2",
+      "kind": "WRITE",
+      "target": "vendor/repo",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 40,
+        "endByte": 53,
+        "startRow": 0,
+        "startColumn": 40,
+        "endRow": 0,
+        "endColumn": 53
+      },
+      "ruleId": "native.git.write",
+      "reason": "git clone writes the checkout under vendor/repo"
+    },
+    {
+      "id": "SF-B-18-e3",
+      "kind": "EXEC",
+      "target": "git",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "native.git.exec",
+      "reason": "starts the git process"
+    }
+  ],
+  "unknowns": []
+}

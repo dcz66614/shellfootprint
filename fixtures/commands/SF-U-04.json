@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-04",
+  "shell": "bash",
+  "command": "node -e \"console.log(1)\"",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

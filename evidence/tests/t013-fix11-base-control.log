@@ -1,0 +1,16 @@
+=== T013-FIX-11 base control: the 2 full-suite failures re-run on clean base e345a7c (changes stashed) ===
+date: 2026-12-01T07:36:15Z
+
+=== tests/metrics/metrics.test.ts ===
+[31m     [31m×[31m §11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)[39m[33m 16722[2mms[22m[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[41m[1m FAIL [22m[49m tests/metrics/metrics.test.ts[2m > [22mT012 metrics (PROJECT_BOOK §11)[2m > [22m§11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (6)[39m
+
+=== tests/server/launch.test.ts ===
+[31m     [31m×[31m npm run serve -- --port 0 launches the server and /api/meta answers 200[39m[33m 40573[2mms[22m[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[41m[1m FAIL [22m[49m tests/server/launch.test.ts[2m > [22mdocumented start path[2m > [22mnpm run serve -- --port 0 launches the server and /api/meta answers 200
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m

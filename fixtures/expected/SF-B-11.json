@@ -1,0 +1,66 @@
+{
+  "id": "SF-B-11",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "0eba43f79d27aa54faa4e42489e2e80bc37cca689c2c99cb872e2dc98909c99f",
+  "effects": [
+    {
+      "id": "SF-B-11-e1",
+      "kind": "READ",
+      "target": "data/input.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 3,
+        "endByte": 19,
+        "startRow": 0,
+        "startColumn": 3,
+        "endRow": 0,
+        "endColumn": 19
+      },
+      "ruleId": "bash.cp.read",
+      "reason": "cp reads the source file"
+    },
+    {
+      "id": "SF-B-11-e2",
+      "kind": "WRITE",
+      "target": "data/backup.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 20,
+        "endByte": 37,
+        "startRow": 0,
+        "startColumn": 20,
+        "endRow": 0,
+        "endColumn": 37
+      },
+      "ruleId": "bash.cp.write",
+      "reason": "cp writes the destination file"
+    },
+    {
+      "id": "SF-B-11-e3",
+      "kind": "EXEC",
+      "target": "cp",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 2,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 2
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cp process"
+    }
+  ],
+  "unknowns": []
+}

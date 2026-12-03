@@ -1,0 +1,7 @@
+
+> shellfootprint@0.1.0 verify:oracle
+> node scripts/verify-oracle.ts
+
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS
+verify-oracle:0

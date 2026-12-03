@@ -1,0 +1,41 @@
+{
+  "id": "SF-U-08",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "36d5ee57f67829474b7159f22c36b524c939ebf4b96ac3625a38d56cc710519d",
+  "effects": [
+    {
+      "id": "SF-U-08-e1",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "unknown.unresolved-variable",
+      "reason": "$HOME is not in the variable snapshot; the analyser never reads the host environment"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "UNRESOLVED_VARIABLE",
+      "message": "$HOME is not in the variable snapshot, so the path cannot be resolved",
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 26
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-15",
+  "shell": "pwsh",
+  "command": "Invoke-RestMethod https://example.test/api/status",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

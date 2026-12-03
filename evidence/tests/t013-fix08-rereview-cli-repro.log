@@ -1,0 +1,56 @@
+=== grep --file=.. foo.txt ===
+status: PARTIAL_UNKNOWN
+  READ bash.grep.read foo.txt file exact known 15-22
+  UNKNOWN unknown.dotdot-target  unknown unknown unknown 12-14
+ UNKNOWN DOTDOT_TARGET 12-14
+=== grep -f.. foo.txt ===
+status: PARTIAL_UNKNOWN
+  READ bash.grep.read foo.txt file exact known 10-17
+  UNKNOWN unknown.dotdot-target  unknown unknown unknown 7-9
+ UNKNOWN DOTDOT_TARGET 7-9
+=== grep -f .. foo.txt ===
+status: PARTIAL_UNKNOWN
+  READ bash.grep.read foo.txt file exact known 11-18
+  UNKNOWN unknown.dotdot-target  unknown unknown unknown 8-10
+ UNKNOWN DOTDOT_TARGET 8-10
+=== cat .. ===
+status: PARTIAL_UNKNOWN
+  UNKNOWN unknown.dotdot-target  unknown unknown unknown 4-6
+ UNKNOWN DOTDOT_TARGET 4-6
+=== rm -rf .. ===
+status: COMPLETE_WITHIN_SUBSET
+  DELETE bash.rm.delete .. directory directory possible 7-9
+  EXEC bash.exec rm process exact known 0-2
+=== grep --file=patterns.txt foo.txt ===
+status: COMPLETE_WITHIN_SUBSET
+  READ bash.grep.read patterns.txt 12-24
+  READ bash.grep.read foo.txt 25-32
+  EXEC bash.exec grep 0-4
+=== grep -fpatterns.txt foo.txt ===
+status: COMPLETE_WITHIN_SUBSET
+  READ bash.grep.read patterns.txt 7-19
+  READ bash.grep.read foo.txt 20-27
+  EXEC bash.exec grep 0-4
+=== grep -e foo foo.txt ===
+status: COMPLETE_WITHIN_SUBSET
+  READ bash.grep.read foo.txt 12-19
+  EXEC bash.exec grep 0-4
+=== grep --file=../outside foo.txt ===
+status: COMPLETE_WITHIN_SUBSET
+  READ bash.grep.read ../outside 12-22
+  READ bash.grep.read foo.txt 23-30
+  EXEC bash.exec grep 0-4
+=== grep -f ../outside foo.txt ===
+status: COMPLETE_WITHIN_SUBSET
+  READ bash.grep.read ../outside 8-18
+  READ bash.grep.read foo.txt 19-26
+  EXEC bash.exec grep 0-4
+=== cat ../outside ===
+status: COMPLETE_WITHIN_SUBSET
+  READ bash.cat.read ../outside 4-14
+  EXEC bash.exec cat 0-3
+=== grep --file=./dir/.. foo.txt ===
+status: COMPLETE_WITHIN_SUBSET
+  READ bash.grep.read . 12-20
+  READ bash.grep.read foo.txt 21-28
+  EXEC bash.exec grep 0-4

@@ -1,0 +1,7 @@
+P036 T007 acceptance — 2026-12-01T02:49:46Z — node v24.22.1 — HEAD 274d435
+CMD: npm run typecheck
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+EXIT: 0

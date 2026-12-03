@@ -1,0 +1,5 @@
+# bash-05
+command: VAR=1 git status
+rootType: program
+hasError: false
+tree: (program (command (variable_assignment name: (variable_name) value: (number)) name: (command_name (word)) argument: (word)))

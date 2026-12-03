@@ -1,0 +1,32 @@
+# P036 T013-FIX-13-F01-F03 pre-repro (base = main 954bd5c, before the fix)
+# CLI: node bin/shellfootprint.js analyze --shell pwsh --cwd 'C:\ws' --format json
+# Run in ~/workspace/projects/P036-shellfootprint-t013-fix13-f01-f03 before editing.
+# Headline `cwd` is the field under repair (derivePwshFinalCwd, src/core/analyze.ts).
+
+=== Set-Location @files .\x
+status PARTIAL_UNKNOWN cwd C:\ws\x        <-- F-03: false known value (should be null)
+effects [('UNKNOWN', None)]  unknowns [('UNMODELLED_NODE', None)]
+=== Set-Location @files
+status PARTIAL_UNKNOWN cwd None            (correct already)
+effects [('UNKNOWN', None), ('UNKNOWN', None)]  unknowns [('UNKNOWN_CWD', None), ('UNMODELLED_NODE', None)]
+=== Set-Location @files .\x; Get-Content .\y.txt
+status PARTIAL_UNKNOWN cwd C:\ws\x        <-- F-03 headline cwd
+effects [('READ', 'x\\y.txt'), ('UNKNOWN', None)]
+NOTE: the READ x\y.txt itself is the rules-layer side of the same
+shape and belongs to the in-flight FIX-13-F01 (src/rules/powershell.ts);
+this task (F-03) owns only the headline `cwd` field. After FIX-13-F01
+merges, the rules layer reports UNKNOWN_CWD and no READ (verified in
+the FIX-13-F01 review worktree, §3.2); this fix makes the headline
+cwd agree (null) on either base.
+=== Set-Location $Dir/sub   (no --var, for reference)
+status PARTIAL_UNKNOWN cwd None            ($Dir unresolved; FIX-06-F01 acceptance uses --var Dir)
+=== Set-Location .\a
+status COMPLETE_WITHIN_SUBSET cwd C:\ws\a (no-regression anchor)
+=== Set-Location @files[0] .\x
+status PARTIAL_UNKNOWN cwd C:\ws\x        <-- F-03, indexed-splat variant
+=== Set-Location .\a @files
+status PARTIAL_UNKNOWN cwd C:\ws\a        (pre-existing; trailing splat, out of scope, see F-03 report)
+=== Set-Location -Path @files .\x
+status PARTIAL_UNKNOWN cwd C:\ws\x        <-- F-03, -Path variant
+=== Set-Location .\x @files
+status PARTIAL_UNKNOWN cwd C:\ws\x        (pre-existing; trailing splat, out of scope)

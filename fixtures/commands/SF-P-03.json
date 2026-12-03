@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-03",
+  "shell": "pwsh",
+  "command": "Invoke-WebRequest https://example.test/a -OutFile .\\a.zip",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

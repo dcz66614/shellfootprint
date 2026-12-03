@@ -1,0 +1,10 @@
+{
+  "id": "SF-B-07",
+  "shell": "bash",
+  "command": "head -n $LINES ./logs/app.log",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix",
+  "variables": {
+    "LINES": "20"
+  }
+}

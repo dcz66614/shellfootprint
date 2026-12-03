@@ -1,0 +1,105 @@
+### Copy-Item .\src .\dest @files
+status=PARTIAL_UNKNOWN effects=[('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 23, 29)]
+
+### Move-Item .\src .\dest @files
+status=PARTIAL_UNKNOWN effects=[('READ', 'src', 'pwsh.move-item.read'), ('WRITE', 'dest', 'pwsh.move-item.write'), ('DELETE', 'src', 'pwsh.move-item.delete'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 23, 29)]
+
+### Copy-Item .\a.txt .\b.txt @files
+status=PARTIAL_UNKNOWN effects=[('READ', 'a.txt', 'pwsh.copy-item.read'), ('WRITE', 'b.txt', 'pwsh.copy-item.write'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 26, 32)]
+
+### Copy-Item @files .\src .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item .\a.txt @files .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'a.txt', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 18, 24)]
+
+### Copy-Item .\src @files .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 16, 22)]
+
+### Copy-Item @files .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### Move-Item @files .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.move-item.write')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item .\src @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'src', 'pwsh.copy-item.read')] unknowns=[('UNMODELLED_NODE', 16, 22)]
+
+### Copy-Item @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('UNKNOWN', None, 'unknown.missing-destination')] unknowns=[('MISSING_DESTINATION', 0, 16), ('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item .\src .\dest
+status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[]
+
+### Copy-Item $UNSET .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unresolved-variable'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNRESOLVED_VARIABLE', 10, 16)]
+
+### Copy-Item -Path @files -Destination .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('MISSING_PATH', 0, 42)]
+
+### Copy-Item @files -Destination .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item .\src -Destination @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-destination'), ('READ', 'src', 'pwsh.copy-item.read')] unknowns=[('MISSING_DESTINATION', 0, 35)]
+
+### Copy-Item @files .\src .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item @files[0] .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 19)]
+
+### Copy-Item @files.Count .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 22)]
+
+### Copy-Item @a @b .\dest
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 12), ('UNMODELLED_NODE', 13, 15)]
+
+### Move-Item @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('UNKNOWN', None, 'unknown.missing-destination')] unknowns=[('MISSING_DESTINATION', 0, 16), ('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item @files .\dest -Recurse
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item -Destination .\dest @files
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('WRITE', 'dest', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 30, 36)]
+
+### Copy-Item @files .\dest -Destination .\other
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unmodelled-node'), ('READ', 'dest', 'pwsh.copy-item.read'), ('WRITE', 'other', 'pwsh.copy-item.write')] unknowns=[('UNMODELLED_NODE', 10, 16)]
+
+### Copy-Item .\src .\dest -Destination @files
+status=PARTIAL_UNKNOWN effects=[('READ', 'src', 'pwsh.copy-item.read'), ('WRITE', 'dest', 'pwsh.copy-item.write'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 36, 42)]
+
+### Set-Location @files .\x; Get-Content .\y.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unknown-cwd'), ('UNKNOWN', None, 'unknown.unknown-cwd'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNKNOWN_CWD', 0, 12), ('UNMODELLED_NODE', 13, 19), ('UNKNOWN_CWD', 37, 44)]
+
+### Set-Content @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', 0, 26)]
+
+### Out-File @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', 0, 23)]
+
+### Export-Csv @files .\x.csv
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', 0, 25)]
+
+### New-Item @files myname file
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-path')] unknowns=[('MISSING_PATH', 0, 27)]
+
+### Invoke-WebRequest @files https://example.com
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-url')] unknowns=[('MISSING_URL', 0, 44)]
+
+### Start-Process @files notepad.exe
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.missing-program')] unknowns=[('MISSING_PROGRAM', 0, 32)]
+
+### git @files status
+status=PARTIAL_UNKNOWN effects=[('EXEC', 'git', 'native.git.exec'), ('UNKNOWN', None, 'unknown.git-subcommand')] unknowns=[('GIT_SUBCOMMAND', 0, 17)]
+
+### Rename-Item @files .\b.txt
+status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None, 'unknown.unknown-command')] unknowns=[('UNKNOWN_COMMAND', 0, 26)]
+
+### Get-Content @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('READ', 'x.txt', 'pwsh.get-content.read'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 12, 18)]
+
+### Remove-Item @files .\x.txt
+status=PARTIAL_UNKNOWN effects=[('DELETE', 'x.txt', 'pwsh.remove-item.delete'), ('UNKNOWN', None, 'unknown.unmodelled-node')] unknowns=[('UNMODELLED_NODE', 12, 18)]
+

@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-17",
+  "shell": "pwsh",
+  "command": "Remove-Item $env:USERPROFILE\\Downloads\\old.zip",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

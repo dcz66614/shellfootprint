@@ -1,0 +1,47 @@
+{
+  "id": "SF-P-17",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "64070fdedaa3fa5769bf6926abed83b6ffce2cf9d6d7e5c29266c5a8d04e466c",
+  "effects": [
+    {
+      "id": "SF-P-17-e1",
+      "kind": "READ",
+      "target": "data/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 14,
+        "endByte": 20,
+        "startRow": 0,
+        "startColumn": 14,
+        "endRow": 0,
+        "endColumn": 20
+      },
+      "ruleId": "pwsh.get-childitem.read",
+      "reason": "Get-ChildItem reads the data/ directory"
+    },
+    {
+      "id": "SF-P-17-e2",
+      "kind": "WRITE",
+      "target": "reports\\rows.csv",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 34,
+        "endByte": 52,
+        "startRow": 0,
+        "startColumn": 34,
+        "endRow": 0,
+        "endColumn": 52
+      },
+      "ruleId": "pwsh.export-csv.write",
+      "reason": "Export-Csv writes rows.csv"
+    }
+  ],
+  "unknowns": []
+}

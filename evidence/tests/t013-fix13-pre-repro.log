@@ -1,0 +1,37 @@
+P036 T013-FIX-13 — pre-fix CLI reproduction (base e345a7c, worktree t013-fix13)
+Command: node --no-warnings --experimental-transform-types bin/shellfootprint.js analyze --shell pwsh --command '<cmd>' --cwd 'C:\ws' --format json
+Date: 2026-12-01 (UTC)
+
+Primary repro (REVIEW_PACK_01 §T013-P1-03):
+  Get-Content @files
+    -> COMPLETE_WITHIN_SUBSET, READ "@files" file/exact/known (rule pwsh.get-content.read), unknowns []
+    CONFIRMED: splatting reported as a literal known file. (Even with --var files=x.txt the same READ "@files" is reported.)
+
+Baselines for related shapes (same invocation):
+  Get-Content @(1,2)              -> COMPLETE_WITHIN_SUBSET, READ "@(1,2)" known        [array subexpression; OUT of scope, pre-existing]
+  Get-Content (@files)            -> COMPLETE_WITHIN_SUBSET, READ "(@files)" known       [parenthesised expr; OUT of scope, pre-existing]
+  Get-Content @{a=1}              -> COMPLETE_WITHIN_SUBSET, READ "@{a=1}" known         [hashtable literal; OUT of scope, pre-existing]
+  Get-Content @files.Count        -> COMPLETE_WITHIN_SUBSET, READ "@files.Count" known   [IN scope: splatting-derived member access]
+  Get-Content @files[0]           -> COMPLETE_WITHIN_SUBSET, READ "@files[0]" known      [IN scope: splatting-derived element access]
+  Get-Content "@files"            -> COMPLETE_WITHIN_SUBSET, READ "@files" known         [CORRECT: literal string, must stay]
+  Get-Content '@files'            -> COMPLETE_WITHIN_SUBSET, READ "@files" known         [CORRECT: literal string, must stay]
+  Get-Content @files -Path .\x.txt -> COMPLETE_WITHIN_SUBSET, READ "x.txt" + READ "@files" [IN scope: "@files" READ must go, x.txt stays]
+  Get-Content $files              -> PARTIAL_UNKNOWN, UNKNOWN unknown.unresolved-variable / UNRESOLVED_VARIABLE [must stay]
+
+Parser probe (parsePowershell events, pre-fix):
+  Get-Content @files -> variable event text "@files", detail {name:"@files", variableKind:"plain"}, dynamic:false, unmodeled:false
+  Get-Content @@files / Get-Content @ -> isParseError:true (already fail-closed)
+  Get-Content '@files' -> string_literal, no variable node (FIX-01 verbatim path intact)
+
+Mechanism note (verified by experiment): marking ONLY the variable event
+dynamic/unmodeled does NOT change the CLI outcome — the rules layer turns the
+event into a path token, the Get-Content handler consumes it as the literal
+path "@files" (token.used=true), and phase-2 scanDynamicEvents skips
+equal-span used tokens. Hence the parser fix must emit the splatting node
+as an explicit dynamic/unmodeled marker that yields NO path token (kind
+"unmodeled", reason "splatting"), including the wrapping unary_expression /
+member_access that would otherwise re-expose the same text as an
+"expression" token. This is the "or equivalent explicit dynamic marker"
+allowed by the task text; the literal kind:"variable" form cannot satisfy
+the hard requirement "downstream must no longer report a known READ"
+without touching src/rules/ (forbidden for this task).

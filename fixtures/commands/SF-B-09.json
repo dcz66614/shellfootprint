@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-09",
+  "shell": "bash",
+  "command": "mkdir -p ./build/output",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

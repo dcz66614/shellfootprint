@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-05",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "817234046e53d3f85faac12fe3ef39fdfd8333484103cba601edd8d44122acbd",
+  "effects": [
+    {
+      "id": "SF-P-05-e1",
+      "kind": "WRITE",
+      "target": "notes.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 18,
+        "endByte": 29,
+        "startRow": 0,
+        "startColumn": 18,
+        "endRow": 0,
+        "endColumn": 29
+      },
+      "ruleId": "pwsh.set-content.write",
+      "reason": "Set-Content writes notes.txt"
+    }
+  ],
+  "unknowns": []
+}

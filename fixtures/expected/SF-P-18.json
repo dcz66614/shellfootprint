@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-18",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "b6d694c9dd62bde79a7c57ac844fd34e644e8cac98a8bfbebb6a2a4074625b52",
+  "effects": [
+    {
+      "id": "SF-P-18-e1",
+      "kind": "READ",
+      "target": ".",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "possible",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 12,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 12
+      },
+      "ruleId": "pwsh.get-location.read",
+      "reason": "Get-Location reads the current working directory"
+    }
+  ],
+  "unknowns": []
+}

@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-02",
+  "shell": "bash",
+  "command": "echo `date`",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-20",
+  "shell": "pwsh",
+  "command": "Copy-Item .\\docs\\*.md .\\backup\\docs\\",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

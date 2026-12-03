@@ -1,0 +1,144 @@
+=== POST-FIX (T013-FIX-03) ===
+HEAD: 6d2a267 branch: t013-fix03
+
+### $ cat ./a.txt && cd /tmp && cat ./b.txt
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): indeterminate
+status: PARTIAL_UNKNOWN
+command sha256: db1c746e58b920920be370dd41b89d6eea709cddaefee05c6cdbe4137c060274
+variables: none provided
+
+effects (4):
+  e1 READ a.txt [exact, known] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+  e3 UNKNOWN (unknown target) [unknown, unknown] (unknown.conditional-cd) — cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled
+  e4 UNKNOWN (unknown target) [unknown, unknown] (unknown.unknown-cwd) — the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+unknowns (2):
+  - CONDITIONAL_CD (bytes 15-17): cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled
+  - UNKNOWN_CWD (bytes 30-37): the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+
+### $ false && cd /tmp; cat ./x
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): indeterminate
+status: PARTIAL_UNKNOWN
+command sha256: 8da6cc5196f31583eb30b0b3e80da81a2fa7616781db7f67fea6ac8747fefa19
+variables: none provided
+
+effects (3):
+  e1 UNKNOWN (unknown target) [unknown, unknown] (unknown.unknown-command) — false is not in the known command catalogue
+  e2 UNKNOWN (unknown target) [unknown, unknown] (unknown.conditional-cd) — cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled
+  e3 UNKNOWN (unknown target) [unknown, unknown] (unknown.unknown-cwd) — the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+unknowns (3):
+  - UNKNOWN_COMMAND (bytes 0-5): false is not in the known command catalogue; its side effects are unknown
+  - CONDITIONAL_CD (bytes 9-11): cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled
+  - UNKNOWN_CWD (bytes 22-25): the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+
+### $ false || cd /tmp; cat ./x
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): indeterminate
+status: PARTIAL_UNKNOWN
+command sha256: 877a266598a3c1a5d54325f5dab9a168c9ba54d9ffd563a81e7997929f613961
+variables: none provided
+
+effects (3):
+  e1 UNKNOWN (unknown target) [unknown, unknown] (unknown.unknown-command) — false is not in the known command catalogue
+  e2 UNKNOWN (unknown target) [unknown, unknown] (unknown.conditional-cd) — cd after || runs only when the preceding command fails; its effect on the cwd is not modelled
+  e3 UNKNOWN (unknown target) [unknown, unknown] (unknown.unknown-cwd) — the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+unknowns (3):
+  - UNKNOWN_COMMAND (bytes 0-5): false is not in the known command catalogue; its side effects are unknown
+  - CONDITIONAL_CD (bytes 9-11): cd after || runs only when the preceding command fails; its effect on the cwd is not modelled
+  - UNKNOWN_CWD (bytes 22-25): the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+
+### $ cd /tmp & cat ./x
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: PARTIAL_UNKNOWN
+command sha256: 3b8c5309bb71ed242c5ea80a97963889e49e1e8cef9a4de6ce4f9d58ac3dcb0c
+variables: none provided
+
+effects (3):
+  e1 READ x [exact, known] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+  e3 UNKNOWN (unknown target) [unknown, unknown] (unknown.unsupported-operator) — the & operator is outside the modelled subset
+
+unknowns (1):
+  - UNSUPPORTED_OPERATOR (bytes 8-9): the & operator is outside the modelled subset
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+
+### $ cd /tmp | cat; cat ./x
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: PARTIAL_UNKNOWN
+command sha256: c30ea392cfd3f0fe357b18c340634925de5b6d24062d956c358dbca650a7230e
+variables: none provided
+
+effects (5):
+  e1 READ x [exact, known] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+  e3 EXEC cat [exact, known] (bash.exec) — starts the cat process
+  e4 UNKNOWN (unknown target) [unknown, unknown] (unknown.pipeline-cd) — cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled
+  e5 UNKNOWN (unknown target) [unknown, unknown] (unknown.stdin) — the command reads standard input; stdin content is not modelled
+
+unknowns (2):
+  - PIPELINE_CD (bytes 0-2): cd in a pipeline runs in a subshell; its effect on the parent shell cwd is not modelled
+  - STDIN (bytes 10-13): the command reads standard input; stdin content is not modelled
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+
+### $ cd ./a && cd ./b && cat ./x.txt
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): indeterminate
+status: PARTIAL_UNKNOWN
+command sha256: 7eee2560441f782bbb3d1aae19f9b2a1f57ac2fea6082d1a66d844fe41242112
+variables: none provided
+
+effects (2):
+  e1 UNKNOWN (unknown target) [unknown, unknown] (unknown.conditional-cd) — cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled
+  e2 UNKNOWN (unknown target) [unknown, unknown] (unknown.unknown-cwd) — the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+unknowns (2):
+  - CONDITIONAL_CD (bytes 10-12): cd after && runs only when the preceding command succeeds; its effect on the cwd is not modelled
+  - UNKNOWN_CWD (bytes 24-31): the current working directory is unknown, so the relative path cannot be resolved; the read target cannot be resolved
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+

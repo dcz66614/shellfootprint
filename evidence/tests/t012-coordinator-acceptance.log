@@ -1,0 +1,19 @@
+# T012 coordinator acceptance — re-run by coordinator (not worker self-report)
+# worktree ~/workspace/projects/P036-shellfootprint-t012, branch t012, base main 3e4cd30
+# TMPDIR=/home/hatch/workspace/tmp-t012, 2026-12-01 ~05:20 UTC
+# scoped re-runs first:
+#   node --no-warnings --experimental-transform-types scripts/compute-metrics.ts
+#     -> compute-metrics: PASS; macro-F1=1.0000 | exact-set=40/40 | UNKNOWN=20/20
+#        | repeat=60/60 | P95 bash=32.0ms pwsh=42.2ms (<= 300ms); exit 0
+#   npx vitest run tests/metrics -> 6/6 passed
+#   npx vitest run tests/adversarial -> 44/44 passed
+#   npx vitest run tests/privacy -> 74/74 passed (9 existing + 65 new)
+#   npm run verify:privacy -> PASS (58 checks, 0 failures); exit 0
+# full acceptance (six task-card commands):
+#   1. npm run typecheck -> exit 0
+#   2. npm test -> 966/966 passed (28 files)
+#   3. npm run test:fixtures -> 71/71 passed (3 files)
+#   4. npm run test:e2e -> 7/7 passed (6 UI + 1 network, 47.7s)
+#   5. npm run verify:privacy -> PASS
+#   6. npm run build -> exit 0 (vite built in 2.05s)
+# extra: npm run verify:oracle -> 1277 checks, 0 failures; PASS

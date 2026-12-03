@@ -1,0 +1,60 @@
+{
+  "id": "SF-U-05",
+  "shell": "bash",
+  "status": "PARTIAL_UNKNOWN",
+  "commandSha256": "67effd5a6dcf31f6065ac4564cf804a58a381c30945024847a2fcee769828f1f",
+  "effects": [
+    {
+      "id": "SF-U-05-e1",
+      "kind": "EXEC",
+      "target": "bash",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the bash process"
+    },
+    {
+      "id": "SF-U-05-e2",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 21,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 21
+      },
+      "ruleId": "unknown.interpreter-code",
+      "reason": "bash -c runs inline code; its side effects are not analysed"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "INTERPRETER_CODE",
+      "message": "bash -c runs inline code whose side effects cannot be determined statically",
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 21,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 21
+      }
+    }
+  ]
+}

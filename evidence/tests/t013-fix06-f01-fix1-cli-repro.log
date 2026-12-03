@@ -1,0 +1,32 @@
+--- Set-Location '*.txt' ---
+cwd: null
+status: PARTIAL_UNKNOWN
+unknowns: ["UNKNOWN_CWD"]
+--- Set-Location 'a*b' ---
+cwd: null
+status: PARTIAL_UNKNOWN
+unknowns: ["UNKNOWN_CWD"]
+--- Set-Location '~\x' ---
+cwd: null
+status: PARTIAL_UNKNOWN
+unknowns: ["UNKNOWN_CWD"]
+--- Set-Location '$D' (D=.\subdir) ---
+cwd: null
+status: PARTIAL_UNKNOWN
+unknowns: ["LITERAL_DOLLAR"]
+--- Set-Location '$Dir/sub' (Dir=.\subdir) ---
+cwd: null
+status: PARTIAL_UNKNOWN
+unknowns: ["LITERAL_DOLLAR"]
+--- Set-Location $Dir/sub (Dir=.\subdir) ---
+cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []
+--- Set-Location -LiteralPath $Dir/sub (Dir=.\subdir) ---
+cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []
+--- cd $Dir/sub (Dir=.\subdir) ---
+cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub"
+status: COMPLETE_WITHIN_SUBSET
+unknowns: []

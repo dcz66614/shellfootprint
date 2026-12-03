@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-16",
+  "shell": "bash",
+  "command": "cd ./subdir && cat ./notes.txt",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

@@ -1,0 +1,65 @@
+=== Set-Location $env:USERPROFILE
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unresolved-variable', None)]
+unknowns: [('UNRESOLVED_VARIABLE', '$env:USERPROFILE is not in the variable snapshot, so the Set-Location target cannot be resolved')]
+cwd: None
+=== Set-Location $UNSETVAR
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unresolved-variable', None)]
+unknowns: [('UNRESOLVED_VARIABLE', '$UNSETVAR is not in the variable snapshot, so the Set-Location target cannot be resolved')]
+cwd: None
+=== Set-Location
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unknown-cwd', None)]
+unknowns: [('UNKNOWN_CWD', 'Set-Location with no target changes to the home directory, which is not in the variable snapshot')]
+cwd: None
+=== cd $env:USERPROFILE
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unresolved-variable', None)]
+unknowns: [('UNRESOLVED_VARIABLE', '$env:USERPROFILE is not in the variable snapshot, so the Set-Location target cannot be resolved')]
+cwd: None
+=== Set-Location -Path $UNSETVAR
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unresolved-variable', None)]
+unknowns: [('UNRESOLVED_VARIABLE', '$UNSETVAR is not in the variable snapshot, so the Set-Location target cannot be resolved')]
+cwd: None
+=== Get-Content .\a.txt | Set-Location .\sub
+status: PARTIAL_UNKNOWN
+effects: [('READ', 'pwsh.get-content.read', 'a.txt'), ('UNKNOWN', 'unknown.pipeline-cd', None)]
+unknowns: [('PIPELINE_CD', 'Set-Location in a pipeline does not update the shell cwd; its effect on the parent shell cwd is not modelled')]
+cwd: None
+=== Set-Location .\sub | Get-Content .\a.txt
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.pipeline-cd', None), ('UNKNOWN', 'unknown.unknown-cwd', None)]
+unknowns: [('PIPELINE_CD', 'Set-Location in a pipeline does not update the shell cwd; its effect on the parent shell cwd is not modelled'), ('UNKNOWN_CWD', 'the current working directory is unknown, so the relative path cannot be resolved')]
+cwd: None
+=== Set-Location ~
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unknown-cwd', None)]
+unknowns: [('UNKNOWN_CWD', 'the Set-Location target cannot be resolved to a known directory')]
+cwd: None
+=== Set-Location $EMPTY
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unknown-cwd', None)]
+unknowns: [('UNKNOWN_CWD', 'the Set-Location target cannot be resolved to a known directory')]
+cwd: None
+=== Set-Location $Dir; Get-Content .\notes.txt
+status: COMPLETE_WITHIN_SUBSET
+effects: [('READ', 'pwsh.get-content.read', 'subdir\\notes.txt')]
+unknowns: []
+cwd: C:\Users\example.test\workspace\subdir
+=== Set-Location $Dir; Get-Content .\notes.txt
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unresolved-variable', None), ('UNKNOWN', 'unknown.unknown-cwd', None)]
+unknowns: [('UNRESOLVED_VARIABLE', '$Dir is not in the variable snapshot, so the Set-Location target cannot be resolved'), ('UNKNOWN_CWD', 'the current working directory is unknown, so the relative path cannot be resolved')]
+cwd: None
+=== Set-Location $Missing; Set-Location C:\Users\example.test\other; Get-Content .\f.txt
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.unresolved-variable', None), ('READ', 'pwsh.get-content.read', '..\\other\\f.txt')]
+unknowns: [('UNRESOLVED_VARIABLE', '$Missing is not in the variable snapshot, so the Set-Location target cannot be resolved')]
+cwd: C:\Users\example.test\other
+=== Set-Location .\x | Get-Content .\y.txt
+status: PARTIAL_UNKNOWN
+effects: [('UNKNOWN', 'unknown.pipeline-cd', None), ('UNKNOWN', 'unknown.unknown-cwd', None)]
+unknowns: [('PIPELINE_CD', 'Set-Location in a pipeline does not update the shell cwd; its effect on the parent shell cwd is not modelled'), ('UNKNOWN_CWD', 'the current working directory is unknown, so the relative path cannot be resolved')]
+cwd: None

@@ -1,0 +1,47 @@
+{
+  "id": "SF-B-16",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "c641d9923a12c51f62d7cf93b0f06d8918b2e06a072458fe6ce85d51cb4ef4c0",
+  "effects": [
+    {
+      "id": "SF-B-16-e1",
+      "kind": "READ",
+      "target": "subdir/notes.txt",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 19,
+        "endByte": 30,
+        "startRow": 0,
+        "startColumn": 19,
+        "endRow": 0,
+        "endColumn": 30
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "after cd ./subdir, notes.txt resolves under subdir/"
+    },
+    {
+      "id": "SF-B-16-e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 15,
+        "endByte": 18,
+        "startRow": 0,
+        "startColumn": 15,
+        "endRow": 0,
+        "endColumn": 18
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    }
+  ],
+  "unknowns": []
+}

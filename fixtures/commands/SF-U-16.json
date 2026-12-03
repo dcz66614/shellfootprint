@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-16",
+  "shell": "bash",
+  "command": "cat ./file.txt | python3 -c \"import sys\"",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

@@ -1,0 +1,61 @@
+=== BEFORE (base f820518) ===
+--- $ grep -rf ./patterns.txt ./a.txt
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 003a363788e1e8bed63166bbea36ca7adf52d27d6cf64543f33b2b9863fc1389
+variables: none provided
+
+effects (2):
+  e1 READ a.txt/ [directory, known] (bash.grep.read) — grep -r reads files under the directory argument
+  e2 EXEC grep [exact, known] (bash.exec) — starts the grep process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+--- $ grep -ieTODO ./a.txt
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: PARTIAL_UNKNOWN
+command sha256: 9616095efd9451cc91a5f038d6b8725819951f9faee03fc2f2fe1dace007a4fb
+variables: none provided
+
+effects (2):
+  e1 EXEC grep [exact, known] (bash.exec) — starts the grep process
+  e2 UNKNOWN (unknown target) [unknown, unknown] (unknown.stdin) — the command reads standard input; stdin content is not modelled
+
+unknowns (1):
+  - STDIN (bytes 0-4): the command reads standard input; stdin content is not modelled
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+--- $ curl -vo out https://example.test/a
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: COMPLETE_WITHIN_SUBSET
+command sha256: c136cfb181b46b723bab8ff3bb7120d60bfa0e8c9e3fbf3b42e71cb6c797ac1b
+variables: none provided
+
+effects (2):
+  e1 NETWORK https://example.test/a [exact, known] (bash.curl.network) — curl fetches https://example.test/a
+  e2 EXEC curl [exact, known] (bash.exec) — starts the curl process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.

@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-14",
+  "shell": "pwsh",
+  "command": "powershell -EncodedCommand aGVsbG8=",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

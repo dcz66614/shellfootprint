@@ -1,0 +1,43 @@
+P036 T013-FIX-12 FIX1 acceptance log — review P2-1 (multi-variable word-split message names innocent variables)
+Worktree: ~/workspace/projects/P036-shellfootprint-t013-fix12, branch t013-fix12, base 080cf03
+Date: 2026-12-01 ~08:10 UTC
+
+FIX (option 1 — name only the whitespace-contributing variables; no fallback to a generic message was needed)
+- src/paths/resolve.ts: applyUnquotedWordSplit now takes the resolved names together with their
+  snapshot values (looked up via lookupVariable in resolvePath and applyCd) and, on a split, returns
+  only the names whose own value contains IFS whitespace ([ \t\n], same set as splitShellFields),
+  deduplicated. The message site names those variables; when no variable value carries whitespace
+  (the split came from literal text in the argument) it uses a generic message naming no variable.
+  Values are used for the whitespace test only and are never copied into any message.
+- tests/paths/resolve.test.ts: two new regression tests in the word-splitting describe block:
+  * "$V$W" with V="a b", W="c" -> UNQUOTED_WORD_SPLIT, message contains $V, not $W, not "a b";
+    mirror V="a", W="b c" -> message contains $W, not $V, not "b c".
+  * "a $V" with V="b" (split from literal whitespace) -> UNQUOTED_WORD_SPLIT, generic message.
+- No other files touched. ADR-005 unchanged (message wording is not a ruling). Review P2-2..P2-4
+  (registered rule-layer limitations) untouched, as instructed.
+
+ACCEPTANCE (all run personally in the worktree)
+- npm run typecheck: exit 0
+- npm run verify:oracle: 1277 checks, 0 failures — PASS
+- npx vitest run tests/paths tests/semantics: 5 files, 407 tests, all passed — exit 0
+- npm test (full): 1086 passed, 2 failed out of 1088 (exit 1). The 2 failures are the known
+  existing flakes, reproduced on clean base 080cf03 with the fix stashed
+  (see evidence/tests/t013-fix12-fix1-base-flake-control.log, base exit 1, same 2 tests):
+  * tests/metrics/metrics.test.ts > §11.3 single 8 KiB command analyses at P95 <= 300 ms
+  * tests/server/launch.test.ts > npm run serve -- --port 0 launches the server and /api/meta answers 200
+  Full log: evidence/tests/t013-fix12-fix1-tests.log
+
+CLI REPRODUCTION (bin/shellfootprint.js analyze --shell bash --command 'cat $V$W' --format json)
+- A: --var 'V=a b' --var 'W=c'
+  status: PARTIAL_UNKNOWN; effects: one UNKNOWN (unknown.unresolved-path), no READ.
+  unknowns[0]: UNQUOTED_WORD_SPLIT —
+  "the unquoted expansion of $V contains whitespace, so the shell would split it into multiple words and this single path cannot be resolved; the read target cannot be resolved"
+  ($W no longer named; no variable value leaks.)
+- B: --var 'V=a' --var 'W=b c'
+  status: PARTIAL_UNKNOWN; effects: one UNKNOWN (unknown.unresolved-path), no READ.
+  unknowns[0]: UNQUOTED_WORD_SPLIT —
+  "the unquoted expansion of $W contains whitespace, so the shell would split it into multiple words and this single path cannot be resolved; the read target cannot be resolved"
+  ($V no longer named; no variable value leaks.)
+
+RESULT CORRECTNESS UNCHANGED: both cases remain PARTIAL_UNKNOWN + UNQUOTED_WORD_SPLIT with no READ
+effect; only the message attribution changed.

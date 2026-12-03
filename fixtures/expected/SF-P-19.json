@@ -1,0 +1,47 @@
+{
+  "id": "SF-P-19",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "e62b04aadf39df1a47b771265e4ae5c452df3f1903d5c263ab00f088e86102f6",
+  "effects": [
+    {
+      "id": "SF-P-19-e1",
+      "kind": "READ",
+      "target": ".",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "possible",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "native.git.read",
+      "reason": "git status reads the working tree"
+    },
+    {
+      "id": "SF-P-19-e2",
+      "kind": "EXEC",
+      "target": "git",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "native.git.exec",
+      "reason": "starts the git process"
+    }
+  ],
+  "unknowns": []
+}

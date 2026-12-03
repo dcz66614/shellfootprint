@@ -1,0 +1,89 @@
+# P036 T013-FIX-09 — acceptance log
+
+Worktree: `~/workspace/projects/P036-shellfootprint-t013-fix09` (branch `t013-fix09`, base `e345a7c`).
+Task source: `evidence/review/REVIEW_PACK_01.md` P1-09–P1-12 + `evidence/review/FIX_TASKS.md` T013-FIX-09 row (read first; brief matches source).
+Date: 2026-12-01 ~07:20–07:35 UTC. Worker ran everything below personally; nothing is copied from a builder claim.
+
+## 0. Baseline (before any edit)
+
+- `npm ci --no-audit --no-fund` — exit 0 (worktree had no `node_modules`; lockfile untouched, `git status` clean afterwards).
+- `npm run typecheck` — exit 0.
+- `npm run verify:oracle` — 1277 checks, 0 failures — PASS.
+- `npm test` — 1057 passed / 2 failed (1059). The 2 failures are pre-existing and unrelated:
+  - `tests/metrics/metrics.test.ts` §11.3 P95 <= 300 ms (load-sensitive timing flake; see FIX-05 notes for the same flake).
+  - `tests/server/launch.test.ts` `npm run serve` launch (60 s timeout).
+- No oracle fixture covers any of the four items (checked `fixtures/commands`, `fixtures/expected` for `grep -f`, `--url`, `-o -`, dangling `-o`): only SF-B-19 (`wget -O ./downloads/pkg.tar.gz …`, normal path, unaffected).
+
+## 1. Changes (all in `src/rules/bash.ts`; tests in `tests/semantics/bash.test.ts`)
+
+### P1-09 — `grep -f`/`--file` is a pattern source (`handleGrep`)
+- `hasPatternFlag` now also recognises `-f`, `--file`, `--file=…`, attached `-fFILE` — so every positional is a path. Same-line, same-defect extension: `--regexp=…` and attached `-ePATTERN` (no existing pin covered them; verified by grep over tests/fixtures).
+- New loop over `cls.inlineValues` reads the pattern file for `-fFILE` / `--file=…` (span via `inlineValueSpan`, prefix 2 / 7), emitting `READ bash.grep.read` like the separate `-f FILE` form.
+- Existing test `grep -f ./patterns.txt TODO ./src` pinned the buggy behaviour (TODO treated as the pattern, no READ); updated to the corrected expectation: READ patterns.txt + READ TODO + READ src.
+
+### P1-10 — `curl --url` (`findHttpUrl`)
+- `findHttpUrl` now returns `{ text, span } | null` (was: positional index) and also scans `--url` flag values (separate form via `flagValues`) and `--url=…` inline values (via `inlineValues`). `handleCurl`/`handleWget` updated to the new return shape. Positional scan still first, preserving existing behaviour.
+
+### P1-11 — `-o`/`-O` value `-` is stdout, not a file
+- In `handleCurl` (`-o`/`--output`, incl. `--output=-` inline) and `handleWget` (`-O`/`--output-document`, incl. `--output-document=-` inline): value `-` emits `UNKNOWN unknown.standard-stream / STANDARD_STREAM` (same rule id/reason code as `tee -`) and no WRITE. NETWORK still stands.
+
+### P1-12 — dangling value flag → `MISSING_OPERAND`, no fabricated effects
+- New shared helper `danglingValueFlag(cmd, cls, valueFlags)`: a value flag that is a real flag token with neither a following arg (`flagValues`) nor an inline value (`inlineValues`). A flag whose *value* is another flag token (`curl -o -O`) is NOT dangling — getopt consumes the next arg as the value.
+- `handleCurl`/`handleWget` check it first (generic over their whole value-flag sets, not just `-o`/`-O`) and return early after `MISSING_OPERAND`: no NETWORK, no WRITE, no `CURL_NO_URL`/`WGET_NO_URL`. EXEC is still emitted by the dispatcher afterwards — same shape as find's dangling-flag precedent (T006-FIX1). Any UNKNOWN forces `PARTIAL_UNKNOWN` (`src/core/report.ts:181`).
+
+## 2. Tests added/changed (`tests/semantics/bash.test.ts`)
+
+- Updated: `grep -f reads the pattern file as well as the searched file` (TODO now READ).
+- New P1-09 (4): `grep -f ./patterns.txt ./a.txt` (both READ, COMPLETE, no STDIN UNKNOWN); `grep --file=./patterns.txt ./a.txt`; `grep -f./patterns.txt ./a.txt`; `grep -f ./patterns.txt` (no file → READ pattern file + STDIN UNKNOWN, PARTIAL).
+- New P1-10 (2): `curl --url https://example.test/a`; `curl --url=https://example.test/a` (both NETWORK + EXEC, COMPLETE).
+- New P1-11 (3): `curl -o - https://example.test/a`; `curl --output=- https://example.test/a`; `wget -O - https://example.test/f.bin`; plus `wget --output-document=- https://example.test/f.bin` (all NETWORK + EXEC + STANDARD_STREAM, no WRITE, PARTIAL).
+- New P1-12 (4): `curl https://example.test/a -o`; `wget https://example.test/f.bin -O`; `curl -H` (generic value flag); `curl --url` (dangling `--url` → MISSING_OPERAND, not CURL_NO_URL). All: EXEC + MISSING_OPERAND only, PARTIAL, no NETWORK.
+- One test-authoring note: my first span drafts for `https://example.test/a` used 21 bytes; the URL is 22 bytes (`https` + `://` + `example.test` 12 + `/a` 2). The runner caught all 5 wrong spans; corrected to the engine-reported spans and re-run green. No engine code was changed to fit the tests.
+
+## 3. Commands run after the fix (all personally, exit codes as shown)
+
+- `npm run typecheck` — exit 0.
+- `npm run verify:oracle` — 1277 checks, 0 failures — PASS (run twice post-fix, last at ~07:35 UTC).
+- `npx vitest run tests/semantics/bash.test.ts` — 171/171 passed (before the extra wget inline test), then 172/172 after it.
+- `npx vitest run tests/semantics/bash.test.ts tests/fixtures/bash.test.ts` — 208/208 passed.
+- `npm test` (full) — final run: 1071 passed / 2 failed (1073). The 2 failures are the SAME two as baseline (see §0):
+  - `tests/metrics/metrics.test.ts` §11.3 P95: 575.4 ms (first full run) / 634.6 ms (isolated re-run) vs 300 ms gate.
+  - `tests/server/launch.test.ts`: server did not print a listening line within 60000 ms; output shows it was still inside `npm run typecheck` (tsc) when the timeout hit — the VM is extremely slow in this session (a standalone `npm run typecheck` took ~95 s; the service also restarted mid-session and /tmp was wiped). Neither failure touches this change: no server code was modified, and the change adds only a few string comparisons per grep/curl/wget command.
+  - Full logs: `evidence/tests/t013-fix09-test-full.log` (first full run, 1070/1072, before the last wget inline test) and `evidence/tests/t013-fix09-test-full2.log` (final full run, 1071/1073); isolated re-run of the two flaky files: `evidence/tests/t013-fix09-test-flaky-rerun.log`.
+
+## 4. CLI reproduction (all via `npm run cli -- analyze --shell bash --cwd /tmp/ws --command …`, exit 0 each)
+
+Setup: `/tmp/ws` with empty `patterns.txt` and `a.txt` present.
+
+### P1-09
+- `grep -f ./patterns.txt ./a.txt` → status `COMPLETE_WITHIN_SUBSET`; effects: e1 `READ patterns.txt [exact, known] (bash.grep.read)`, e2 `READ a.txt [exact, known] (bash.grep.read)`, e3 `EXEC grep`; unknowns (0). ✓
+- `grep --file=./patterns.txt ./a.txt` → identical: READ patterns.txt + READ a.txt + EXEC, unknowns (0), COMPLETE. ✓
+
+### P1-10
+- `curl --url https://example.test/a` → status `COMPLETE_WITHIN_SUBSET`; e1 `NETWORK https://example.test/a [exact, known] (bash.curl.network)`, e2 `EXEC curl`; unknowns (0). No CURL_NO_URL. ✓
+- `curl --url=https://example.test/a` → identical: NETWORK + EXEC, COMPLETE, unknowns (0). ✓
+
+### P1-11
+- `curl -o - https://example.test/a` → status `PARTIAL_UNKNOWN`; e1 `NETWORK https://example.test/a (bash.curl.network)`, e2 `EXEC curl`, e3 `UNKNOWN (unknown.standard-stream)`; unknowns (1): `STANDARD_STREAM (bytes 8-9)`. No WRITE `-`. ✓
+- `wget -O - https://example.test/f.bin` → status `PARTIAL_UNKNOWN`; e1 `NETWORK https://example.test/f.bin (bash.wget.network)`, e2 `EXEC wget`, e3 `UNKNOWN (unknown.standard-stream)`; unknowns (1): `STANDARD_STREAM (bytes 8-9)`. No WRITE `-`. ✓
+
+### P1-12
+- `curl https://example.test/a -o` → status `PARTIAL_UNKNOWN`; e1 `EXEC curl`, e2 `UNKNOWN (unknown.missing-operand)`; unknowns (1): `MISSING_OPERAND (bytes 28-30)`. No NETWORK. ✓
+- `wget https://example.test/f.bin -O` → status `PARTIAL_UNKNOWN`; e1 `EXEC wget`, e2 `UNKNOWN (unknown.missing-operand)`; unknowns (1): `MISSING_OPERAND (bytes 32-34)`. No NETWORK. ✓
+
+## 5. Files changed
+
+- `src/rules/bash.ts` (+169/−55 across the file; `handleGrep`, `findHttpUrl`, new `danglingValueFlag`, `handleCurl`, `handleWget`)
+- `tests/semantics/bash.test.ts` (1 pin corrected + 13 new tests)
+- `evidence/tests/t013-fix09-acceptance.log` (this file)
+- `evidence/tests/t013-fix09-test-full.log` (first full-suite run) and `evidence/tests/t013-fix09-test-full2.log` (final full-suite run)
+- `evidence/tests/t013-fix09-test-flaky-rerun.log` (isolated re-run of the 2 baseline-failing files)
+- NOT touched: `fixtures/`, `package-lock.json`, `evidence/s0/`, `METRICS_REPORT.md`, `main` repo (worktree only). `git status` confirms only the files above.
+
+## 6. Known limitations / follow-ups (not fixed here)
+
+- Short-flag clusters containing a value-flag letter are still not split by `classifyArgs` (pre-existing): e.g. `curl -so out …` treats `-so` as a boolean cluster and `out` as a positional; likewise `grep -rf FILE` does not treat `-f` inside the cluster as a pattern flag. Out of scope for P1-09–P1-12; the dangling check only fires on exact value-flag tokens.
+- A value flag whose value *is* another flag token (`curl -o -O`, `curl -d -o`) is deliberately NOT flagged: getopt consumes the next arg as the value, so no dangling error occurs at runtime. (Contrast with find's RR-02 flag-as-value check, which is find-specific and was not ported.)
+- `grep -f` with no value at all (`grep -f` dangling) still falls through to the stdin path (deferStdin) rather than MISSING_OPERAND — P1-12's scope is curl/wget only; real grep errors, so this is a known remaining gap if a reviewer wants it.
+- `curl --url <non-http(s) URL>` (e.g. ftp) still reports CURL_NO_URL: `findHttpUrl` only recognises http(s). Pre-existing scope of the URL matcher, unchanged.
+- The 2 full-suite failures (P95 timing, serve launch) are pre-existing environment/load failures, identical before and after this change; they need a VM-load or gate decision, not a code fix here.

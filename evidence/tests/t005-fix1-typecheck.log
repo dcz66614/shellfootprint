@@ -1,0 +1,16 @@
+P036 T005-FIX1 acceptance log — npm run typecheck
+timestamp_utc: 2026-12-01T02:20:04Z
+os: Linux 7.0.0-44-generic x86_64 (Ubuntu 24.04.5 LTS)
+node: v24.22.1  npm: 10.9.4
+BASE_COMMIT: a75868a
+RESULT_COMMIT: 084c026005107fae013551fc3eb1616c8086e5f3
+worktree: /home/hatch/workspace/projects/P036-shellfootprint-t005
+branch: t005
+---
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+
+EXIT_CODE: 0

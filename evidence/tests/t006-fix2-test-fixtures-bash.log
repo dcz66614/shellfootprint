@@ -1,0 +1,21 @@
+
+> shellfootprint@0.1.0 test:fixtures
+> vitest run tests/fixtures bash
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t006[39m
+
+ [32m✓[39m tests/fixtures/fixtures-schema.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 249[2mms[22m[39m
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m113 tests[22m[2m)[22m[32m 218[2mms[22m[39m
+ [32m✓[39m tests/fixtures/bash.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 228[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/bash.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m tests/parser/bash.test.ts [2m([22m[2m68 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m229 passed[39m[22m[90m (229)[39m
+[2m   Start at [22m 03:10:28
+[2m   Duration [22m 1.68s[2m (tests 61%, import 20%, transform 13%, worker 6%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~524ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~349ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

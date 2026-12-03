@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-12",
+  "shell": "pwsh",
+  "command": "Test-Path .\\config\\settings.json",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

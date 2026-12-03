@@ -1,0 +1,33 @@
+P036 T009 evidence log
+commit: 41672bdbbdb9f9c6f843a2e8c2d54d3cbf2cc630 (base 41672bd)
+date: 2026-12-01T04:11:45Z  node: v24.22.1  npm: 10.9.4  os: Linux 7.0.0-44-generic x86_64
+worktree: ~/workspace/projects/P036-shellfootprint-t009 (branch t009)
+command: npm run test:cli
+--- output ---
+
+> shellfootprint@0.1.0 test:cli
+> vitest run tests/cli
+
+
+ RUN  v5.1.2 /home/hatch/workspace/projects/P036-shellfootprint-t009
+
+ ✓ tests/cli/args.test.ts (25 tests) 86ms
+ ✓ tests/cli/run.test.ts (17 tests) 187ms
+ ✓ tests/cli/format.test.ts (8 tests) 97ms
+ ✓ tests/cli/e2e.test.ts (7 tests) 4894ms
+   ✓ e2e — acceptance-shaped runs (4)
+     ✓ acceptance command: exit 0, stdout is exactly one valid JSON report 1068ms
+     ✓ literal `npm run cli` acceptance command: exit 0, JSON parses after npm's banner 771ms
+     ✓ text run: exit 0, human-readable summary, no raw command 603ms
+     ✓ pwsh run with a Windows cwd: exit 0, READ effect 716ms
+   ✓ e2e — errors and privacy (3)
+     ✓ usage error exits 2 with the message on stderr 571ms
+     ✓ does not persist the raw command anywhere in the working directory 532ms
+     ✓ never leaks a --var value to stdout or stderr 631ms
+
+ Test Files  4 passed (4)
+      Tests  57 passed (57)
+   Start at  04:11:46
+   Duration  5.87s (tests 87%, transform 7%, import 6%, worker 1%)
+
+exit: 0

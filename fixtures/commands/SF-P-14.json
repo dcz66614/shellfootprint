@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-14",
+  "shell": "pwsh",
+  "command": "Set-Location .\\subdir; Get-Content .\\notes.txt",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

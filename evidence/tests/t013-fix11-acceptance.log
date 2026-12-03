@@ -1,0 +1,76 @@
+=== T013-FIX-11 acceptance log ===
+worktree: ~/workspace/projects/P036-shellfootprint-t013-fix11 (branch t013-fix11, base e345a7c)
+date: 2026-12-01T07:30:02Z
+
+=== npm run typecheck ===
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+TYPECHECK_EXIT=0
+
+=== npm run verify:oracle ===
+
+> shellfootprint@0.1.0 verify:oracle
+> node scripts/verify-oracle.ts
+
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS
+ORACLE_EXIT=0
+
+=== targeted test files ===
+[2m   Start at [22m 07:32:53
+[2m   Duration [22m 19.31s[2m (tests 72%, import 16%, transform 10%, worker 2%)[22m
+
+[2m    Isolate [22m [33m4 workers spawned[39m[2m · ~4.44s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.48s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix11[39m
+
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m162 tests[22m[2m)[22m[33m 3796[2mms[22m[39m
+   [32m✓[39m read rules [2m(16)[22m
+     [33m[2m✓[22m[39m cat reads each file argument and starts the process[33m 416[2mms[22m[39m
+ [32m✓[39m tests/report/analyze.test.ts [2m([22m[2m137 tests[22m[2m)[22m[33m 5369[2mms[22m[39m
+   [32m✓[39m analyzeCommand basics [2m(5)[22m
+     [33m[2m✓[22m[39m is deterministic: the same input twice yields an equal report[33m 1295[2mms[22m[39m
+     [33m[2m✓[22m[39m maps an oversize command to PARSE_ERROR instead of throwing[33m 330[2mms[22m[39m
+ [32m✓[39m tests/adversarial/adversarial.test.ts [2m([22m[2m49 tests[22m[2m)[22m[33m 4805[2mms[22m[39m
+   [32m✓[39m env launcher and inline assignment [2m(2)[22m
+     [33m[2m✓[22m[39m ADV-B01: `env git status` is PARTIAL_UNKNOWN; the whole command is unknown, no git effect[33m 321[2mms[22m[39m
+   [32m✓[39m dotdot targets (T005 F-09) [2m(4)[22m
+     [33m[2m✓[22m[39m ADV-F09-pwsh: `Get-Content ..` fails closed with DOTDOT_TARGET and the F-09 limitation[33m 401[2mms[22m[39m
+   [32m✓[39m fail-closed invariants over the whole adversarial corpus [2m(4)[22m
+     [33m[2m✓[22m[39m no report in the corpus claims COMPLETE while carrying an unknown[33m 414[2mms[22m[39m
+     [33m[2m✓[22m[39m the UNKNOWN mirror invariant holds: every UNKNOWN effect has a same-span unknown and vice versa[33m 423[2mms[22m[39m
+     [33m[2m✓[22m[39m no report claims the command was executed[33m 693[2mms[22m[39m
+ [32m✓[39m tests/parser/bash.test.ts [2m([22m[2m84 tests[22m[2m)[22m[33m 2709[2mms[22m[39m
+   [32m✓[39m parseBash: 20 SF-B fixtures parse without loss [2m(24)[22m
+     [33m[2m✓[22m[39m SF-B-01..20 (except the two dynamic samples) have no unknown/dynamic nodes[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m every SF-B fixture command name matches its first word[33m 318[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m432 passed[39m[22m[90m (432)[39m
+[2m   Start at [22m 07:33:43
+[2m   Duration [22m 20.00s[2m (tests 67%, import 23%, transform 8%, worker 2%)[22m
+
+[2m    Isolate [22m [33m4 workers spawned[39m[2m · ~4.86s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.62s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+=== recovery note (2026-12-01 ~07:40 UTC) ===
+After the full run, a shared-repo stash collision with the concurrent
+T013-FIX-15 worker (refs/stash is repo-global across worktrees) caused
+a cross-pop: this session's `git stash pop` restored FIX-15's stash
+(638d24f, created with -u) into this worktree, and FIX-11's stash
+(499cc89) was popped elsewhere. The collision was detected from
+`git status` (FIX-15 files present, FIX-11 files absent) and resolved:
+FIX-15's files were confirmed intact and newer in its own worktree
+(P036-shellfootprint-t013-fix15), the stray copies here were removed,
+and the FIX-11 tree was restored byte-identical to stash 499cc89
+(`git diff 499cc89 --stat` empty). Re-verified after restore:
+typecheck exit 0, verify:oracle 1277/0 PASS, targeted 4 files 432/432,
+CLI spot check `! cd /tmp; cat ./x` -> cwd /tmp + READ ../x.
+Lesson for the coordinator: parallel FIX workers must not use bare
+`git stash push/pop` in this repo; use named stashes or separate
+scratch branches, or serialize stash use.

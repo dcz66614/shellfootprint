@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-01",
+  "shell": "bash",
+  "command": "cat ./README.md",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

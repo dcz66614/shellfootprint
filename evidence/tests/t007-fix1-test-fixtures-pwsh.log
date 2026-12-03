@@ -1,0 +1,20 @@
+P036 T007 FIX1 acceptance — 2026-12-01T03:00:43Z — node v24.22.1 — HEAD 90d6a59
+CMD: npm run test:fixtures -- pwsh
+
+
+> shellfootprint@0.1.0 test:fixtures
+> vitest run tests/fixtures pwsh
+
+
+ RUN  v5.1.2 /home/hatch/workspace/projects/P036-shellfootprint-t007
+
+ ✓ tests/fixtures/fixtures-schema.test.ts (10 tests) 100ms
+ ✓ tests/fixtures/pwsh-rules.test.ts (25 tests) 144ms
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  03:00:43
+   Duration  713ms (tests 57%, transform 15%, import 15%, worker 14%)
+
+
+EXIT: 0

@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-02",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "350eb5ac79922ff3b4098cd193c4b2927d228f1532b619de35c2f1560356e7ad",
+  "effects": [
+    {
+      "id": "SF-P-02-e1",
+      "kind": "DELETE",
+      "target": "tmp\\*.log",
+      "targetKind": "pattern",
+      "scope": "pattern",
+      "certainty": "possible",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 23,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 23
+      },
+      "ruleId": "pwsh.remove-item.delete",
+      "reason": "Remove-Item deletes files matching tmp\\*.log"
+    }
+  ],
+  "unknowns": []
+}

@@ -1,0 +1,15 @@
+
+> shellfootprint@0.1.0 test:e2e
+> playwright test --config tests/e2e/playwright.config.ts
+
+
+Running 6 tests using 1 worker
+
+  ✓  1 tests/e2e/ui.e2e.ts:166:1 › disclaimer is visible before any analysis; legend lists all six kinds (977ms)
+  ✓  2 tests/e2e/ui.e2e.ts:186:1 › Bash delete graph: find ./tmp -type f -delete (629ms)
+  ✓  3 tests/e2e/ui.e2e.ts:208:1 › path-escape graph: rm -rf ../../x flags outside the workspace (484ms)
+  ✓  4 tests/e2e/ui.e2e.ts:222:1 › curl|bash UNKNOWN graph: PARTIAL_UNKNOWN with PIPED_INTERPRETER (472ms)
+  ✓  5 tests/e2e/ui.e2e.ts:242:1 › PowerShell graph: Remove-Item deletes a Windows path (456ms)
+  ✓  6 tests/e2e/ui.e2e.ts:257:1 › directory tree expands and collapses by keyboard (466ms)
+
+  6 passed (23.4s)

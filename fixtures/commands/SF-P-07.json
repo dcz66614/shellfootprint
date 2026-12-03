@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-07",
+  "shell": "pwsh",
+  "command": "Get-ChildItem .\\src -Recurse",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

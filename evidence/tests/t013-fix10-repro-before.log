@@ -1,0 +1,48 @@
+=== PRE-FIX REPRO (base e345a7c) ===
+--- git clone https://example.test/r.git ---
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: pwsh
+platform: windows
+cwd (input): C:\ws [source: explicit --cwd]
+cwd (after analysis): C:\ws
+status: COMPLETE_WITHIN_SUBSET
+command sha256: e544a99e6153afa0cfb339e8c995cce034958ba3f126898cd096fa372c78660c
+variables: none provided
+
+effects (3):
+  e1 EXEC git [exact, known] (native.git.exec) — starts the git process
+  e2 NETWORK https://example.test/r.git [exact, known] (native.git.network) — git clone fetches https://example.test/r.git
+  e3 WRITE r [exact, known] (native.git.write) — git clone writes r
+
+unknowns (0):
+  (none)
+
+limitations (2):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+  - Windows was not tested on this machine (NOT_TESTED); Windows paths were checked lexically only.
+exit=0
+
+--- git clone https://example.test/r.git .\dest ---
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: pwsh
+platform: windows
+cwd (input): C:\ws [source: explicit --cwd]
+cwd (after analysis): C:\ws
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 18392fa9a55518970d179d09f5b7c66217068ae2cb48b3856206e5ab021c4884
+variables: none provided
+
+effects (3):
+  e1 EXEC git [exact, known] (native.git.exec) — starts the git process
+  e2 NETWORK https://example.test/r.git [exact, known] (native.git.network) — git clone fetches https://example.test/r.git
+  e3 WRITE dest [exact, known] (native.git.write) — git clone writes dest
+
+unknowns (0):
+  (none)
+
+limitations (2):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+  - Windows was not tested on this machine (NOT_TESTED); Windows paths were checked lexically only.
+exit=0

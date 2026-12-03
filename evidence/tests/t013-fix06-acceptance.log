@@ -1,0 +1,54 @@
+=== typecheck ===
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+exit=0
+=== npm test (full) ===
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+[39m
+[36m [2m❯[22m ChildProcess.<anonymous> tests/server/launch.test.ts:[2m43:14[22m[39m
+    [90m 41|[39m     child[33m.[39m[34mon[39m([32m"exit"[39m[33m,[39m (code) [33m=>[39m {
+    [90m 42|[39m       [34mclearTimeout[39m(timer)[33m;[39m
+    [90m 43|[39m       reject(new Error(`server exited early with code ${code}; output …
+    [90m   |[39m              [31m^[39m
+    [90m 44|[39m     })[33m;[39m
+    [90m 45|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (28)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m974 passed[39m[22m[90m (976)[39m
+[2m   Start at [22m 06:09:40
+[2m   Duration [22m 91.64s[2m (tests 86%, import 7%, transform 6%, worker 1%)[22m
+
+[2m    Isolate [22m [33m28 workers spawned[39m[2m · ~2.47s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~20.57s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+=== verify:oracle ===
+
+> shellfootprint@0.1.0 verify:oracle
+> node scripts/verify-oracle.ts
+
+verify:oracle: 1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20, unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,"PARSE_ERROR":2}
+verify:oracle: PASS
+
+=== re-run / flaky-failure base check (2026-12-01 ~06:20 GMT) ===
+Full re-run (evidence/tests/t013-fix06-full-rerun.log): 975/976 pass; only
+failure tests/metrics/metrics.test.ts §11.3 pwsh P95=332.1ms (gate 300ms);
+launch.test.ts passed this run.
+Metrics alone with fix: bash P95=301.2ms fails, pwsh passes — failing shell
+flips between runs.
+Metrics alone on PRISTINE BASE 6d2a267 (git stash, changes restored after):
+pwsh P95=1107.4ms (mean 576.6ms) FAILS. The 8 KiB probe is pure
+`Get-Content .\fNNN.txt ...` (scripts/compute-metrics.ts buildProbeCommand)
+and contains no Set-Location, so handleSetLocation never runs for it.
+launch.test.ts alone on PRISTINE BASE: same 60s-timeout failure
+(`npm run build:server` alone takes 103s on this loaded VM).
+Conclusion: both failures are pre-existing VM-load flakes, unrelated to
+this fix. Typecheck exit 0; verify:oracle 1277 checks 0 failures PASS.

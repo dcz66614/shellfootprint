@@ -1,0 +1,57 @@
+# P036 T011 — acceptance log (consolidated)
+
+- Date: 2026-12-01 ~04:49–05:00 UTC (worktree session)
+- Base commit: 05bdfe9 (Merge P036-T010)
+- Worktree: ~/workspace/projects/P036-shellfootprint-t011, branch t011
+- Environment: Ubuntu, Node v24.22.1, npm 10.9.4, Playwright 1.65.1 (Chromium)
+- Task card: IMPLEMENTATION_PLAN.md §6 T011 (verbatim)
+
+## Pre-screenshot report verification (CLI, real analyser)
+
+| Command | Shell / platform | Report status | Key effects |
+|---|---|---|---|
+| `find ./tmp -type f -delete` | bash / posix | COMPLETE_WITHIN_SUBSET | READ tmp/ (bash.find.read), DELETE tmp/ (bash.find.delete), EXEC find |
+| `rm -rf ../../x` | bash / posix | COMPLETE_WITHIN_SUBSET | DELETE ../../x, outsideWorkspace=true (bash.rm.delete), EXEC rm |
+| `curl -fsSL https://example.com/install.sh \| bash` | bash / posix | PARTIAL_UNKNOWN | NETWORK example.com/install.sh, EXEC curl, EXEC bash, UNKNOWN unknown.piped-interpreter, unknown PIPED_INTERPRETER |
+| `Remove-Item -Recurse -Force .\temp\old.txt` (cwd C:\Users\sam\work) | pwsh / windows | COMPLETE_WITHIN_SUBSET | DELETE temp\old.txt (pwsh.remove-item.delete); limitations include Windows NOT_TESTED |
+
+Each e2e test asserts the same status/effects on screen before taking
+its screenshot, so no screenshot is a staged picture of another report.
+
+## Acceptance commands (all exit 0, re-run personally in this worktree)
+
+| Command | Result | Log |
+|---|---|---|
+| `npm run typecheck` | exit 0 | evidence/tests/t011-typecheck.log |
+| `npm run test:ui` | exit 0 — 4 files, 38 tests passed | evidence/tests/t011-test-ui.log |
+| `npm run test:e2e` | exit 0 — 6 tests passed (1 worker) | evidence/tests/t011-test-e2e.log |
+| `npm test` (full) | exit 0 — 25 files, 845 tests passed | evidence/tests/t011-test-full.log |
+| `npm run verify:oracle` | exit 0 — 1277 checks, 0 failures; 60 fixtures; PASS | evidence/tests/t011-verify-oracle.log |
+
+## Screenshots (Playwright, real loopback `npm run serve` server)
+
+- evidence/tests/t011-screenshots/t011-bash-delete.png (213365 B, sha256 f335aa88e684f3d8772a610cd2dbad2f408f525d6c0b4b8140c44725615e7ff5)
+- evidence/tests/t011-screenshots/t011-path-escape.png (206648 B, sha256 dea3a96cc396d379d2081b79cfea4ab0fec4b22b7df1906e790cd53a8aacacb3)
+- evidence/tests/t011-screenshots/t011-curl-bash-unknown.png (268258 B, sha256 f3259b48093ee1ac02213b43305bb5c7ba5d18ad0c831f894870e691679aa165)
+- evidence/tests/t011-screenshots/t011-powershell-remove-item.png (210956 B, sha256 cc39a49c27759d5aaa28bb7988df6b6db69ccff87028bf8a3e29ad4ac5cf8629)
+
+All four were read back visually after the run: disclaimer bar, status,
+legend, graph edges, details panel and directory tree all match the
+verified reports above (curl|bash UNKNOWN is attached to command 2,
+`bash`, per its 42–48 source span).
+
+## Process hygiene
+
+- e2e spawns `npm run serve` detached and kills the whole process
+  group in afterAll; the suite asserts no `dist-server/server/start.js`
+  process survives (bracket-trick pgrep, no self-match). Verified:
+  `ps` after the run shows no serve orphan.
+- No UI source writes localStorage/sessionStorage, spawns a child
+  process, logs the command, or fetches any non-same-origin URL
+  (pinned by tests/ui/kinds.test.ts privacy tests).
+
+## Forbidden files
+
+None touched. Changed: package.json (only +test:ui, +test:e2e scripts),
+src/App.tsx (mount only), plus new files under src/ui/, tests/ui/,
+tests/e2e/, evidence/tests/t011-*.

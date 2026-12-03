@@ -1,0 +1,36 @@
+2c2
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'dest')] unknowns=[('MISSING_DESTINATION', 0, 29)]
+---
+>   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('MISSING_PATH', 0, 29)]
+4c4
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'dest')] unknowns=[('MISSING_DESTINATION', 0, 36)]
+---
+>   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('MISSING_PATH', 0, 36)]
+6c6
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt'), ('READ', 'dest')] unknowns=[('MISSING_DESTINATION', 0, 30)]
+---
+>   status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'a.txt'), ('WRITE', 'dest')] unknowns=[]
+8c8
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt'), ('READ', 'dest'), ('DELETE', 'a.txt'), ('DELETE', 'dest')] unknowns=[('MISSING_DESTINATION', 0, 30)]
+---
+>   status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'a.txt'), ('WRITE', 'dest'), ('DELETE', 'a.txt')] unknowns=[]
+10c10
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'dest'), ('DELETE', 'dest')] unknowns=[('MISSING_DESTINATION', 0, 29)]
+---
+>   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('MISSING_PATH', 0, 29)]
+12c12
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'dest')] unknowns=[('MISSING_DESTINATION', 0, 29)]
+---
+>   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('WRITE', 'dest')] unknowns=[('UNRESOLVED_VARIABLE', 16, 22)]
+14c14
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('UNKNOWN', None), ('READ', 'a.txt')] unknowns=[('MISSING_DESTINATION', 0, 30), ('UNMODELLED_NODE', 24, 30)]
+---
+>   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt')] unknowns=[('UNMODELLED_NODE', 24, 30)]
+16c16
+<   status=COMPLETE_WITHIN_SUBSET effects=[('READ', 'a.txt'), ('READ', 'b.txt'), ('WRITE', 'c.txt')] unknowns=[]
+---
+>   status=PARTIAL_UNKNOWN effects=[('READ', 'a.txt'), ('WRITE', 'b.txt'), ('UNKNOWN', None)] unknowns=[('EXTRA_ARGUMENT', 32, 39)]
+18c18
+<   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt'), ('WRITE', 'dest')] unknowns=[('UNMODELLED_NODE', 24, 30)]
+---
+>   status=PARTIAL_UNKNOWN effects=[('UNKNOWN', None), ('READ', 'a.txt'), ('UNKNOWN', None)] unknowns=[('UNMODELLED_NODE', 24, 30), ('EXTRA_ARGUMENT', 31, 37)]

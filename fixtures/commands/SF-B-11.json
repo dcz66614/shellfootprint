@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-11",
+  "shell": "bash",
+  "command": "cp ./data/input.txt ./data/backup.txt",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

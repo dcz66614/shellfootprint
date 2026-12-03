@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-03",
+  "shell": "bash",
+  "command": "find ./tmp -type f -delete",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

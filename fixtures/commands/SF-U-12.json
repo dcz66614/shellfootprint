@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-12",
+  "shell": "pwsh",
+  "command": "Get-ChildItem | Where-Object { $_.Name -eq \"x\"",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

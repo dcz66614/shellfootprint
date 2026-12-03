@@ -1,0 +1,101 @@
+==================================================================
+T012 metrics evidence log
+Worktree: ~/workspace/projects/P036-shellfootprint-t012 (branch t012, base main 3e4cd30)
+Date: 2026-12-01 ~05:13 GMT
+==================================================================
+
+------------------------------------------------------------------
+$ export TMPDIR=/home/hatch/workspace/tmp-t012
+$ node --no-warnings --experimental-transform-types scripts/compute-metrics.ts
+exit code: 0
+------------------------------------------------------------------
+compute-metrics: environment: os=Linux 7.0.0-44-generic (x64) | cpu=AMD EPYC 9D25 126-Core Processor x4 | mem=7934 MiB | node=v24.22.1
+compute-metrics: 60 command fixtures, 60 expected fixtures
+
+== §11.1 macro-F1 (supported subset, n=40) ==
+kind      support   TP   FP   FN      P       R      F1
+READ           24   24    0    0  1.0000  1.0000  1.0000
+WRITE          21   21    0    0  1.0000  1.0000  1.0000
+DELETE          6    6    0    0  1.0000  1.0000  1.0000
+NETWORK         5    5    0    0  1.0000  1.0000  1.0000
+EXEC           22   22    0    0  1.0000  1.0000  1.0000
+macro-F1: 1.0000 (gate >= 0.90)
+exact-set accuracy: 40/40 = 1.0000
+
+== §11.2 unsupported gate (n=20) ==
+SF-U-01: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-02: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-03: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-04: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-05: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-06: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-07: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-08: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-09: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-10: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-11: status=PARSE_ERROR unknowns=1 OK
+SF-U-12: status=PARSE_ERROR unknowns=1 OK
+SF-U-13: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-14: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-15: status=PARTIAL_UNKNOWN unknowns=2 OK
+SF-U-16: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-17: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-18: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-19: status=PARTIAL_UNKNOWN unknowns=1 OK
+SF-U-20: status=PARTIAL_UNKNOWN unknowns=1 OK
+UNKNOWN gate: 20/20 (gate 20/20)
+
+== §11.3 repeatability ==
+repeatability: 60/60 core reports identical across two passes
+
+== §11.3 latency (8 KiB probe, 5 warm-up + 30 timed runs) ==
+bash: probe=8192 bytes status=COMPLETE_WITHIN_SUBSET effects=745 min=11.4ms mean=18.0ms max=70.7ms P95=61.2ms (gate <= 300ms)
+pwsh: probe=8192 bytes status=COMPLETE_WITHIN_SUBSET effects=743 min=32.5ms mean=37.8ms max=56.3ms P95=47.5ms (gate <= 300ms)
+
+== defects (0) ==
+none
+
+== verdict ==
+macro-F1=1.0000 (>= 0.90) | exact-set=40/40 | UNKNOWN=20/20 | repeat=60/60 | P95 bash=61.2ms pwsh=47.5ms (<= 300ms)
+compute-metrics: PASS
+
+------------------------------------------------------------------
+$ npx vitest run tests/metrics
+exit code: 0
+------------------------------------------------------------------
+
+ RUN  v5.1.2 /home/hatch/workspace/projects/P036-shellfootprint-t012
+
+stdout | tests/metrics/metrics.test.ts > T012 metrics (PROJECT_BOOK §11)
+kind      support   TP   FP   FN      P       R      F1
+READ           24   24    0    0  1.0000  1.0000  1.0000
+WRITE          21   21    0    0  1.0000  1.0000  1.0000
+DELETE          6    6    0    0  1.0000  1.0000  1.0000
+NETWORK         5    5    0    0  1.0000  1.0000  1.0000
+EXEC           22   22    0    0  1.0000  1.0000  1.0000
+macro-F1: 1.0000 (gate >= 0.90)
+exact-set accuracy: 40/40 = 1.0000
+
+stdout | tests/metrics/metrics.test.ts > T012 metrics (PROJECT_BOOK §11) > §11.3 fixed fixtures reproduce 60/60 (second full pass, core reports identical)
+repeatability: 60/60 core reports identical
+
+stdout | tests/metrics/metrics.test.ts > T012 metrics (PROJECT_BOOK §11) > §11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)
+bash: 8 KiB probe min=11.2ms mean=15.1ms max=41.4ms P95=30.0ms (gate <= 300ms)
+
+stdout | tests/metrics/metrics.test.ts > T012 metrics (PROJECT_BOOK §11) > §11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)
+pwsh: 8 KiB probe min=32.1ms mean=38.0ms max=73.0ms P95=53.9ms (gate <= 300ms)
+
+ ✓ tests/metrics/metrics.test.ts (6 tests) 2078ms
+   ✓ T012 metrics (PROJECT_BOOK §11) (6)
+     ✓ §11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs) 1933ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:11:36
+   Duration  3.32s (tests 74%, transform 19%, import 7%)
+
+
+------------------------------------------------------------------
+$ npm run typecheck
+exit code: 0 (tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json, no errors)
+------------------------------------------------------------------

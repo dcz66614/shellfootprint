@@ -1,0 +1,28 @@
+P036 T005-FIX1 acceptance log — npm run test-paths
+timestamp_utc: 2026-12-01T02:20:16Z
+os: Linux 7.0.0-44-generic x86_64 (Ubuntu 24.04.5 LTS)
+node: v24.22.1  npm: 10.9.4
+BASE_COMMIT: a75868a
+RESULT_COMMIT: 084c026005107fae013551fc3eb1616c8086e5f3
+worktree: /home/hatch/workspace/projects/P036-shellfootprint-t005
+branch: t005
+---
+
+
+> shellfootprint@0.1.0 test:paths
+> vitest run tests/paths
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t005[39m
+
+ [32m✓[39m tests/paths/variables.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m tests/paths/cwd.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m tests/paths/resolve.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m101 passed[39m[22m[90m (101)[39m
+[2m   Start at [22m 02:20:17
+[2m   Duration [22m 679ms[2m (tests 54%, import 36%, transform 5%, worker 5%)[22m
+
+
+EXIT_CODE: 0

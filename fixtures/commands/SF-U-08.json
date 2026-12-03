@@ -1,0 +1,8 @@
+{
+  "id": "SF-U-08",
+  "shell": "bash",
+  "command": "cat $HOME/.config/app.conf",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix",
+  "variables": {}
+}

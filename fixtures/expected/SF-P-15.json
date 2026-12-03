@@ -1,0 +1,28 @@
+{
+  "id": "SF-P-15",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "e0e3ad20e2a5927de747d1ec7fc442d88cdf42011a1a195ecabd56da57dbc738",
+  "effects": [
+    {
+      "id": "SF-P-15-e1",
+      "kind": "NETWORK",
+      "target": "https://example.test/api/status",
+      "targetKind": "network",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 18,
+        "endByte": 49,
+        "startRow": 0,
+        "startColumn": 18,
+        "endRow": 0,
+        "endColumn": 49
+      },
+      "ruleId": "pwsh.invoke-restmethod.network",
+      "reason": "Invoke-RestMethod fetches https://example.test/api/status"
+    }
+  ],
+  "unknowns": []
+}

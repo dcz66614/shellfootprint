@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-04",
+  "shell": "pwsh",
+  "command": "Start-Process powershell -ArgumentList ...",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

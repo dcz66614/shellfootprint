@@ -1,0 +1,5 @@
+# bash-02
+command: find ./tmp -type f -delete
+rootType: program
+hasError: false
+tree: (program (command name: (command_name (word)) argument: (word) argument: (word) argument: (word) argument: (word)))

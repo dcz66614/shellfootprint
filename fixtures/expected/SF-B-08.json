@@ -1,0 +1,47 @@
+{
+  "id": "SF-B-08",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "ae2aaa95dea256252442102bb2fb505991f6bb37508ad98e878bf9de29d48db0",
+  "effects": [
+    {
+      "id": "SF-B-08-e1",
+      "kind": "READ",
+      "target": "src/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 15,
+        "endByte": 20,
+        "startRow": 0,
+        "startColumn": 15,
+        "endRow": 0,
+        "endColumn": 20
+      },
+      "ruleId": "bash.grep.read",
+      "reason": "grep -r reads files under src/"
+    },
+    {
+      "id": "SF-B-08-e2",
+      "kind": "EXEC",
+      "target": "grep",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the grep process"
+    }
+  ],
+  "unknowns": []
+}

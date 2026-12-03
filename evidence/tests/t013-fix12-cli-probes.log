@@ -1,0 +1,123 @@
+# P036 T013-FIX-12 — CLI probe + acceptance log
+# Task: P1-02 bare UNC + P1-06 unquoted word split (ADR-005)
+# Worktree: ~/workspace/projects/P036-shellfootprint-t013-fix12
+# Branch: t013-fix12, base e345a7c. Date: 2026-12-01.
+# Launcher used (direct node, no npm banner): node --no-warnings
+#   --experimental-transform-types bin/shellfootprint.js analyze
+#   --shell <bash|pwsh> --command <text> --cwd <abs> [--platform windows]
+#   [--var NAME=VALUE ...] --format json
+# Bash cwd /tmp/ws; PowerShell cwd C:\Users\example.test\workspace.
+
+## Acceptance commands (all run in the worktree, exit codes)
+# - npm run typecheck
+#     exit 0 (tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json)
+# - npm run verify:oracle
+#     exit 0 — "1277 checks, 0 failures; 60 fixtures (Bash 20, PowerShell 20,
+#     unsupported 20); statuses {"COMPLETE_WITHIN_SUBSET":37,"PARTIAL_UNKNOWN":21,
+#     "PARSE_ERROR":2} — PASS"
+# - npm test (full suite)
+#     1084 passed, 2 failed — both pre-existing load-sensitive flakes, each
+#     reproduced on a clean base e345a7c worktree (same 2 tests fail there):
+#       * tests/metrics/metrics.test.ts §11.3 P95 <= 300 ms
+#       * tests/server/launch.test.ts "npm run serve -- --port 0 launches ..."
+#     Base对照 worktree was removed afterwards; main repo untouched.
+# - npx vitest run tests/paths tests/semantics — 405 passed, 0 failed.
+# - npm run verify:review-pack — FAIL (1 check), same on clean base e345a7c:
+#   the "only review-pack paths changed vs candidate commit" check is
+#   structurally anchored to candidate 9a7a6e0, so the P0-wave diff fails it
+#   (its disallowed list is dominated by P0 files this task never touched:
+#   src/core/analyze.ts, src/parsers/bash.ts, src/rules/bash.ts, ...).
+#   Not caused by this task; recorded for the coordinator (cf. T013
+#   review-pack check-7 note in MEMORY.md).
+# - npm ci was run once in this worktree (node_modules was absent);
+#   git status stayed clean apart from the task's own files.
+
+## §1 Pre-fix baseline (base e345a7c, before the change — both findings reproduce)
+# Probe 1:
+### P1-02 bare UNC \\server
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', 'server', 'file', 'exact', 'known', False)] unknowns=[]
+### P1-02 triple slash \\\server
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', 'server', 'file', 'exact', 'known', False)] unknowns=[]
+### P1-02 valid UNC
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', '\\\\server\\share\\file.txt', 'file', 'exact', 'known', True)] unknowns=[]
+### P1-02 C:x.txt
+    status=PARTIAL_UNKNOWN cwd=C:\Users\example.test\workspace effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['INVALID_PATH']
+### P1-02 C:
+    status=PARTIAL_UNKNOWN cwd=C:\Users\example.test\workspace effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['INVALID_PATH']
+### P1-06 V=a b unquoted
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'a b', 'file', 'exact', 'known', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 V=a b c unquoted
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'a b c', 'file', 'exact', 'known', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 V=*.txt unquoted
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', '*.txt', 'pattern', 'pattern', 'possible', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 V=a b quoted "$V"
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'a b', 'file', 'exact', 'known', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 V=a<sp> trailing
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'a ', 'file', 'exact', 'known', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 pwsh V=a b (no split in pwsh)
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', 'a b', 'file', 'exact', 'known', False)] unknowns=[]
+
+## §2 Post-fix probes (same commands, after the change)
+# Probe 1:
+### P1-02 bare UNC \\server
+    status=PARTIAL_UNKNOWN cwd=C:\Users\example.test\workspace effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['INVALID_PATH']
+### P1-02 triple slash \\\server
+    status=PARTIAL_UNKNOWN cwd=C:\Users\example.test\workspace effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['INVALID_PATH']
+### P1-02 valid UNC
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', '\\\\server\\share\\file.txt', 'file', 'exact', 'known', True)] unknowns=[]
+### P1-02 C:x.txt
+    status=PARTIAL_UNKNOWN cwd=C:\Users\example.test\workspace effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['INVALID_PATH']
+### P1-02 C:
+    status=PARTIAL_UNKNOWN cwd=C:\Users\example.test\workspace effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['INVALID_PATH']
+### P1-06 V=a b unquoted
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+### P1-06 V=a b c unquoted
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None, 'unknown', 'unknown', 'unknown', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+### P1-06 V=*.txt unquoted
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', '*.txt', 'pattern', 'pattern', 'possible', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 V=a b quoted "$V"
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'a b', 'file', 'exact', 'known', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 V=a<sp> trailing
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'a', 'file', 'exact', 'known', False), ('EXEC', 'cat', 'process', 'exact', 'known', None)] unknowns=[]
+### P1-06 pwsh V=a b (no split in pwsh)
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', 'a b', 'file', 'exact', 'known', False)] unknowns=[]
+# Probe 2 (edges):
+### cd $V unquoted V=a b; cat ./x
+    status=PARTIAL_UNKNOWN cwd=None effects=[('UNKNOWN', None), ('UNKNOWN', None)] unknowns=['UNKNOWN_CWD', 'UNKNOWN_CWD']
+### cd "$V" quoted V=a b; cat ./x
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws/a b effects=[('READ', 'a b/x'), ('EXEC', 'cat')] unknowns=[]
+### pwsh Set-Location \\server
+    status=PARTIAL_UNKNOWN cwd=None effects=[('UNKNOWN', None)] unknowns=['UNKNOWN_CWD']
+### V=a<TAB>b
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+### V=a<NL>b
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+### mixed "$V"x V=a b
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+### V=only spaces
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None)] unknowns=['INVALID_PATH']
+### cat $V/x V=a b
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+### cat pre$V V=' b'
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+### sanity cat ./a.txt
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'a.txt'), ('EXEC', 'cat')] unknowns=[]
+### sanity pwsh Get-Content .\a.txt
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', 'a.txt')] unknowns=[]
+### pwsh rooted \foo stays
+    status=COMPLETE_WITHIN_SUBSET cwd=C:\Users\example.test\workspace effects=[('READ', 'C:\\foo.txt')] unknowns=[]
+### bash $V V=sub/x normal
+    status=COMPLETE_WITHIN_SUBSET cwd=/tmp/ws effects=[('READ', 'sub/x'), ('EXEC', 'cat')] unknowns=[]
+### bash $V V='*.txt *.log'
+    status=PARTIAL_UNKNOWN cwd=/tmp/ws effects=[('UNKNOWN', None)] unknowns=['UNQUOTED_WORD_SPLIT']
+
+## §3 Reading of the results
+# - P1-02 fixed: bare UNC (\\server, \\\server) is now INVALID_PATH / PARTIAL_UNKNOWN,
+#   no longer a phantom READ "server". Valid UNC, rooted \foo, C:x.txt, C: unchanged.
+# - P1-06 fixed per ADR-005 branch (b) UNKNOWN: unquoted $V splitting into 2+ words
+#   is UNQUOTED_WORD_SPLIT / PARTIAL_UNKNOWN with no READ. Quoted "$V", the
+#   *.txt pattern case, and PowerShell (no word splitting) are all unchanged.
+# - Single-word leftovers resolve to that word: V="a " reads "a"; V="   " is INVALID_PATH.
+# - cd follows the same rules (unquoted split -> cwd indeterminate, surfaced as
+#   UNKNOWN_CWD by handleCd's existing diagnosis; quoted -> moves into "a b").
+# - Mixed quoting "$V"x is conservatively UNQUOTED_WORD_SPLIT (ADR-005 limitation).

@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-19",
+  "shell": "pwsh",
+  "command": "git status",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

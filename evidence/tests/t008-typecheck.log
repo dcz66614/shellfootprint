@@ -1,0 +1,10 @@
+P036 T008 evidence log
+command: npm run typecheck
+commit: 562b1c31bbfd47eaebaaec696fbc3c97ba802efb (562b1c3)
+date: 2026-12-01T03:33:04Z  node: v24.22.1  npm: 10.9.4  os: Linux 7.0.0-44-generic x86_64
+worktree: ~/workspace/projects/P036-shellfootprint-t008 (branch t008)
+--- output ---
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+

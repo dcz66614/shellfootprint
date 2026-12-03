@@ -1,0 +1,12 @@
+cmd: curl -vO https://example.test/a
+  status: COMPLETE_WITHIN_SUBSET | effects: [('NETWORK', 'https://example.test/a'), ('EXEC', 'curl')] | unknowns: []
+cmd: curl -LO https://example.test/a
+  status: COMPLETE_WITHIN_SUBSET | effects: [('NETWORK', 'https://example.test/a'), ('EXEC', 'curl')] | unknowns: []
+cmd: curl -O https://example.test/a
+  status: PARTIAL_UNKNOWN | effects: [('NETWORK', 'https://example.test/a'), ('EXEC', 'curl'), ('UNKNOWN', None)] | unknowns: ['CURL_OUTPUT']
+cmd: curl -oO https://example.test/a
+  status: COMPLETE_WITHIN_SUBSET | effects: [('NETWORK', 'https://example.test/a'), ('WRITE', 'O'), ('EXEC', 'curl')] | unknowns: []
+cmd: curl -eO https://example.test/a
+  status: COMPLETE_WITHIN_SUBSET | effects: [('NETWORK', 'https://example.test/a'), ('EXEC', 'curl')] | unknowns: []
+cmd: curl -Ov https://example.test/a
+  status: COMPLETE_WITHIN_SUBSET | effects: [('NETWORK', 'https://example.test/a'), ('EXEC', 'curl')] | unknowns: []

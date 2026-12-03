@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-18",
+  "shell": "bash",
+  "command": "git clone https://example.test/repo.git ./vendor/repo",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

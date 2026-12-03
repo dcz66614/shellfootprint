@@ -1,0 +1,7 @@
+{
+  "id": "SF-P-02",
+  "shell": "pwsh",
+  "command": "Remove-Item .\\tmp\\*.log -Force",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

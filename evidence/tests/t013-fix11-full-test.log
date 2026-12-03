@@ -1,0 +1,149 @@
+
+> shellfootprint@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/hatch/workspace/projects/P036-shellfootprint-t013-fix11[39m
+
+[90mstdout[2m | tests/metrics/metrics.test.ts[2m > [22m[2mT012 metrics (PROJECT_BOOK §11)
+[22m[39mkind      support   TP   FP   FN      P       R      F1
+READ           24   24    0    0  1.0000  1.0000  1.0000
+WRITE          21   21    0    0  1.0000  1.0000  1.0000
+DELETE          6    6    0    0  1.0000  1.0000  1.0000
+NETWORK         5    5    0    0  1.0000  1.0000  1.0000
+EXEC           22   22    0    0  1.0000  1.0000  1.0000
+macro-F1: 1.0000 (gate >= 0.90)
+exact-set accuracy: 40/40 = 1.0000
+
+[90mstdout[2m | tests/metrics/metrics.test.ts[2m > [22m[2mT012 metrics (PROJECT_BOOK §11)[2m > [22m[2m§11.3 fixed fixtures reproduce 60/60 (second full pass, core reports identical)
+[22m[39mrepeatability: 60/60 core reports identical
+
+[90mstdout[2m | tests/metrics/metrics.test.ts[2m > [22m[2mT012 metrics (PROJECT_BOOK §11)[2m > [22m[2m§11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)
+[22m[39mbash: 8 KiB probe min=16.4ms mean=196.6ms max=488.1ms P95=465.8ms (gate <= 300ms)
+
+ [31m❯[39m tests/metrics/metrics.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 8798[2mms[22m[39m
+   [31m❯[39m T012 metrics (PROJECT_BOOK §11) [2m(6)[22m
+     [32m✓[39m §11.1 macro-F1 >= 0.90 on the 40 supported fixtures[32m 77[2mms[22m[39m
+     [32m✓[39m §11.1 every one of the five kinds has a listed F1 with support[32m 14[2mms[22m[39m
+     [32m✓[39m §11.1 exact-set accuracy is recorded (40 supported fixtures)[32m 0[2mms[22m[39m
+     [32m✓[39m §11.2 all 20 unsupported fixtures report UNKNOWN/PARSE_ERROR with span + reason code[32m 6[2mms[22m[39m
+     [33m[2m✓[22m[39m §11.3 fixed fixtures reproduce 60/60 (second full pass, core reports identical)[33m 324[2mms[22m[39m
+[31m     [31m×[31m §11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)[39m[33m 6763[2mms[22m[39m
+ [31m❯[39m tests/server/launch.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 32213[2mms[22m[39m
+   [31m❯[39m documented start path [2m(1)[22m
+[31m     [31m×[31m npm run serve -- --port 0 launches the server and /api/meta answers 200[39m[33m 32121[2mms[22m[39m
+ [32m✓[39m tests/report/analyze.test.ts [2m([22m[2m137 tests[22m[2m)[22m[33m 3201[2mms[22m[39m
+   [32m✓[39m analyzeCommand basics [2m(5)[22m
+     [33m[2m✓[22m[39m is deterministic: the same input twice yields an equal report[33m 588[2mms[22m[39m
+ [32m✓[39m tests/adversarial/adversarial.test.ts [2m([22m[2m49 tests[22m[2m)[22m[33m 3327[2mms[22m[39m
+   [32m✓[39m fail-closed invariants over the whole adversarial corpus [2m(4)[22m
+     [33m[2m✓[22m[39m no report in the corpus claims COMPLETE while carrying an unknown[33m 400[2mms[22m[39m
+     [33m[2m✓[22m[39m every unknown has a non-empty reason code and a span inside the command text[33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m no report claims the command was executed[33m 481[2mms[22m[39m
+ [32m✓[39m tests/privacy/parity.test.ts [2m([22m[2m65 tests[22m[2m)[22m[33m 28714[2mms[22m[39m
+   [32m✓[39m CLI / API parity over all 60 fixtures (book §3.3/§11.3) [2m(62)[22m
+     [33m[2m✓[22m[39m SF-B-01: CLI JSON core effect set equals the API report[33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m SF-P-01: CLI JSON core effect set equals the API report[33m 395[2mms[22m[39m
+     [33m[2m✓[22m[39m real launcher subprocess agrees with the API on one bash, one pwsh-with-variables and one unsupported fixture[33m 22784[2mms[22m[39m
+   [32m✓[39m zero execution during analysis (plan §7.4) [2m(1)[22m
+     [33m[2m✓[22m[39m no child_process spawn/exec call happens while analysing all 60 fixtures[33m 778[2mms[22m[39m
+ [32m✓[39m tests/semantics/bash.test.ts [2m([22m[2m162 tests[22m[2m)[22m[33m 3519[2mms[22m[39m
+ [32m✓[39m tests/report/oracle.test.ts [2m([22m[2m63 tests[22m[2m)[22m[33m 2888[2mms[22m[39m
+   [32m✓[39m T008 Oracle comparison — pinned structural fields (60/60 via analyzeCommand) [2m(63)[22m
+     [33m[2m✓[22m[39m status distribution matches the Oracle index (37 / 21 / 2)[33m 577[2mms[22m[39m
+ [32m✓[39m tests/semantics/powershell.test.ts [2m([22m[2m97 tests[22m[2m)[22m[33m 1913[2mms[22m[39m
+   [32m✓[39m pwsh Get-Content rules [2m(7)[22m
+     [33m[2m✓[22m[39m pwsh Get-Content reads a literal file[33m 424[2mms[22m[39m
+ [32m✓[39m tests/parser/bash.test.ts [2m([22m[2m84 tests[22m[2m)[22m[33m 2315[2mms[22m[39m
+ [32m✓[39m tests/fixtures/bash.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 1324[2mms[22m[39m
+ [32m✓[39m tests/cli/e2e.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 64501[2mms[22m[39m
+   [32m✓[39m e2e — acceptance-shaped runs [2m(4)[22m
+     [33m[2m✓[22m[39m acceptance command: exit 0, stdout is exactly one valid JSON report[33m 9298[2mms[22m[39m
+     [33m[2m✓[22m[39m literal `npm run cli` acceptance command: exit 0, JSON parses after npm's banner[33m 13219[2mms[22m[39m
+     [33m[2m✓[22m[39m text run: exit 0, human-readable summary, no raw command[33m 9882[2mms[22m[39m
+     [33m[2m✓[22m[39m pwsh run with a Windows cwd: exit 0, READ effect[33m 8596[2mms[22m[39m
+   [32m✓[39m e2e — errors and privacy [2m(3)[22m
+     [33m[2m✓[22m[39m usage error exits 2 with the message on stderr[33m 6268[2mms[22m[39m
+     [33m[2m✓[22m[39m does not persist the raw command anywhere in the working directory[33m 10618[2mms[22m[39m
+     [33m[2m✓[22m[39m never leaks a --var value to stdout or stderr[33m 6580[2mms[22m[39m
+ [32m✓[39m tests/server/server.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 3104[2mms[22m[39m
+   [32m✓[39m POST /api/analyze [2m(7)[22m
+     [33m[2m✓[22m[39m analyses a pwsh command[33m 304[2mms[22m[39m
+   [32m✓[39m logging and persistence [2m(3)[22m
+     [33m[2m✓[22m[39m leaves the static directory unchanged[33m 701[2mms[22m[39m
+ [32m✓[39m tests/parser/powershell.test.ts [2m([22m[2m75 tests[22m[2m)[22m[33m 3531[2mms[22m[39m
+   [32m✓[39m powershell parser (tree-sitter-pwsh) [2m(46)[22m
+     [33m[2m✓[22m[39m SF-P-01 parses: root is program, no error, no silent unmodeled node[33m 673[2mms[22m[39m
+ [32m✓[39m tests/ui/render.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1313[2mms[22m[39m
+   [32m✓[39m StatusBar — disclaimer always visible (PROJECT_BOOK §5.3) [2m(2)[22m
+     [33m[2m✓[22m[39m shows the verbatim disclaimer and NOT_EXECUTED with no report[33m 404[2mms[22m[39m
+   [32m✓[39m ImpactGraph — kind text labels, legend, relations [2m(3)[22m
+     [33m[2m✓[22m[39m renders all six legend kinds with text labels and meanings[33m 358[2mms[22m[39m
+ [32m✓[39m tests/fixtures/fixtures-schema.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1321[2mms[22m[39m
+   [32m✓[39m T002 fixture schema [2m(11)[22m
+     [33m[2m✓[22m[39m expected effects and unknowns have complete, valid fields and spans[33m 629[2mms[22m[39m
+ [32m✓[39m tests/fixtures/pwsh-rules.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 1724[2mms[22m[39m
+ [32m✓[39m tests/cli/format.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1018[2mms[22m[39m
+   [32m✓[39m formatJsonReport [2m(2)[22m
+     [33m[2m✓[22m[39m emits exactly one parseable report that passes validateReport[33m 496[2mms[22m[39m
+ [32m✓[39m tests/cli/args.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 708[2mms[22m[39m
+ [32m✓[39m tests/paths/resolve.test.ts [2m([22m[2m60 tests[22m[2m)[22m[32m 181[2mms[22m[39m
+ [32m✓[39m tests/cli/run.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 1403[2mms[22m[39m
+   [32m✓[39m runCli — JSON output [2m(3)[22m
+     [33m[2m✓[22m[39m analyses pwsh with the powershell alias and windows defaults[33m 501[2mms[22m[39m
+ [32m✓[39m tests/paths/variables.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 895[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/powershell.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 482[2mms[22m[39m
+ [32m✓[39m tests/privacy/paths-privacy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 284[2mms[22m[39m
+ [32m✓[39m tests/paths/cwd.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 522[2mms[22m[39m
+ [32m✓[39m tests/parser-smoke/bash.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 281[2mms[22m[39m
+ [32m✓[39m tests/ui/kinds.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 190[2mms[22m[39m
+ [32m✓[39m tests/ui/segments.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 374[2mms[22m[39m
+ [32m✓[39m tests/ui/tree.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 208[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/metrics/metrics.test.ts[2m > [22mT012 metrics (PROJECT_BOOK §11)[2m > [22m§11.3 single 8 KiB command analyses at P95 <= 300 ms (warmed up, 30 timed runs)
+[31m[1mAssertionError[22m: expected 465.83802600000126 to be less than or equal to 300[39m
+[36m [2m❯[22m tests/metrics/metrics.test.ts:[2m198:19[22m[39m
+    [90m196|[39m           [32m`P95=[39m[36m${[39mp95[33m.[39m[34mtoFixed[39m([34m1[39m)[36m}[39m[32mms (gate <= [39m[36m${[39m[33mP95_MS_GATE[39m[36m}[39m[32mms)`[39m[33m,[39m
+    [90m197|[39m       )[33m;[39m
+    [90m198|[39m       [34mexpect[39m(p95)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mP95_MS_GATE[39m)[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m199|[39m     }
+    [90m200|[39m   }[33m,[39m [34m180_000[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/server/launch.test.ts[2m > [22mdocumented start path[2m > [22mnpm run serve -- --port 0 launches the server and /api/meta answers 200
+[31m[1mError[22m: server exited early with code null; output so far: 
+> shellfootprint@0.1.0 serve
+> npm run build:server && node dist-server/server/start.js --port 0
+
+
+> shellfootprint@0.1.0 build:server
+> npm run typecheck && esbuild src/server/start.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server/start.js
+
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+[39m
+[36m [2m❯[22m ChildProcess.<anonymous> tests/server/launch.test.ts:[2m43:14[22m[39m
+    [90m 41|[39m     child[33m.[39m[34mon[39m([32m"exit"[39m[33m,[39m (code) [33m=>[39m {
+    [90m 42|[39m       [34mclearTimeout[39m(timer)[33m;[39m
+    [90m 43|[39m       reject(new Error(`server exited early with code ${code}; output …
+    [90m   |[39m              [31m^[39m
+    [90m 44|[39m     })[33m;[39m
+    [90m 45|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (28)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1070 passed[39m[22m[90m (1072)[39m
+[2m   Start at [22m 07:34:18
+[2m   Duration [22m 105.71s[2m (tests 85%, import 11%, transform 3%, worker 2%)[22m
+
+[2m    Isolate [22m [33m28 workers spawned[39m[2m · ~3.51s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~29.28s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

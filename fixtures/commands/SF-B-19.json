@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-19",
+  "shell": "bash",
+  "command": "wget -O ./downloads/pkg.tar.gz https://example.test/pkg.tar.gz",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

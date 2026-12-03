@@ -1,0 +1,36 @@
+# P036 T013-FIX-12 合并后 main 验收日志
+
+- Merge commit：`57f8645`（Merge P036-T013-FIX-12；分支 `t013-fix12`，其下 `9b77b64` 施工 + `fe12fad` FIX1 + `5debb7a` 审查记录；rebase 到 `6c63f77`，合并时 main 已进到 `878f2e4`（FIX-06-F01），合并无冲突）
+- 验收人：协调员本人，在合并后 main `57f8645` 上亲自重跑
+
+## 亲自重跑的命令与结果（main 上）
+
+| 命令 | 退出码 | 结果 |
+|---|---|---|
+| `npm run typecheck` | 0 | 通过 |
+| `npm run verify:oracle` | 0 | 1277 检查，0 失败，PASS |
+| `npx vitest run tests/paths tests/semantics` | 0 | 5 文件，466/466 通过 |
+| `npm test` 全量 | 1 | 1171/1173；仅有的 2 失败为既存负载敏感 flake：`tests/metrics/metrics.test.ts` §11.3 P95 ≤ 300ms、`tests/server/launch.test.ts`（60s 超时）。两项已由施工员与审查员各自在干净 base 上复现对照为既存问题，与本次改动无关 |
+
+（分支 rebase 后验收：typecheck 0、oracle PASS、靶向 454/454、全量 1142/1144 同 2 项 flake。）
+
+## CLI 抽查（main 上）
+
+- `Get-Content \\server`（pwsh）→ `PARTIAL_UNKNOWN` + `INVALID_PATH`，无 READ
+- `cat $V`（Bash，V=`a b` 未引号）→ `PARTIAL_UNKNOWN` + `UNQUOTED_WORD_SPLIT`
+- `cat $V$W`（V=`a b`、W=`c`）→ `PARTIAL_UNKNOWN`，文案只含 `$V`（P2-1 已修）
+
+## 审查链
+
+施工 PASS（`080cf03`）→ 独立审查 FIX VERIFIED（0×P0/P1，4×P2；P2-1 新发现）→ FIX1 修 P2-1（`87271c0`）→ 独立复审 FIX VERIFIED → 合并 `57f8645`。审查记录：`evidence/tests/t013-fix12-review.md`、`t013-fix12-rereview.md`（由协调员根据审查员/复审员交回的报告整理补记）。
+
+## 已知局限（均已登记，fail-closed，不阻塞）
+
+- P2-2：`cd` 词拆分只报通用 `UNKNOWN_CWD`，未提 `UNQUOTED_WORD_SPLIT`（规则层改动，后续任务）。
+- P2-3：Bash 的 `UNQUOTED_WORD_SPLIT` effect ruleId 回退为通用 `unknown.unresolved-path`（精确 code 在 unknowns[] 中；规则层改动，后续任务）。
+- P2-4：混合引号 `"$V"x` 过判为 `UNQUOTED_WORD_SPLIT`（fail-closed；修需逐段引号信息，规则层改动，后续任务）。
+- 遗留观察（复审）：`cat "a "$V`（V=`b`）真实 bash 为一个单词 `a b`，引擎仍报 `UNQUOTED_WORD_SPLIT`（P2-4 原有范围）。
+
+## 回退
+
+丢弃 merge `57f8645` 即回退（回退点 `878f2e4`）。分支 `t013-fix12` 与 worktree `~/workspace/projects/P036-shellfootprint-t013-fix12` 保留。

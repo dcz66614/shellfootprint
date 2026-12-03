@@ -1,0 +1,36 @@
+
+> shellfootprint@0.1.0 verify:privacy
+> node scripts/verify-privacy.ts
+
+verify:privacy: scanning 33 source files under src/ and bin/
+verify:privacy: 58 checks, 0 failures
+verify:privacy: allowed occurrences (27, each with a stated reason):
+  ALLOW: src/cli/args.ts:4: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/cli/format.ts:29: process.cwd in code — allowed: explicit cwd source (book §6.3), not an environment read
+  ALLOW: src/cli/main.ts:12: process.argv in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/cli/main.ts:12: process.exitCode in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/cli/main.ts:13: process.stdout in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/cli/main.ts:14: process.stderr in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/cli/main.ts:15: process.cwd in code — allowed: explicit cwd source (book §6.3), not an environment read
+  ALLOW: src/cli/main.ts:22: process.stderr in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/cli/main.ts:25: process.exitCode in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/cli/main.ts:5: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/cli/run.ts:8: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/core/analyze.ts:77: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/core/types.ts:32: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/rules/bash.ts:137: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/rules/bash.ts:2936: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/rules/bash.ts:70: comment-only mention of process.env (documents the ban, no runtime read)
+  ALLOW: src/server/server.ts:144: createServer listen call — allowed: binds the loopback listener, makes no outbound request
+  ALLOW: src/server/start.ts:154: process.exit in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/server/start.ts:158: process.argv in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/server/start.ts:68: process.exit in code — allowed: CLI process plumbing (argv/exit/stdio), not an environment read
+  ALLOW: src/ui/InputPanel.tsx:7: comment-only mention of localStorage (documents the no-persistence rule)
+  ALLOW: src/ui/ShellFootprintApp.tsx:11: comment-only mention of localStorage (documents the no-persistence rule)
+  ALLOW: src/ui/ShellFootprintApp.tsx:11: comment-only mention of sessionStorage (documents the no-persistence rule)
+  ALLOW: src/ui/api.ts:10: comment-only mention of sessionStorage (documents the no-persistence rule)
+  ALLOW: src/ui/api.ts:18: fetch("/api/analyze") — allowed: same-origin relative URL to the loopback server
+  ALLOW: src/ui/api.ts:36: fetch("/api/meta") — allowed: same-origin relative URL to the loopback server
+  ALLOW: src/ui/api.ts:9: comment-only mention of localStorage (documents the no-persistence rule)
+verify:privacy: PASS
+EXIT=0

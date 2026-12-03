@@ -1,0 +1,80 @@
+### cat ..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":4,"endByte":6,"startRow":0,"startColumn":4,"endRow":0,"endColumn":6}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### cat ../..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":4,"endByte":9,"startRow":0,"startColumn":4,"endRow":0,"endColumn":9}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### cat ./..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":4,"endByte":8,"startRow":0,"startColumn":4,"endRow":0,"endColumn":8}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### cat ../x/..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":4,"endByte":11,"startRow":0,"startColumn":4,"endRow":0,"endColumn":11}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### head ..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":5,"endByte":7,"startRow":0,"startColumn":5,"endRow":0,"endColumn":7}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### grep foo ..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":9,"endByte":11,"startRow":0,"startColumn":9,"endRow":0,"endColumn":11}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### grep -f .. foo.txt
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"],["UNKNOWN","unknown.stdin",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":8,"endByte":10,"startRow":0,"startColumn":8,"endRow":0,"endColumn":10}],["STDIN",{"startByte":0,"endByte":4,"startRow":0,"startColumn":0,"endRow":0,"endColumn":4}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### cat < ..
+status=PARTIAL_UNKNOWN
+effects=[["EXEC","bash.exec","cat","process","exact","known"],["UNKNOWN","unknown.dotdot-target",null,"unknown","unknown","unknown"]]
+unknowns=[["DOTDOT_TARGET",{"startByte":6,"endByte":8,"startRow":0,"startColumn":6,"endRow":0,"endColumn":8}]]
+limitations=["A path ending in '..' is labelled file/exact by the path resolver although it is a directory (T005 F-09); such targets are reported UNKNOWN instead of guessed."]
+### cat ./dir/..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read",".","directory","directory","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat x/..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read",".","directory","directory","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat a/b/../..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read",".","directory","directory","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ../x
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","../x","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat ..//x
+status=COMPLETE_WITHIN_SUBSET
+effects=[["READ","bash.cat.read","../x","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### rm -rf ..
+status=COMPLETE_WITHIN_SUBSET
+effects=[["DELETE","bash.rm.delete","..","directory","directory","possible"],["EXEC","bash.exec","rm","process","exact","known"]]
+unknowns=[]
+limitations=[]
+### cat > ..
+status=PARTIAL_UNKNOWN
+effects=[["WRITE","bash.redirect.write","..","file","exact","known"],["EXEC","bash.exec","cat","process","exact","known"],["UNKNOWN","unknown.stdin",null,"unknown","unknown","unknown"]]
+unknowns=[["STDIN",{"startByte":0,"endByte":3,"startRow":0,"startColumn":0,"endRow":0,"endColumn":3}]]
+limitations=[]
+### sort ..
+status=PARTIAL_UNKNOWN
+effects=[["UNKNOWN","unknown.unknown-command",null,"unknown","unknown","unknown"]]
+unknowns=[["UNKNOWN_COMMAND",{"startByte":0,"endByte":4,"startRow":0,"startColumn":0,"endRow":0,"endColumn":4}]]
+limitations=[]

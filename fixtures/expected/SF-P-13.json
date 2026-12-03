@@ -1,0 +1,47 @@
+{
+  "id": "SF-P-13",
+  "shell": "pwsh",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "dfbaa341ef428c19b1d96f9ed8848c5c9b6ee502cc150edf8ad2ae253b9189fa",
+  "effects": [
+    {
+      "id": "SF-P-13-e1",
+      "kind": "READ",
+      "target": "data.csv",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 12,
+        "endByte": 21,
+        "startRow": 0,
+        "startColumn": 12,
+        "endRow": 0,
+        "endColumn": 21
+      },
+      "ruleId": "pwsh.get-content.read",
+      "reason": "Get-Content reads data.csv via the $FilePath snapshot"
+    },
+    {
+      "id": "SF-P-13-e2",
+      "kind": "WRITE",
+      "target": "copy.csv",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 24,
+        "endByte": 34,
+        "startRow": 0,
+        "startColumn": 24,
+        "endRow": 0,
+        "endColumn": 34
+      },
+      "ruleId": "pwsh.redirect.write",
+      "reason": "output redirection writes copy.csv"
+    }
+  ],
+  "unknowns": []
+}

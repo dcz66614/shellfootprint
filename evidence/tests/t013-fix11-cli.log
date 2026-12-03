@@ -1,0 +1,123 @@
+=== T013-FIX-11 CLI acceptance (worktree t013-fix11, base e345a7c) ===
+=== 1. cat foo\<LF>bar.txt ===
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 69be793bb80a01c62e61272f69cb07b0b774fdd3c86c26eb2db648d5187be2d1
+variables: none provided
+
+effects (2):
+  e1 READ foobar.txt [exact, known] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+=== 2. ! cd /tmp; cat ./x ===
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp
+status: PARTIAL_UNKNOWN
+command sha256: a3237a03606d3ec8edd9eb8011af6caffcb090037d513909aa98c1f43e20d960
+variables: none provided
+
+effects (3):
+  e1 READ ../x [exact, known] [outside workspace] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+  e3 UNKNOWN (unknown target) [unknown, unknown] (unknown.unsupported-operator) — the ! operator is outside the modelled subset
+
+unknowns (1):
+  - UNSUPPORTED_OPERATOR (bytes 0-1): the ! operator is outside the modelled subset
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+=== 3. ! cat ./a.txt ===
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: PARTIAL_UNKNOWN
+command sha256: 7ce86f2f504cbc78808aae99e510fceb96507073a7e483db55208f4621a65ead
+variables: none provided
+
+effects (3):
+  e1 READ a.txt [exact, known] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+  e3 UNKNOWN (unknown target) [unknown, unknown] (unknown.unsupported-operator) — the ! operator is outside the modelled subset
+
+unknowns (1):
+  - UNSUPPORTED_OPERATOR (bytes 0-1): the ! operator is outside the modelled subset
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+=== 4. $(rm -rf ./x) ===
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: PARTIAL_UNKNOWN
+command sha256: ded8786f3151db5455ee432b0f408e1bad9900c5b02f8ee2d16aed677657f512
+variables: none provided
+
+effects (1):
+  e1 UNKNOWN (unknown target) [unknown, unknown] (unknown.command-substitution) — command substitution $(...) cannot be evaluated statically
+
+unknowns (1):
+  - COMMAND_SUBSTITUTION (bytes 0-13): command substitution $(...) cannot be evaluated statically
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+=== 5. ca\<LF>t ./x (split command name) ===
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp/ws
+status: COMPLETE_WITHIN_SUBSET
+command sha256: 3c88a792e5822c4a2d290948760c02056518c86ec8328e0f5a2aea3e42cf78ca
+variables: none provided
+
+effects (2):
+  e1 READ x [exact, known] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+
+unknowns (0):
+  (none)
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+=== 6. ! cd /tmp && cat ./x (must NOT be CONDITIONAL_CD) ===
+ShellFootprint — static analysis only; the command was not executed.
+COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.
+shell: bash
+platform: posix
+cwd (input): /tmp/ws [source: explicit --cwd]
+cwd (after analysis): /tmp
+status: PARTIAL_UNKNOWN
+command sha256: 38055515f2c76c3be3029d65c25600badd8797dc79e4c63ff45702648b5fb7ea
+variables: none provided
+
+effects (3):
+  e1 READ ../x [exact, known] [outside workspace] (bash.cat.read) — cat reads the file argument
+  e2 EXEC cat [exact, known] (bash.exec) — starts the cat process
+  e3 UNKNOWN (unknown target) [unknown, unknown] (unknown.unsupported-operator) — the ! operator is outside the modelled subset
+
+unknowns (1):
+  - UNSUPPORTED_OPERATOR (bytes 0-1): the ! operator is outside the modelled subset
+
+limitations (1):
+  - Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict.

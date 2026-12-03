@@ -1,0 +1,64 @@
+P036 T013-FIX-13 — acceptance log (branch t013-fix13, base e345a7c)
+Worktree: ~/workspace/projects/P036-shellfootprint-t013-fix13
+Date: 2026-12-01 (UTC). All commands run in the worktree.
+
+FIX
+- src/parsers/powershell.ts only (+ regression tests):
+  * classifyVariable: `@name` -> variableKind "splatting", name strips "@"
+    (underlying variable is $name); DYNAMIC_REASONS gains splatting:"splatting".
+  * walk `variable` branch: splatting emits kind "unmodeled",
+    dynamic+unmodeled, reason "splatting", detail {name, variableKind}
+    (NOT kind "variable": the rules layer turns every `variable` event
+    into a path token and would resolve literal "@name" as a known file —
+    verified by experiment: flag-only marking leaves READ "@files" intact).
+  * walk generic branch: a splatting-rooted expression (`@files`,
+    `@files.Count`, `@files[0]`) emits the same unmodeled/splatting
+    marker instead of an `expression` token; only splatting-variable
+    subtrees are walked, so index/key parts (`0`, `$i`, `"x.txt"`)
+    cannot leak as literal path tokens (READ "0" seen pre-fix for
+    `@files[0]` before the selective-descent refinement).
+  * `@(...)` / `@{...}` contain no splatting `variable` node: unaffected.
+    Quoted '@files' / "@files" are string literals, no variable node:
+    unaffected (FIX-01 verbatim path intact). `@@files` / bare `@`
+    remain PARSE_ERROR.
+
+ACCEPTANCE (exit codes observed in this worktree)
+- npm run typecheck                    exit 0
+- npm run test:parser                  exit 0 — 4 files, 163 tests passed
+- npm run test:semantics -- pwsh       exit 0 — 3 files, 289 tests passed
+  (incl. 17 new splatting tests: 8 parser + 9 semantics)
+- npm run verify:oracle                exit 0 — 1277 checks, 0 failures; PASS
+  (log: evidence/tests/t013-fix13-verify-oracle.log)
+- npm test (full)                      exit 1 — 1074 passed / 2 failed of 1076
+  (log: evidence/tests/t013-fix13-test-full.log). The 2 failures are the
+  known load-sensitive flakes, BOTH reproduced on clean base e345a7c in
+  worktree ~/workspace/projects/P036-shellfootprint-t013-fix13-baseline
+  (log: evidence/tests/t013-fix13-base-flakes.log):
+  * tests/metrics/metrics.test.ts §11.3 P95 <= 300ms: branch run
+    P95=368.1ms (bash probe; mean 119.6ms, max 720.7ms); base run fails
+    the same test (pwsh probe P95=816.5ms). Load flake, unrelated to
+    this change (bash probe; change touches only the pwsh parser).
+  * tests/server/launch.test.ts server launch: 60s timeout while
+    `build:server` was still in typecheck under load; same failure
+    on clean base.
+- CLI repro/acceptance matrix: evidence/tests/t013-fix13-pre-repro.log
+  (pre-fix) and t013-fix13-post-cli.log (post-fix, 20 cases).
+  Post-fix: `Get-Content @files` -> PARTIAL_UNKNOWN, no READ "@files"
+  (with or without --var files=x.txt); `@args`, `@PSBoundParameters`,
+  `@files.Count`, `@files[0]`, `@files[$i]`, `@files["x.txt"]` likewise
+  no known READ; `@files -Path .\x.txt` -> READ "x.txt" + UNMODELLED_NODE
+  at the @files span; `$files` behaviour unchanged (UNRESOLVED_VARIABLE
+  without snapshot, READ "x.txt" with snapshot); quoted '@files' still
+  a literal known READ; `Set-Location @files` leaves cwd null.
+
+KNOWN LIMITATIONS (see post-cli log notes)
+- Bare-splatting reports show MISSING_PATH as the visible reason code:
+  the splatting UNMODELLED_NODE unknown is swallowed by the segment-span
+  MISSING_PATH UNKNOWN's containment dedup in Collector.addUnknown.
+  A dedicated splatting reason code would need a mapping in
+  src/rules/powershell.ts unknownForEvent (rules/ forbidden here).
+- `@(1,2)` / `@{a=1}` / `(@files)` still report literal known READs:
+  pre-existing treatment of array / hashtable / parenthesised
+  expressions, out of scope for P1-03 (no splatting `variable` node).
+- Redirection targets (`> @files`) untouched: splatting does not apply
+  in redirection position; the target stays a literal path.

@@ -1,0 +1,47 @@
+{
+  "id": "SF-B-04",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "5e70b0b62cdf40558edd11db2aee11535dfd09bd1c905bfbdaac082a5392f34d",
+  "effects": [
+    {
+      "id": "SF-B-04-e1",
+      "kind": "DELETE",
+      "target": "../outside",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "possible",
+      "outsideWorkspace": true,
+      "sourceSpan": {
+        "startByte": 7,
+        "endByte": 17,
+        "startRow": 0,
+        "startColumn": 7,
+        "endRow": 0,
+        "endColumn": 17
+      },
+      "ruleId": "bash.rm.delete",
+      "reason": "rm -rf removes ../outside, which resolves outside the workspace"
+    },
+    {
+      "id": "SF-B-04-e2",
+      "kind": "EXEC",
+      "target": "rm",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 2,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 2
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the rm process"
+    }
+  ],
+  "unknowns": []
+}

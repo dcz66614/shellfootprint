@@ -1,0 +1,7 @@
+{
+  "id": "SF-B-08",
+  "shell": "bash",
+  "command": "grep -r \"TODO\" ./src",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

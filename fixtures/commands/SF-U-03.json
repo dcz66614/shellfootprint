@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-03",
+  "shell": "bash",
+  "command": "eval \"rm -rf ./tmp\"",
+  "cwd": "/home/example.test/workspace",
+  "platform": "posix"
+}

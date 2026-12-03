@@ -1,0 +1,7 @@
+{
+  "id": "SF-U-18",
+  "shell": "pwsh",
+  "command": "& $cmd .\\file.txt",
+  "cwd": "C:\\Users\\example.test\\workspace",
+  "platform": "windows"
+}

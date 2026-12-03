@@ -1,0 +1,104 @@
+{
+  "schema": "shellfootprint.report/v1",
+  "shell": "bash",
+  "platform": "posix",
+  "cwd": "/home/example.test/workspace",
+  "status": "PARTIAL_UNKNOWN",
+  "notExecuted": true,
+  "commandSha256": "56d4e6627f4769a2d6fa0df3658c2f42636a7e9068ea9d9f6c7fd07d2630e574",
+  "effects": [
+    {
+      "id": "e1",
+      "kind": "NETWORK",
+      "target": "https://example.test/a.sh",
+      "targetKind": "network",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 30,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 30
+      },
+      "ruleId": "bash.curl.network",
+      "reason": "curl fetches https://example.test/a.sh"
+    },
+    {
+      "id": "e2",
+      "kind": "EXEC",
+      "target": "curl",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the curl process"
+    },
+    {
+      "id": "e3",
+      "kind": "EXEC",
+      "target": "bash",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 33,
+        "endByte": 37,
+        "startRow": 0,
+        "startColumn": 33,
+        "endRow": 0,
+        "endColumn": 37
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the bash process"
+    },
+    {
+      "id": "e4",
+      "kind": "UNKNOWN",
+      "target": null,
+      "targetKind": "unknown",
+      "scope": "unknown",
+      "certainty": "unknown",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 31,
+        "endByte": 37,
+        "startRow": 0,
+        "startColumn": 31,
+        "endRow": 0,
+        "endColumn": 37
+      },
+      "ruleId": "unknown.piped-interpreter",
+      "reason": "downloaded content is piped to bash; the script's internal side effects cannot be determined statically"
+    }
+  ],
+  "unknowns": [
+    {
+      "reasonCode": "PIPED_INTERPRETER",
+      "message": "curl output is piped to bash; the downloaded script's side effects are unknown",
+      "sourceSpan": {
+        "startByte": 31,
+        "endByte": 37,
+        "startRow": 0,
+        "startColumn": 31,
+        "endRow": 0,
+        "endColumn": 37
+      }
+    }
+  ],
+  "limitations": [
+    "Static analysis only — the command was not executed; COMPLETE_WITHIN_SUBSET is a coverage statement, not a safety verdict."
+  ]
+}

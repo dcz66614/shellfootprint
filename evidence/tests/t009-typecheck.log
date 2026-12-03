@@ -1,0 +1,11 @@
+P036 T009 evidence log
+commit: 41672bdbbdb9f9c6f843a2e8c2d54d3cbf2cc630 (base 41672bd)
+date: 2026-12-01T04:11:45Z  node: v24.22.1  npm: 10.9.4  os: Linux 7.0.0-44-generic x86_64
+worktree: ~/workspace/projects/P036-shellfootprint-t009 (branch t009)
+command: npm run typecheck
+--- output ---
+
+> shellfootprint@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json
+
+exit: 0

@@ -1,0 +1,132 @@
+P036 T013-FIX-06-F01 probe log
+Worktree branch t013-fix06-f01, base e345a7c
+Generated: 2026-12-01T07:13:05Z
+
+=== 1. Parser events (tests/report/f01-probe.test.ts + f01-dollar-probe.test.ts) ===
+Parser output is independent of the analyze.ts fix; the f01-probe run below was captured before the fix and re-run identically after it. Proves the root cause: Set-Location $Dir/sub emits an expandable_bareword unmodeled event for the whole compound word plus variable $Dir and argument /sub sub-events. The dollar probe shows a single-quoted target emits expression + string events with the same quoted text (the dedup winner is the expression, not the string).
+
+CMD: Set-Location '$D'
+  kind=program grammar=program text="Set-Location '$D'" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=statement_list text="Set-Location '$D'" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=pipeline text="Set-Location '$D'" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=pipeline grammar=pipeline_chain text="Set-Location '$D'" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=command grammar=command text="Set-Location '$D'" span=0-17 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=expression grammar=unary_expression text="'$D'" span=13-17 dynamic=false unmodeled=false detail={}
+  kind=string grammar=string_literal text="'$D'" span=13-17 dynamic=false unmodeled=false detail={}
+  kind=unmodeled grammar=verbatim_string_characters text="'$D'" span=13-17 dynamic=false unmodeled=true detail={}
+CMD: Set-Location "$D"
+  kind=program grammar=program text="Set-Location \"$D\"" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=statement_list text="Set-Location \"$D\"" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=pipeline text="Set-Location \"$D\"" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=pipeline grammar=pipeline_chain text="Set-Location \"$D\"" span=0-17 dynamic=false unmodeled=false detail={}
+  kind=command grammar=command text="Set-Location \"$D\"" span=0-17 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=expression grammar=unary_expression text="\"$D\"" span=13-17 dynamic=false unmodeled=false detail={}
+  kind=string grammar=string_literal text="\"$D\"" span=13-17 dynamic=false unmodeled=false detail={}
+  kind=string grammar=expandable_string_literal text="\"$D\"" span=13-17 dynamic=false unmodeled=false detail={}
+  kind=variable grammar=variable text="$D" span=14-16 dynamic=false unmodeled=false detail={"name":"D","variableKind":"plain"}
+CMD: Set-Location 'sub'
+  kind=program grammar=program text="Set-Location 'sub'" span=0-18 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=statement_list text="Set-Location 'sub'" span=0-18 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=pipeline text="Set-Location 'sub'" span=0-18 dynamic=false unmodeled=false detail={}
+  kind=pipeline grammar=pipeline_chain text="Set-Location 'sub'" span=0-18 dynamic=false unmodeled=false detail={}
+  kind=command grammar=command text="Set-Location 'sub'" span=0-18 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=expression grammar=unary_expression text="'sub'" span=13-18 dynamic=false unmodeled=false detail={}
+  kind=string grammar=string_literal text="'sub'" span=13-18 dynamic=false unmodeled=false detail={}
+  kind=unmodeled grammar=verbatim_string_characters text="'sub'" span=13-18 dynamic=false unmodeled=true detail={}
+CMD: Set-Location -Path '$D'
+  kind=program grammar=program text="Set-Location -Path '$D'" span=0-23 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=statement_list text="Set-Location -Path '$D'" span=0-23 dynamic=false unmodeled=false detail={}
+  kind=statement grammar=pipeline text="Set-Location -Path '$D'" span=0-23 dynamic=false unmodeled=false detail={}
+  kind=pipeline grammar=pipeline_chain text="Set-Location -Path '$D'" span=0-23 dynamic=false unmodeled=false detail={}
+  kind=command grammar=command text="Set-Location -Path '$D'" span=0-23 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false detail={"name":"Set-Location"}
+  kind=parameter grammar=command_parameter text="-Path" span=13-18 dynamic=false unmodeled=false detail={"name":"-Path"}
+  kind=expression grammar=unary_expression text="'$D'" span=19-23 dynamic=false unmodeled=false detail={}
+  kind=string grammar=string_literal text="'$D'" span=19-23 dynamic=false unmodeled=false detail={}
+  kind=unmodeled grammar=verbatim_string_characters text="'$D'" span=19-23 dynamic=false unmodeled=true detail={}
+CMD: Set-Location $Dir/sub
+  kind=program grammar=program text="Set-Location $Dir/sub" span=0-21 dynamic=false unmodeled=false
+  kind=statement grammar=statement_list text="Set-Location $Dir/sub" span=0-21 dynamic=false unmodeled=false
+  kind=statement grammar=pipeline text="Set-Location $Dir/sub" span=0-21 dynamic=false unmodeled=false
+  kind=pipeline grammar=pipeline_chain text="Set-Location $Dir/sub" span=0-21 dynamic=false unmodeled=false
+  kind=command grammar=command text="Set-Location $Dir/sub" span=0-21 dynamic=false unmodeled=false
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false
+  kind=unmodeled grammar=expandable_bareword text="$Dir/sub" span=13-21 dynamic=false unmodeled=true
+  kind=variable grammar=variable text="$Dir" span=13-17 dynamic=false unmodeled=false
+  kind=argument grammar=generic_token text="/sub" span=17-21 dynamic=false unmodeled=false
+CMD: Set-Location $Dir/sub/x
+  kind=program grammar=program text="Set-Location $Dir/sub/x" span=0-23 dynamic=false unmodeled=false
+  kind=statement grammar=statement_list text="Set-Location $Dir/sub/x" span=0-23 dynamic=false unmodeled=false
+  kind=statement grammar=pipeline text="Set-Location $Dir/sub/x" span=0-23 dynamic=false unmodeled=false
+  kind=pipeline grammar=pipeline_chain text="Set-Location $Dir/sub/x" span=0-23 dynamic=false unmodeled=false
+  kind=command grammar=command text="Set-Location $Dir/sub/x" span=0-23 dynamic=false unmodeled=false
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false
+  kind=unmodeled grammar=expandable_bareword text="$Dir/sub/x" span=13-23 dynamic=false unmodeled=true
+  kind=variable grammar=variable text="$Dir" span=13-17 dynamic=false unmodeled=false
+  kind=argument grammar=generic_token text="/sub/x" span=17-23 dynamic=false unmodeled=false
+CMD: Set-Location $env:USERPROFILE\sub
+  kind=program grammar=program text="Set-Location $env:USERPROFILE\\sub" span=0-33 dynamic=false unmodeled=false
+  kind=statement grammar=statement_list text="Set-Location $env:USERPROFILE\\sub" span=0-33 dynamic=false unmodeled=false
+  kind=statement grammar=pipeline text="Set-Location $env:USERPROFILE\\sub" span=0-33 dynamic=false unmodeled=false
+  kind=pipeline grammar=pipeline_chain text="Set-Location $env:USERPROFILE\\sub" span=0-33 dynamic=false unmodeled=false
+  kind=command grammar=command text="Set-Location $env:USERPROFILE\\sub" span=0-33 dynamic=false unmodeled=false
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false
+  kind=unmodeled grammar=expandable_bareword text="$env:USERPROFILE\\sub" span=13-33 dynamic=false unmodeled=true
+  kind=variable grammar=variable text="$env:USERPROFILE" span=13-29 dynamic=false unmodeled=false
+  kind=argument grammar=generic_token text="\\sub" span=29-33 dynamic=false unmodeled=false
+CMD: Set-Location $Dir
+  kind=program grammar=program text="Set-Location $Dir" span=0-17 dynamic=false unmodeled=false
+  kind=statement grammar=statement_list text="Set-Location $Dir" span=0-17 dynamic=false unmodeled=false
+  kind=statement grammar=pipeline text="Set-Location $Dir" span=0-17 dynamic=false unmodeled=false
+  kind=pipeline grammar=pipeline_chain text="Set-Location $Dir" span=0-17 dynamic=false unmodeled=false
+  kind=command grammar=command text="Set-Location $Dir" span=0-17 dynamic=false unmodeled=false
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false
+  kind=expression grammar=unary_expression text="$Dir" span=13-17 dynamic=false unmodeled=false
+  kind=variable grammar=variable text="$Dir" span=13-17 dynamic=false unmodeled=false
+CMD: Set-Location .\sub
+  kind=program grammar=program text="Set-Location .\\sub" span=0-18 dynamic=false unmodeled=false
+  kind=statement grammar=statement_list text="Set-Location .\\sub" span=0-18 dynamic=false unmodeled=false
+  kind=statement grammar=pipeline text="Set-Location .\\sub" span=0-18 dynamic=false unmodeled=false
+  kind=pipeline grammar=pipeline_chain text="Set-Location .\\sub" span=0-18 dynamic=false unmodeled=false
+  kind=command grammar=command text="Set-Location .\\sub" span=0-18 dynamic=false unmodeled=false
+  kind=command-name grammar=command_name text="Set-Location" span=0-12 dynamic=false unmodeled=false
+  kind=argument grammar=generic_token text=".\\sub" span=13-18 dynamic=false unmodeled=false
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+
+=== 2. analyzeCommand reports (tests/report/f01-analyze-probe.test.ts) ===
+Run AFTER the fix; before the fix the four F-01 cases stopped at ...\subdir (or C:\Users\example.test for the env: case) and '$D' falsely expanded to ...\subdir.
+
+CMD: Set-Location $Dir/sub vars: {"Dir":".\\subdir"}
+  cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub" status: COMPLETE_WITHIN_SUBSET
+  effects: []
+  unknowns: []
+CMD: Set-Location $Dir/sub/x vars: {"Dir":".\\subdir"}
+  cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub\\x" status: COMPLETE_WITHIN_SUBSET
+  effects: []
+  unknowns: []
+CMD: Set-Location $env:USERPROFILE\sub vars: {"env:USERPROFILE":"C:\\Users\\example.test"}
+  cwd: "C:\\Users\\example.test\\sub" status: COMPLETE_WITHIN_SUBSET
+  effects: []
+  unknowns: []
+CMD: Set-Location -Path $Dir/sub vars: {"Dir":".\\subdir"}
+  cwd: "C:\\Users\\example.test\\workspace\\subdir\\sub" status: COMPLETE_WITHIN_SUBSET
+  effects: []
+  unknowns: []
+CMD: Set-Location $Dir vars: {"Dir":".\\subdir"}
+  cwd: "C:\\Users\\example.test\\workspace\\subdir" status: COMPLETE_WITHIN_SUBSET
+  effects: []
+  unknowns: []
+CMD: Set-Location .\sub vars: {}
+  cwd: "C:\\Users\\example.test\\workspace\\sub" status: COMPLETE_WITHIN_SUBSET
+  effects: []
+  unknowns: []
+CMD: Set-Location '$D' vars: {"D":".\\subdir"}
+  cwd: null status: PARTIAL_UNKNOWN
+  effects: [{"kind":"UNKNOWN","target":null,"targetKind":"unknown","scope":"unknown","certainty":"unknown","outsideWorkspace":null,"sourceSpan":{"startByte":13,"endByte":17,"startRow":0,"startColumn":13,"endRow":0,"endColumn":17},"ruleId":"unknown.literal-dollar","reason":"a literal '$' in a single-quoted string cannot be resolved through the variable snapshot (T005 F-12); the path is not guessed","id":"e1"}]
+  unknowns: [{"reasonCode":"LITERAL_DOLLAR","message":"a literal '$' in a single-quoted string cannot be resolved through the variable snapshot (T005 F-12); the path is not guessed","sourceSpan":{"startByte":13,"endByte":17,"startRow":0,"startColumn":13,"endRow":0,"endColumn":17}}]
+ Test Files  1 passed (1)
+      Tests  1 passed (1)

@@ -1,0 +1,66 @@
+{
+  "id": "SF-B-03",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "b396d4079293a531466728b470f07c01db9af1d8663752297a685cc1f10bc9b9",
+  "effects": [
+    {
+      "id": "SF-B-03-e1",
+      "kind": "READ",
+      "target": "tmp/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 5,
+        "endByte": 10,
+        "startRow": 0,
+        "startColumn": 5,
+        "endRow": 0,
+        "endColumn": 10
+      },
+      "ruleId": "bash.find.read",
+      "reason": "find traverses the tmp/ directory tree"
+    },
+    {
+      "id": "SF-B-03-e2",
+      "kind": "DELETE",
+      "target": "tmp/",
+      "targetKind": "directory",
+      "scope": "directory",
+      "certainty": "possible",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 19,
+        "endByte": 26,
+        "startRow": 0,
+        "startColumn": 19,
+        "endRow": 0,
+        "endColumn": 26
+      },
+      "ruleId": "bash.find.delete",
+      "reason": "find -delete removes matching regular files under tmp/"
+    },
+    {
+      "id": "SF-B-03-e3",
+      "kind": "EXEC",
+      "target": "find",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 4,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 4
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the find process"
+    }
+  ],
+  "unknowns": []
+}

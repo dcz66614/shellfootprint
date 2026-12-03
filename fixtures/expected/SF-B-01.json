@@ -1,0 +1,47 @@
+{
+  "id": "SF-B-01",
+  "shell": "bash",
+  "status": "COMPLETE_WITHIN_SUBSET",
+  "commandSha256": "aad5c5469d30da895b4fd3280b0b5ca1a8dbf60c90abc198920c2c09dcaa1b0b",
+  "effects": [
+    {
+      "id": "SF-B-01-e1",
+      "kind": "READ",
+      "target": "README.md",
+      "targetKind": "file",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": false,
+      "sourceSpan": {
+        "startByte": 4,
+        "endByte": 15,
+        "startRow": 0,
+        "startColumn": 4,
+        "endRow": 0,
+        "endColumn": 15
+      },
+      "ruleId": "bash.cat.read",
+      "reason": "cat reads the file argument"
+    },
+    {
+      "id": "SF-B-01-e2",
+      "kind": "EXEC",
+      "target": "cat",
+      "targetKind": "process",
+      "scope": "exact",
+      "certainty": "known",
+      "outsideWorkspace": null,
+      "sourceSpan": {
+        "startByte": 0,
+        "endByte": 3,
+        "startRow": 0,
+        "startColumn": 0,
+        "endRow": 0,
+        "endColumn": 3
+      },
+      "ruleId": "bash.exec",
+      "reason": "starts the cat process"
+    }
+  ],
+  "unknowns": []
+}

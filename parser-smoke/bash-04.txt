@@ -1,0 +1,5 @@
+# bash-04
+command: rm -rf ../outside
+rootType: program
+hasError: false
+tree: (program (command name: (command_name (word)) argument: (word) argument: (word)))
